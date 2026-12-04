@@ -6,7 +6,7 @@
     "node": ">=22"
   },
   "scripts": {
-    "test": "node --test tests/data.test.mjs tests/worker.test.mjs",
+    "test": "node --test tests/data.test.mjs tests/worker.test.mjs tests/products.test.mjs",
     "validate": "node scripts/validate-photography.mjs",
     "build": "npm test && node scripts/build-site.mjs"
   },

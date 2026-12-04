@@ -18,3 +18,38 @@ test('reject duplicate slugs and unsafe assets', () => {
  assert.throws(() => validateProducts({products:[products[0],products[0]]}));
  assert.throws(() => validateProducts({products:[{...products[0],cover:'//example.com/img'}]}));
 });
+
+test('a fully populated product renders localized sections, real links and SEO metadata', () => {
+ const p = {slug:'test-fixture',name:'Test Fixture',summary:{en:'Summary',ar:'ملخص'},overview:{en:'Overview',ar:'نبذة'},cover:'/assets/fixture.png',features:[{title:{en:'Feature',ar:'ميزة'},description:{en:'Description',ar:'وصف'}}],screenshots:[{src:'/assets/fixture.png',alt:{en:'Screenshot',ar:'لقطة شاشة'}}],downloads:[{url:'https://example.com/download',label:{en:'Download',ar:'تحميل'}}]};
+ validateProducts({products:[p]});
+ const html = renderLanding(p,[p,...products]);
+ assert.match(html,/content="index, follow"/);
+ assert.match(html,/https:\/\/zayedart\.com\/products\/test-fixture\//);
+ assert.match(html,/https:\/\/example\.com\/download/);
+ assert.match(html,/data-product-alt="test-fixture_ss0"/);
+ assert.match(html,/<h3 dir="ltr">ZaQMAS<\/h3>/);
+ assert.throws(()=>validateProducts({products:[{...p,downloads:[{url:'javascript:alert(1)',label:{en:'Download',ar:'تحميل'}}]}]}));
+});
+test('build emits a catalog, individual pages and translations into a temporary directory', async () => {
+ const {mkdtemp,mkdir,writeFile,readFile,rm,access} = await import('node:fs/promises');
+ const {tmpdir} = await import('node:os');
+ const {join} = await import('node:path');
+ const {generateProducts} = await import('../shared/products.mjs');
+ const root = await mkdtemp(join(tmpdir(),'za-products-'));
+ try {
+  const dist=join(root,'dist');
+  await mkdir(join(root,'data'),{recursive:true});
+  await mkdir(join(dist,'js'),{recursive:true});
+  const fixture={slug:'ready-fixture',name:'Ready Fixture',summary:{en:'Summary',ar:'ملخص'},overview:{en:'Overview',ar:'نبذة'},cover:'/assets/fixture.png'};
+  await mkdir(join(root,'assets'),{recursive:true});
+  await writeFile(join(root,'assets','fixture.png'),'asset fixture');
+  await writeFile(join(root,'data','products.json'),JSON.stringify({products:[{slug:'draft-fixture',name:'Draft Fixture',draft:true},fixture,{slug:'existing-fixture',name:'Existing Fixture',existingPage:'/existing/'}]}));
+  const urls=await generateProducts(root,dist);
+  assert.deepEqual(urls,['/products/','/products/ready-fixture/']);
+  assert.match(await readFile(join(dist,'products','index.html'),'utf8'),/\/existing\//);
+  assert.match(await readFile(join(dist,'products','draft-fixture','index.html'),'utf8'),/noindex, follow/);
+  assert.match(await readFile(join(dist,'products','ready-fixture','index.html'),'utf8'),/index, follow/);
+  assert.match(await readFile(join(dist,'js','products-i18n.js'),'utf8'),/ملخص/);
+  await assert.rejects(access(join(dist,'products','existing-fixture','index.html')));
+ } finally { await rm(root,{recursive:true,force:true}); }
+});

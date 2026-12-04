@@ -23,7 +23,7 @@
 .products-page .pd-card-info{display:flex;flex:1;flex-direction:column;gap:12px;padding:22px}
 .products-page .pd-product-name{display:flex;align-items:center;gap:12px}
 .products-page .pd-product-name img,.products-page .pd-icon{border-radius:var(--za-radius)}
-.products-page .pd-product-name h2{font-size:clamp(22px,2.5vw,30px);overflow-wrap:anywhere}
+.products-page .pd-product-name :is(h2,h3){font-size:clamp(22px,2.5vw,30px);overflow-wrap:anywhere}
 .products-page .pd-category{font-family:'JetBrains Mono',monospace;color:var(--za-text-muted);font-size:.75rem}
 .products-page .pd-card-info p{font-size:.93rem;line-height:1.55}
 .products-page .pd-action{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:.9rem;font-weight:700;margin-top:auto;padding-top:14px;border-top:1px solid var(--za-border-subtle)}
@@ -48,3 +48,5 @@ html[lang="ar"] .products-page .pd-hero h1:not([dir="ltr"]),html[lang="ar"] .pro
 @media(max-width:900px){.products-page .pd-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.products-page .pd-grid,.products-page .pd-detail-hero{grid-template-columns:minmax(0,1fr)}.products-page .pd-header-inner{gap:10px}.products-page .pd-hero h1{font-size:clamp(52px,14vw,86px)}}
 @media(prefers-reduced-motion:reduce){.products-page .pd-card{transition:none}.products-page .pd-card:hover{transform:none}}
+
+.products-page .pd-section .pd-card h3{margin:0}

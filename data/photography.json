@@ -38,6 +38,20 @@
   ],
   "photos": [
     {
+      "src": "/assets/photography/hammam/DSC-_0001-copy.webp",
+      "category": "hammam",
+      "title": {
+        "en": "Still Smiling",
+        "ar": "لا يزال يبتسم"
+      },
+      "description": {
+        "en": "A weathered ball with a hand-drawn smile rests quietly against a contrasting background of warm and cool tones. A conceptual composition reflecting resilience, innocence, and the ability to smile despite the marks of time.",
+        "ar": "كرة قديمة تحمل ابتسامة مرسومة باليد، تستقر وسط خلفية تجمع بين الألوان الدافئة والباردة، في تكوين فني يرمز إلى الصمود والبراءة والقدرة على الابتسام رغم آثار الزمن."
+      },
+      "takenAt": "2017-08-23",
+      "uploadedAt": "2026-12-08"
+    },
+    {
       "src": "/assets/photography/cairo/DSCN4056-copy-2.webp",
       "category": "cairo",
       "title": {

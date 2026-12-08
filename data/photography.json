@@ -38,6 +38,20 @@
   ],
   "photos": [
     {
+      "src": "/assets/photography/hammam/IMG_8413-copy.webp",
+      "category": "hammam",
+      "title": {
+        "en": "Urban Stillness",
+        "ar": "سكون المدينة"
+      },
+      "description": {
+        "en": "A quiet urban scene capturing the geometric forms, warm earthy tones, and weathered textures of everyday architecture against a soft, muted sky.",
+        "ar": "مشهد حضري هادئ يجسّد التكوينات الهندسية والألوان الترابية الدافئة وملامح الزمن على المباني، تحت سماء هادئة."
+      },
+      "takenAt": "2024-11-05",
+      "uploadedAt": "2026-12-08"
+    },
+    {
       "src": "/assets/photography/hammam/IMG_8426-low.webp",
       "category": "hammam",
       "title": {

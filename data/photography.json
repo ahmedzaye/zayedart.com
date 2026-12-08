@@ -38,6 +38,20 @@
   ],
   "photos": [
     {
+      "src": "/assets/photography/hammam/IMG_8411-copy.webp",
+      "category": "hammam",
+      "title": {
+        "en": "Signals to the Sky",
+        "ar": "إشارات نحو السماء"
+      },
+      "description": {
+        "en": "A low-angle photograph of a telecommunications tower rising against a dramatic, cloud-covered sky, highlighting the intricate interplay of steel structures, technology, and atmospheric textures.",
+        "ar": "لقطة من زاوية منخفضة لبرج اتصالات يرتفع نحو سماء ملبدة بالغيوم، تبرز التداخل بين الهياكل المعدنية والتكنولوجيا والتكوينات الطبيعية للسماء."
+      },
+      "takenAt": "2024-11-05",
+      "uploadedAt": "2026-12-08"
+    },
+    {
       "src": "/assets/photography/hammam/IMG_8413-copy.webp",
       "category": "hammam",
       "title": {

@@ -38,6 +38,20 @@
   ],
   "photos": [
     {
+      "src": "/assets/photography/hammam/IMG_8426-low.webp",
+      "category": "hammam",
+      "title": {
+        "en": "Nature in Drops",
+        "ar": "الطبيعة في قطرات"
+      },
+      "description": {
+        "en": "A close-up of delicate water droplets resting on vibrant green leaves, capturing the quiet beauty of nature through soft light, rich textures, and a shallow depth of field.",
+        "ar": "لقطة مقرّبة لقطرات الماء المستقرة على أوراق خضراء، تجسّد جمال التفاصيل الصغيرة في الطبيعة، من خلال الإضاءة الناعمة وعمق الميدان الضحل."
+      },
+      "takenAt": "2024-11-05",
+      "uploadedAt": "2026-12-08"
+    },
+    {
       "src": "/assets/photography/alexandria/IMG_3743%20copy%202.webp",
       "category": "alexandria",
       "title": {

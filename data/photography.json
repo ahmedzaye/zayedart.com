@@ -38,6 +38,20 @@
   ],
   "photos": [
     {
+      "src": "/assets/photography/cairo/IMG_0023-3-copy-2.webp",
+      "category": "cairo",
+      "title": {
+        "en": "Pathway to Knowledge",
+        "ar": "الطريق إلى المعرفة"
+      },
+      "description": {
+        "en": "A framed perspective of a monumental university dome rising beyond a tree-lined walkway, capturing the harmony between architectural heritage and everyday academic life.",
+        "ar": "منظور بصري لقبة جامعية شامخة في نهاية ممر تحيط به الأشجار، يجسّد التناغم بين الإرث المعماري والحياة الجامعية اليومية."
+      },
+      "takenAt": "2019-03-19",
+      "uploadedAt": "2026-12-08"
+    },
+    {
       "src": "/assets/photography/cairo/DSCN7257-copy-2.webp",
       "category": "cairo",
       "title": {

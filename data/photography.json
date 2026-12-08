@@ -38,6 +38,20 @@
   ],
   "photos": [
     {
+      "src": "/assets/photography/hammam/IMG_0023-1-copy-2.webp",
+      "category": "hammam",
+      "title": {
+        "en": "Petals of Sunshine",
+        "ar": "بتلات من ضوء الشمس"
+      },
+      "description": {
+        "en": "A close-up of delicate white and yellow flowers, capturing the natural harmony of golden centers, soft petals, and lush green surroundings through a shallow depth of field.",
+        "ar": "لقطة مقرّبة لأزهار بيضاء وصفراء، تجسّد التناغم الطبيعي بين مراكزها الذهبية وبتلاتها الرقيقة والخلفية الخضراء الناعمة."
+      },
+      "takenAt": "2024-11-05",
+      "uploadedAt": "2026-12-08"
+    },
+    {
       "src": "/assets/photography/hammam/IMG_0023-2-copy-2.webp",
       "category": "hammam",
       "title": {

@@ -38,6 +38,20 @@
   ],
   "photos": [
     {
+      "src": "/assets/photography/hammam/IMG_8424-copy.webp",
+      "category": "hammam",
+      "title": {
+        "en": "Between the Steps",
+        "ar": "بين الدرجات"
+      },
+      "description": {
+        "en": "A white cat pauses on a granite staircase, creating a striking contrast between organic forms and repetitive architectural patterns, capturing a fleeting moment of everyday urban life.",
+        "ar": "قطة بيضاء تتوقف على درجات سلم من الجرانيت، في مشهد يجمع بين التكوينات الطبيعية والأنماط الهندسية المتكررة، ويوثّق لحظة عابرة من الحياة اليومية."
+      },
+      "takenAt": "2024-11-05",
+      "uploadedAt": "2026-12-08"
+    },
+    {
       "src": "/assets/photography/cairo/IMG_0023-1-copy-2.webp",
       "category": "cairo",
       "title": {

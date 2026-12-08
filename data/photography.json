@@ -38,6 +38,20 @@
   ],
   "photos": [
     {
+      "src": "/assets/photography/hammam/IMG_8389-copy-2.webp",
+      "category": "hammam",
+      "title": {
+        "en": "Life After the Rain",
+        "ar": "الحياة بعد المطر"
+      },
+      "description": {
+        "en": "A candid street scene capturing everyday life after rainfall, where glowing streetlights reflect in puddles and pedestrians continue their journeys beneath an overcast sky. A quiet portrait of urban life in its simplest form.",
+        "ar": "مشهد عفوي من الحياة اليومية بعد هطول المطر، تنعكس فيه أضواء الشوارع على تجمعات المياه، بينما يواصل المارة طريقهم تحت سماء ملبدة بالغيوم. صورة توثّق الحياة الحضرية في أبسط صورها."
+      },
+      "takenAt": "2024-11-05",
+      "uploadedAt": "2026-12-08"
+    },
+    {
       "src": "/assets/photography/hammam/IMG_8424-copy.webp",
       "category": "hammam",
       "title": {

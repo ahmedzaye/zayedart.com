@@ -38,6 +38,20 @@
   ],
   "photos": [
     {
+      "src": "/assets/photography/cairo/DSCN7257-copy-2.webp",
+      "category": "cairo",
+      "title": {
+        "en": "Between Two Eras",
+        "ar": "بين عصرين"
+      },
+      "description": {
+        "en": "A striking architectural contrast between a modern high-rise and weathered traditional buildings, capturing the coexistence of past and present within an evolving urban landscape beneath a clear blue sky.",
+        "ar": "مشهد معماري يجسّد التباين بين برج حديث ومبانٍ قديمة تحمل آثار الزمن، ويوثّق تعايش الماضي والحاضر داخل نسيج عمراني متغير تحت سماء زرقاء صافية."
+      },
+      "takenAt": "2017-03-30",
+      "uploadedAt": "2026-12-08"
+    },
+    {
       "src": "/assets/photography/hammam/IMG_8389-copy-2.webp",
       "category": "hammam",
       "title": {

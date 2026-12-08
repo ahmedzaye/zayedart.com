@@ -38,6 +38,20 @@
   ],
   "photos": [
     {
+      "src": "/assets/photography/cairo/DSCN4056-copy-2.webp",
+      "category": "cairo",
+      "title": {
+        "en": "Where the Day Ends",
+        "ar": "حيث ينتهي النهار"
+      },
+      "description": {
+        "en": "A tranquil urban silhouette framed by the intricate branches of a tree, where golden light meets the blue sky, capturing the quiet transition between day and night.",
+        "ar": "مشهد حضري هادئ تتداخل فيه ظلال المباني وأغصان الأشجار مع تدرجات السماء بين الأزرق والذهبي، ليجسّد لحظة الانتقال الهادئة بين النهار والليل."
+      },
+      "takenAt": null,
+      "uploadedAt": "2026-12-08"
+    },
+    {
       "src": "/assets/photography/hammam/DSCN3273-copy-2.webp",
       "category": "hammam",
       "title": {

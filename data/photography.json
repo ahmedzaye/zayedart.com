@@ -38,6 +38,20 @@
   ],
   "photos": [
     {
+      "src": "/assets/photography/matrouh/DSCN5956-copy.webp",
+      "category": "matrouh",
+      "title": {
+        "en": "Beneath the Blue",
+        "ar": "تحت زرقة السماء"
+      },
+      "description": {
+        "en": "A cascading fountain flowing over sculpted rock formations beneath a towering palm tree and a vivid blue sky, capturing the harmony between flowing water, rugged textures, and landscape design.",
+        "ar": "شلال صناعي تتدفق مياهه فوق تشكيلات صخرية، تعلوها نخلة شامخة تحت سماء زرقاء صافية، في مشهد يجسّد التناغم بين حركة المياه وصلابة الصخور وجمال التصميم الطبيعي."
+      },
+      "takenAt": "2017-02-20",
+      "uploadedAt": "2026-12-08"
+    },
+    {
       "src": "/assets/photography/matrouh/DSCN5948-copy.webp",
       "category": "matrouh",
       "title": {

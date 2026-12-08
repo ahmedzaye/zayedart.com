@@ -38,8 +38,8 @@
   ],
   "photos": [
     {
-      "src": "/assets/photography/alexandria/DSCN3273-copy-2.webp",
-      "category": "alexandria",
+      "src": "/assets/photography/hammam/DSCN3273-copy-2.webp",
+      "category": "hammam",
       "title": {
         "en": "Against the Darkness",
         "ar": "في مواجهة الظلام"
@@ -48,7 +48,7 @@
         "en": "A solitary streetlight glowing in complete darkness, revealing weathered textures through intense amber illumination. A minimalist composition exploring the contrast between light and shadow.",
         "ar": "مصباح شارع وحيد يتوهّج وسط الظلام، يكشف ضوؤه الكهرماني عن آثار الزمن وتفاصيل سطحه، في تكوين بصري بسيط يستكشف التباين بين النور والظلام."
       },
-      "takenAt": null,
+      "takenAt": "2016-10-13",
       "uploadedAt": "2026-12-08"
     },
     {

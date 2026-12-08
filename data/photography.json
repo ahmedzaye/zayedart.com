@@ -38,6 +38,20 @@
   ],
   "photos": [
     {
+      "src": "/assets/photography/cairo/DSCN3932-copy-2.webp",
+      "category": "cairo",
+      "title": {
+        "en": "Minarets of Serenity",
+        "ar": "مآذن السكينة"
+      },
+      "description": {
+        "en": "A low-angle architectural photograph capturing the elegance of Islamic architecture, where towering minarets, graceful domes, and intricate stonework stand against a clear blue sky.",
+        "ar": "لقطة معمارية من زاوية منخفضة تجسّد جمال العمارة الإسلامية، حيث تتناغم المآذن الشامخة والقباب الأنيقة والزخارف الحجرية الدقيقة مع صفاء السماء الزرقاء."
+      },
+      "takenAt": "2016-11-05",
+      "uploadedAt": "2026-12-08"
+    },
+    {
       "src": "/assets/photography/cairo/IMG_0023-3-copy-2.webp",
       "category": "cairo",
       "title": {

@@ -38,6 +38,20 @@
   ],
   "photos": [
     {
+      "src": "/assets/photography/matrouh/DSCN5948-copy.webp",
+      "category": "matrouh",
+      "title": {
+        "en": "Sails of the Mediterranean",
+        "ar": "أشرعة المتوسط"
+      },
+      "description": {
+        "en": "A sail-inspired coastal monument rising against the vibrant blue waters of the Mediterranean, capturing the harmony between sculptural architecture, maritime identity, and the natural beauty of the coastline.",
+        "ar": "معلم ساحلي مستوحى من أشرعة السفن، يرتفع أمام مياه البحر المتوسط الزرقاء، مجسّدًا التناغم بين الفن المعماري والهوية البحرية والجمال الطبيعي للساحل."
+      },
+      "takenAt": "2017-02-19",
+      "uploadedAt": "2026-12-08"
+    },
+    {
       "src": "/assets/photography/hammam/DSC-_0001-copy.webp",
       "category": "hammam",
       "title": {

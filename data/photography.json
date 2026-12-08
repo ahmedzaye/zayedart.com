@@ -38,6 +38,20 @@
   ],
   "photos": [
     {
+      "src": "/assets/photography/hammam/IMG_0023-2-copy-2.webp",
+      "category": "hammam",
+      "title": {
+        "en": "Golden Solitude",
+        "ar": "عزلة ذهبية"
+      },
+      "description": {
+        "en": "A vibrant golden-yellow flower emerging from a dark, softly blurred background, capturing the delicate beauty of nature through striking color contrast and intricate floral textures.",
+        "ar": "زهرة صفراء ذهبية تتألق وسط خلفية داكنة ضبابية، تجسّد جمال الطبيعة من خلال التباين اللوني القوي والتفاصيل الدقيقة للبتلات."
+      },
+      "takenAt": "2019-03-19",
+      "uploadedAt": "2026-12-08"
+    },
+    {
       "src": "/assets/photography/hammam/IMG_8411-copy.webp",
       "category": "hammam",
       "title": {

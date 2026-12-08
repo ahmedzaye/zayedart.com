@@ -38,6 +38,20 @@
   ],
   "photos": [
     {
+      "src": "/assets/photography/hammam/IMG_8419-copy-3.webp",
+      "category": "hammam",
+      "title": {
+        "en": "Small Steps, Big Dreams",
+        "ar": "خطوات صغيرة، أحلام كبيرة"
+      },
+      "description": {
+        "en": "Two schoolchildren walking hand in hand through a modest neighborhood, capturing a tender moment of childhood, companionship, and the promise of a brighter future.",
+        "ar": "طفلتان تحملان حقيبتيهما المدرسيتين وتسيران يدًا بيد في أحد الأحياء البسيطة، في مشهد إنساني يجسّد براءة الطفولة والرفقة والأمل في مستقبل أفضل."
+      },
+      "takenAt": "2024-05-11",
+      "uploadedAt": "2026-12-08"
+    },
+    {
       "src": "/assets/photography/cairo/DSCN3932-copy-2.webp",
       "category": "cairo",
       "title": {

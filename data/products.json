@@ -1,0 +1,34 @@
+{
+  "products": [
+    {
+      "slug": "zaqmas",
+      "name": "ZaQMAS",
+      "draft": true
+    },
+    {
+      "slug": "zawallet",
+      "name": "ZaWallet",
+      "draft": true
+    },
+    {
+      "slug": "zamister",
+      "name": "ZaMister",
+      "draft": true
+    },
+    {
+      "slug": "zasnake",
+      "name": "ZaSnake",
+      "category": {
+        "en": "Android game",
+        "ar": "لعبة أندرويد"
+      },
+      "summary": {
+        "en": "A modern take on the classic Snake game for Android, with three game modes and colorful customization.",
+        "ar": "تجربة عصرية للعبة الثعبان الكلاسيكية على أندرويد، بثلاثة أنماط للعب وخيارات تخصيص متنوعة."
+      },
+      "icon": "/assets/ZaSnake/ZaSnakeIcon.jpg",
+      "cover": "/assets/ZaSnake/1%20%281%29.jpg",
+      "existingPage": "/zasnake/"
+    }
+  ]
+}

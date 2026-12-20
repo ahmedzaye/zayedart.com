@@ -152,3 +152,10 @@ html[dir=rtl] .toast.show { transform: translate(50%, 0); }
     .fields { grid-template-columns: 1fr; }
     .bulkbar { top: 56px; }
 }
+
+/* CMS section link stays reachable on mobile. */
+@media (max-width: 640px) {
+    .top nav a#writingsLink { display: inline; }
+    .top nav { flex-wrap: wrap; justify-content: flex-end; gap: .5rem .8rem; }
+    .top .brand { flex-shrink: 0; }
+}

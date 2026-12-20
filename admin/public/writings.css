@@ -1,0 +1,28 @@
+/* Scoped to the Writings module; existing dashboard tokens remain unchanged. */
+.writings-admin .brand { text-decoration: none; }
+.writings-admin h1 { font-size: 1.65rem; line-height: 1.3; }
+.writings-admin .w-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .8rem; margin-bottom: .8rem; }
+.writings-admin .w-head .hint { margin: .35rem 0 0; }
+.writings-admin .w-list { display: grid; gap: .65rem; margin-block: 1rem; }
+.writings-admin .w-row { padding: .85rem; background: #fff; border: 1px solid var(--line); border-radius: var(--radius); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .8rem; overflow-wrap: anywhere; }
+.writings-admin .w-row > div { flex: 1 1 200px; min-width: 0; }
+.writings-admin .w-row p { margin: .25rem 0 0; color: var(--muted); font-size: .85rem; white-space: pre-wrap; }
+.writings-admin .w-chip { background: rgba(185,255,102,.45); border: 1px solid var(--line); padding: .2rem .65rem; border-radius: 100px; font-size: .8rem; }
+.writings-admin .w-fields { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: .9rem; }
+.writings-admin .w-fields label { display: grid; gap: .3rem; font-weight: 700; }
+.writings-admin .w-fields input, .writings-admin .w-fields select { width: 100%; min-width: 0; }
+.writings-admin .w-full { grid-column: 1/-1; }
+.writings-admin .w-toolbar { margin: .5rem 0; }
+.writings-admin #w-content { font-size: 1.1rem; line-height: 1.85; min-height: 300px; }
+.writings-admin .w-pages { justify-content: center; }
+.writings-admin .w-preview { max-width: 740px; margin: 1.5rem auto 0; background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: clamp(1rem,4vw,2rem); overflow-wrap: anywhere; white-space: pre-wrap; line-height: 1.95; }
+.writings-admin .w-preview h2, .writings-admin .w-preview h3 { margin: .6em 0; line-height: 1.4; }
+.writings-admin .w-preview p { margin: .8em 0; }
+.writings-admin .w-preview blockquote { border-inline-start: 3px solid var(--dark); padding-inline-start: 1rem; margin: .6em 0; }
+.writings-admin .w-preview .w-meta { color: var(--muted); font-size: .85rem; }
+.writings-admin input[type=file] { display: block; max-width: 100%; }
+@media(max-width:640px) {
+    .writings-admin .w-fields { grid-template-columns: minmax(0,1fr); }
+    .writings-admin .w-row .btn { width: 100%; }
+    .writings-admin .w-fields input, .writings-admin .w-fields textarea, .writings-admin .w-fields select { font-size: 16px; }
+}

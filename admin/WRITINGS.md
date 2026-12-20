@@ -12,3 +12,5 @@ POST /api/writings/:id/publish or /unpublish with current revision. A durable pe
 Successful unpublication increments the private revision so a stale publish request for the previously approved revision cannot republish the text. Reopen the draft and explicitly approve its current revision before publishing again.
 
 Full CI validation is required before production release.
+
+CI validation trigger after enabling GitHub Actions.

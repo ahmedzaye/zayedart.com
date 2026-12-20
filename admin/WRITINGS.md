@@ -14,3 +14,5 @@ Successful unpublication increments the private revision so a stale publish requ
 Full CI validation is required before production release.
 
 CI validation trigger after enabling GitHub Actions.
+
+Enabling Github Actions is done.

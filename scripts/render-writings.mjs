@@ -9,10 +9,10 @@ const meta = w => '<p class="zw-meta">'+[w.category?'<span>'+escape(w.category)+
 const cover = w => w.coverImage ? '<img class="zw-cover" src="'+escape(w.coverImage)+'" alt="" loading="lazy" decoding="async">' : '';
 const summary = w => w.excerpt || inlineParts(blocks(w.content)[0]?.text || '').map(part=>part.text).join('').slice(0,180);
 const body = w => blocks(w.content).map(block => '<'+block.type+'>'+inlineParts(block.text).map(part => part.type==='text'?escape(part.text):'<'+part.type+'>'+escape(part.text)+'</'+part.type+'>').join('')+'</'+block.type+'>').join('\n');
-function shell({title,description,canonical,main,isArticle=false}) {
+function shell({title,description,canonical,main,isArticle=false,marker=''}) {
     return '<!doctype html>\n<html lang="en" dir="ltr">\n<head>\n'+
         '<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">\n'+
-        '<meta name="robots" content="noindex, nofollow">\n<title>'+escape(title)+' — Zayed Art</title>\n'+
+        '<meta name="robots" content="noindex, nofollow">\n'+(marker?'<meta name="zayedart-writing" content="'+escape(marker)+'">\n':'')+'<title>'+escape(title)+' — Zayed Art</title>\n'+
         '<meta name="description" content="'+escape(description)+'"><meta name="author" content="Ahmed Zayed">\n'+
         '<link rel="canonical" href="https://zayedart.com'+escape(canonical)+'">\n'+
         '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n'+
@@ -38,7 +38,7 @@ export function renderWritings(data) {
         const article = '<main id="zw-main" class="zw-wrap zw-reader"><article class="zw-paper" lang="'+w.language+'" dir="'+direction(w.language)+'">'+
             '<header class="zw-article-head">'+meta(w)+'<h1>'+escape(w.title)+'</h1><p class="zw-byline">'+(w.language==='ar'?'أحمد زايد':'Ahmed Zayed')+'</p>'+(w.excerpt?'<p class="zw-lead">'+escape(w.excerpt)+'</p>':'')+'</header>'+cover(w)+
             '<div class="zw-body">'+body(w)+'</div>'+(w.tags.length?'<ul class="zw-tags" aria-label="'+(w.language==='ar'?'الكلمات الدلالية':'Tags')+'">'+w.tags.map(t=>'<li>'+escape(t)+'</li>').join('')+'</ul>':'')+'</article><a class="zw-return" href="/writings/" data-i18n="zwAll">All writings</a></main>';
-        pages.set(w.slug+'.html',shell({title:w.title,description:summary(w),canonical:'/writings/'+w.slug,main:article,isArticle:true}));
+        pages.set(w.slug+'.html',shell({title:w.title,description:summary(w),canonical:'/writings/'+w.slug,main:article,isArticle:true,marker:w.id+':'+w.revision}));
     }
     return {pages,data:{version:1,writings:items}};
 }

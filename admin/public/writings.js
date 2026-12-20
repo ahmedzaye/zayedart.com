@@ -8,6 +8,7 @@ const el = (tag, text, cls) => {
     return node;
 };
 let writings = [], page = 1, editing = null, dirty = false, busy = false, ready = false;
+let verified=null, pollTimer, pollGeneration=0;
 const fields = ['title-input','slug','lang','category','date','tags','cover','excerpt','content'];
 const status = (id,message,error=false) => { const target=$(id); target.textContent=message; target.classList.toggle('err',error); };
 async function api(method,path='',body) {
@@ -24,6 +25,20 @@ function controls() {
     $('w-next').disabled=busy||writings.length<50;
     for(const control of $('w-form').querySelectorAll('input,textarea,button,select')) control.disabled=busy;
     for(const control of document.querySelectorAll('.w-list button')) control.disabled=busy||!ready;
+    const pending=editing?.pending_action;
+    if(pending){
+        for(const control of $('w-form').querySelectorAll('input,textarea,select,[data-format],button[type=submit]'))control.disabled=true;
+    }
+    $('w-publication-actions').hidden=!editing;
+    $('w-publish').hidden=Boolean(pending&&pending!=='publish');
+    $('w-unpublish').hidden=!(pending==='unpublish'||(!pending&&editing?.status==='published'));
+    $('w-publish').disabled=busy||!editing||dirty||(!pending&&!editing.content.trim());
+    $('w-unpublish').disabled=busy||!editing||dirty;
+    $('w-check-publication').disabled=busy||!editing?.publication_commit||Boolean(pending);
+    $('w-delete').disabled=busy||Boolean(pending)||Boolean(editing?.publication_commit&&verified?.status!=='unpublished');
+    $('w-publish').textContent=pending==='publish'?'إعادة محاولة النشر':'نشر النسخة المحفوظة';
+    $('w-unpublish').textContent=pending==='unpublish'?'إعادة محاولة إلغاء النشر':'إلغاء النشر';
+    $('w-live-link').hidden=verified?.status!=='published';
 }
 async function task(fn,target='w-status') {
     if (busy) return;
@@ -46,7 +61,7 @@ function renderList() {
     for(const w of list) {
         const row=el('div',undefined,'w-row'), info=el('div'), name=el('strong',w.title);
         name.dir='auto';
-        const meta=el('p',[w.status==='published'?'منشورة':'مسودة',w.category,w.written_date].filter(Boolean).join(' · '));
+        const meta=el('p',[w.pending_action?'عملية نشر معلقة':w.status==='published'?'نسخة مرسلة للنشر':'مسودة',w.category,w.written_date].filter(Boolean).join(' · '));
         info.append(name,meta);
         const button=el('button','تحرير','btn ghost'); button.type='button';
         button.addEventListener('click',()=>{ if (!canLeave()) return; task(async()=>{ const {writing}=await api('GET','/'+encodeURIComponent(w.id)); openEditor(writing); }); });
@@ -67,6 +82,7 @@ function updateDirection() {
 }
 function defaultSlug() { return 'writing-'+crypto.randomUUID(); }
 function openEditor(w=null, imported=false) {
+    stopPolling(); verified=null;
     editing=w?.id?w:null;
     $('w-title-input').value=w?.title||'';
     $('w-slug').value=w?.slug||defaultSlug();
@@ -78,11 +94,14 @@ function openEditor(w=null, imported=false) {
     $('w-excerpt').value=w?.excerpt||'';
     $('w-content').value=w?.content||'';
     $('w-editor-heading').textContent=editing?'تحرير الكتابة':'كتابة جديدة';
-    $('w-editor-state').textContent=editing?.status==='published'?'منشورة — تعديل النسخة الخاصة':'مسودة';
+    $('w-editor-state').textContent=editing?.pending_action?'عملية معلقة — أعد المحاولة':editing?.status==='published'?'نسخة مرسلة للنشر — غير متحقق منها':'مسودة';
     $('w-delete').hidden=!editing||editing.status!=='draft';
     $('w-preview-box').hidden=true;
     status('w-save-status',imported?'نص مستورد للمراجعة؛ لم يُحفظ بعد.':'');
     dirty=imported; updateDirection(); $('w-editor').hidden=false;
+    status('w-publication-status',editing?.pending_action?'عملية غير مكتملة. أعد نفس المحاولة لاستكمالها.':editing?.publication_commit?'جارٍ التحقق من الموقع…':'');
+    controls();
+    if(editing?.publication_commit&&!editing.pending_action)startPolling();
     $('w-editor').scrollIntoView({block:'start'}); $('w-title-input').focus({preventScroll:true});
 }
 function payload() {
@@ -106,20 +125,20 @@ function format(kind) {
     const wrappers={bold:['**','**'],italic:['*','*'],heading:['\n## ','\n'],quote:['\n> ','\n']};
     const [prefix,suffix]=wrappers[kind]; const result=prefix+selected+suffix;
     if(t.value.length-(end-start)+result.length>60000) return;
-    t.setRangeText(result,start,end,'end'); t.focus(); dirty=true; updateDirection(); $('w-preview-box').hidden=true;
+    t.setRangeText(result,start,end,'end'); t.focus(); dirty=true; updateDirection(); $('w-preview-box').hidden=true; controls();
 }
 $('w-new').addEventListener('click',()=>{if(canLeave())openEditor();});
 $('w-refresh').addEventListener('click',()=>task(()=>load(page)));
 $('w-prev').addEventListener('click',()=>{if(page>1)task(()=>load(page-1));});
 $('w-next').addEventListener('click',()=>task(()=>load(page+1)));
 for(const id of ['w-search','w-filter','w-category-filter']) $(id).addEventListener('input',renderList);
-for(const name of fields) $('w-'+name).addEventListener('input',()=>{dirty=true; updateDirection(); $('w-preview-box').hidden=true;});
-$('w-close').addEventListener('click',()=>{if(canLeave()){$('w-editor').hidden=true;dirty=false;editing=null;}});
+for(const name of fields) $('w-'+name).addEventListener('input',()=>{dirty=true; updateDirection(); $('w-preview-box').hidden=true; controls();});
+$('w-close').addEventListener('click',()=>{if(canLeave()){$('w-editor').hidden=true;dirty=false;editing=null;stopPolling();controls();}});
 $('w-preview').addEventListener('click',showPreview);
 for(const btn of document.querySelectorAll('[data-format]')) btn.addEventListener('click',()=>format(btn.dataset.format));
 $('w-form').addEventListener('submit',event=>{
     event.preventDefault();
-    if (!ready||busy) return;
+    if (!ready||busy||editing?.pending_action) return;
     task(async()=>{
         const {writing}=await api(editing?'PATCH':'POST',editing?'/'+encodeURIComponent(editing.id):'',payload());
         openEditor(writing); dirty=false;
@@ -128,10 +147,10 @@ $('w-form').addEventListener('submit',event=>{
     },'w-save-status');
 });
 $('w-delete').addEventListener('click',()=>{
-    if(!editing||editing.status!=='draft'||!confirm('حذف هذه المسودة نهائيًا؟'))return;
+    if(!editing||editing.status!=='draft'||editing.pending_action||!confirm('حذف هذه المسودة نهائيًا؟'))return;
     task(async()=>{
         await api('DELETE','/'+encodeURIComponent(editing.id),{revision:editing.revision});
-        editing=null;dirty=false;$('w-editor').hidden=true;
+        editing=null;dirty=false;stopPolling();$('w-editor').hidden=true;
         status('w-status','تم حذف المسودة.');
         try{await load(page);}catch(error){status('w-status','تم الحذف، لكن تعذر تحديث القائمة: '+error.message,true);}
     },'w-save-status');
@@ -153,5 +172,56 @@ $('w-import-file').addEventListener('change',async event=>{
         controls();
     }catch(error){status('w-import-status',error.message,true);}
 });
+function stopPolling(){clearTimeout(pollTimer);pollGeneration++;}
+function startPolling(){
+    stopPolling(); const generation=pollGeneration,id=editing?.id;
+    if(!id)return;
+    let attempts=0;
+    const check=async()=>{
+        if(generation!==pollGeneration||editing?.id!==id)return;
+        if(busy){pollTimer=setTimeout(check,1000);return;}
+        try{
+            const result=await api('GET','/'+encodeURIComponent(id)+'/publication');
+            if(generation!==pollGeneration||editing?.id!==id)return;
+            verified=result;
+            if(result.status==='published'){
+                $('w-editor-state').textContent=result.revision===editing.revision?'منشورة — تم التحقق':'نسخة منشورة — توجد تعديلات خاصة';
+                status('w-publication-status','تم التحقق من النسخة على الموقع.');
+                $('w-live-link').href=result.url; controls();return;
+            }
+            if(result.status==='unpublished'){
+                $('w-editor-state').textContent='مسودة — تم إلغاء النشر';
+                status('w-publication-status','تم التحقق من إزالة النص من الموقع.');controls();return;
+            }
+        }catch{/* no success inferred */}
+        if(generation!==pollGeneration||editing?.id!==id)return;
+        status('w-publication-status','تم الحفظ في GitHub؛ لم يتأكد النشر على الموقع بعد.');
+        if(++attempts<36)pollTimer=setTimeout(check,5000);
+        else status('w-publication-status','لم يتأكد التحديث بعد. راجع Cloudflare أو اضغط التحقق من الموقع.',true);
+    };
+    pollTimer=setTimeout(check,500);
+}
+function publishAction(action){
+    if(!editing||dirty||busy||editing.pending_action&&editing.pending_action!==action)return;
+    if(!confirm(action==='publish'?'نشر النسخة المحفوظة للعامة؟ قد تظل في سجل GitHub.':'إزالة النص من الموقع مع الاحتفاظ بالمسودة الخاصة؟'))return;
+    const id=editing.id,rev=editing.revision;
+    task(async()=>{
+        stopPolling(); verified=null; controls();
+        try{
+            const {writing}=await api('POST','/'+encodeURIComponent(id)+'/'+action,{revision:rev});
+            openEditor(writing);
+            status('w-save-status','تم الحفظ في GitHub. التحقق من الموقع جارٍ.');
+            try{await load(1);}catch(error){status('w-status','تم الحفظ، لكن تعذر تحديث القائمة: '+error.message,true);}
+        }catch(error){
+            // A lost response can mean the GitHub write succeeded. Recover durable state, never claim failure/success blindly.
+            try{const {writing}=await api('GET','/'+encodeURIComponent(id));openEditor(writing);}
+            catch{editing.pending_action=action;controls();}
+            status('w-save-status','تعذر تأكيد العملية: '+error.message+' — أعد فتح الكتابة أو المحاولة.',true);
+        }
+    },'w-save-status');
+}
+$('w-publish').addEventListener('click',()=>publishAction('publish'));
+$('w-unpublish').addEventListener('click',()=>publishAction('unpublish'));
+$('w-check-publication').addEventListener('click',startPolling);
 window.addEventListener('beforeunload',event=>{if(dirty){event.preventDefault();event.returnValue='';}});
 controls(); task(()=>load(1));

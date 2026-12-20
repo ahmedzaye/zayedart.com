@@ -9,6 +9,7 @@ const valid = {title:'نص',slug:'first-writing',content:'  نص\n\nآخر  ',la
 function setup() {
     const db = new DatabaseSync(':memory:');
     db.exec(fs.readFileSync(new URL('../admin/migrations/0001_writings.sql', import.meta.url), 'utf8'));
+    db.exec(fs.readFileSync(new URL('../admin/migrations/0002_writings_publication.sql', import.meta.url), 'utf8'));
     const binding = { prepare(sql) { return { bind(...args) { const st = db.prepare(sql); return {
         first: async () => st.get(...args) ?? null,
         all: async () => ({results:st.all(...args)}),

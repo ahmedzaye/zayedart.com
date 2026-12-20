@@ -571,7 +571,7 @@ export default {
                 return json(await getState(env));
             }
 
-            if (/^\/api\/writings(?:\/[^/]+)?$/.test(url.pathname)) return json(await writingsApi(request, env, HttpError));
+            if (/^\/api\/writings(?:\/[^/]+(?:\/(?:publish|unpublish|publication))?)?$/.test(url.pathname)) return json(await writingsApi(request, env, HttpError, {gh,ghJson}));
 
             const handler = routes[`${request.method} ${url.pathname}`];
             if (!handler) throw new HttpError(404, 'Not found');

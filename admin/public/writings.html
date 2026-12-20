@@ -29,7 +29,7 @@
         <p id="w-status" class="status" role="status" aria-live="polite"></p>
         <div class="row filters">
             <input type="search" id="w-search" aria-label="بحث في الصفحة الحالية" placeholder="بحث في الصفحة الحالية">
-            <select id="w-filter" aria-label="حالة الكتابة"><option value="">كل الحالات</option><option value="draft">مسودة</option><option value="published">منشورة</option></select>
+            <select id="w-filter" aria-label="حالة الكتابة"><option value="">كل الحالات</option><option value="draft">مسودة</option><option value="published">لها نسخة مرسلة للنشر</option></select>
             <select id="w-category-filter" aria-label="تصنيف الكتابة"><option value="">كل التصنيفات</option></select>
             <button type="button" class="btn ghost" id="w-refresh">تحديث</button>
         </div>
@@ -71,7 +71,14 @@
                 <button class="btn danger" type="button" id="w-delete" hidden>حذف المسودة</button>
                 <span class="status" role="status" aria-live="polite" id="w-save-status"></span>
             </div>
-            <p class="hint">النشر غير متاح في هذه المرحلة. حفظ المسودة لا ينشرها.</p>
+            <div class="actions" id="w-publication-actions" hidden>
+                <button type="button" class="btn primary" id="w-publish">نشر النسخة المحفوظة</button>
+                <button type="button" class="btn danger" id="w-unpublish">إلغاء النشر</button>
+                <button type="button" class="btn ghost" id="w-check-publication">التحقق من الموقع</button>
+                <a id="w-live-link" target="_blank" rel="noopener" hidden>فتح النص على الموقع ↗</a>
+            </div>
+            <p id="w-publication-status" class="status" role="status" aria-live="polite"></p>
+            <p class="hint">الحفظ لا ينشر النص. عند النشر يصبح النص عامًا ويمكن أن يبقى في سجل GitHub حتى بعد إلغاء نشره.</p>
         </form>
         <article id="w-preview-box" class="w-preview" hidden aria-label="معاينة النص"></article>
     </section>

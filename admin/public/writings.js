@@ -176,6 +176,10 @@ function stopPolling(){clearTimeout(pollTimer);pollGeneration++;}
 function startPolling(){
     stopPolling(); const generation=pollGeneration,id=editing?.id;
     if(!id)return;
+    verified=null;
+    $('w-editor-state').textContent=editing.status==='published'?'نسخة مرسلة للنشر — غير متحقق منها':'مسودة';
+    status('w-publication-status','جارٍ التحقق من الموقع…');
+    controls();
     let attempts=0;
     const check=async()=>{
         if(generation!==pollGeneration||editing?.id!==id)return;

@@ -88,7 +88,7 @@ export async function writingsApi(request, env, HttpError, github) {
         // On any failure the durable intent remains. Reopen and retry only the same action.
         const result=await commitWriting(env,row,action,{...github,HttpError,assertPending});
         const snapshot=result.snapshot;
-        const updated=await db.prepare('UPDATE writings SET status=?,published_at=?,published_revision=?,publication_commit=?,publication_slug=?,published_snapshot=?,pending_action=NULL,pending_token=NULL,pending_at=NULL WHERE id=? AND revision=? AND pending_token=?').bind(snapshot?'published':'draft',snapshot?.publishedAt??null,snapshot?.revision??null,result.commit,row.slug,snapshot?JSON.stringify(snapshot):null,id,rev,token).run();
+        const updated=await db.prepare('UPDATE writings SET status=?,published_at=?,published_revision=?,publication_commit=?,publication_slug=?,published_snapshot=?,revision=revision+?,pending_action=NULL,pending_token=NULL,pending_at=NULL WHERE id=? AND revision=? AND pending_token=?').bind(snapshot?'published':'draft',snapshot?.publishedAt??null,snapshot?.revision??null,result.commit,row.slug,snapshot?JSON.stringify(snapshot):null,snapshot?0:1,id,rev,token).run();
         if(updated.meta.changes!==1)throw new HttpError(409,'Publication changed; reload');
         return {writing:view(await get(id)),publication:{status:'pending',commit:result.commit}};
     }

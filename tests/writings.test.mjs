@@ -51,3 +51,44 @@ test('draft lifecycle, duplicate slug, revision conflict, status protected', asy
         assert.equal((await call('GET',path)).status,404);
     } finally {db.close();}
 });
+
+test('unpublishing invalidates stale publication requests and retains the private text', async () => {
+    const {call,db,env}=setup();
+    const originalFetch=globalThis.fetch;
+    const a='a'.repeat(40),b='b'.repeat(40),c='c'.repeat(40);
+    let head=a, catalog={version:1,writings:[]}, blob, nextCommit=b, writes=0;
+    const response=(data,status=200)=>new Response(JSON.stringify(data),{status,headers:{'Content-Type':'application/json'}});
+    globalThis.fetch=async(input,init={})=>{
+        const path=new URL(input).pathname;
+        if(path.endsWith('/git/ref/heads/feature/writings-test'))return response({object:{sha:head}});
+        if(path.endsWith('/contents/data/writings.json'))return response(catalog);
+        if(path.endsWith('/git/commits/'+head))return response({tree:{sha:'tree'}});
+        const body=JSON.parse(init.body||'{}');
+        if(path.endsWith('/git/blobs')){blob=JSON.parse(body.content);return response({sha:'blob'});}
+        if(path.endsWith('/git/trees')){assert.deepEqual(body.tree.map(t=>t.path),['data/writings.json']);return response({sha:'tree2'});}
+        if(path.endsWith('/git/commits')){assert.deepEqual(body.parents,[head]);return response({sha:nextCommit});}
+        if(path.endsWith('/git/refs/heads/feature/writings-test')){assert.equal(body.force,false);head=body.sha;catalog=blob;writes++;return response({});}
+        throw Error('Unexpected URL: '+path);
+    };
+    try {
+        const config={...env,GITHUB_TOKEN:'mock',GITHUB_OWNER:'example',GITHUB_REPO:'site',GITHUB_BRANCH:'feature/writings-test',WRITINGS_PUBLISH_ENABLED:'1'};
+        let res=await call('POST','',valid,config);
+        assert.equal(res.status,200);
+        const {writing}=await res.json(),path='/'+writing.id;
+        res=await call('POST',path+'/publish',{revision:1},config);
+        assert.equal(res.status,200);
+        assert.equal(catalog.writings[0].content,valid.content);
+        assert.equal((await res.json()).writing.published_revision,1);
+        nextCommit=c;
+        res=await call('POST',path+'/unpublish',{revision:1},config);
+        assert.equal(res.status,200);
+        const removed=(await res.json()).writing;
+        assert.equal(removed.status,'draft');
+        assert.equal(removed.content,valid.content);
+        assert.equal(removed.revision,2);
+        assert.equal(catalog.writings.length,0);
+        assert.equal((await call('POST',path+'/publish',{revision:1},config)).status,409);
+        assert.equal(writes,2);
+        assert.equal(catalog.writings.length,0);
+    } finally {globalThis.fetch=originalFetch;db.close();}
+});

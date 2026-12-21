@@ -2,17 +2,36 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import {fileURLToPath} from 'node:url';
-import {Miniflare,createFetchMock} from 'miniflare';
+import {Miniflare} from 'miniflare';
 import {renderWritings} from '../scripts/render-writings.mjs';
 
 // No secrets, production bindings, actual GitHub writes, or deployments.
 // Miniflare's D1 emulation runs in workerd; remote responses are test doubles.
 test('local Workers runtime and D1: private draft, interrupted publish, verification and removal', {timeout:60000}, async()=>{
-    const mock=createFetchMock();
-    mock.disableNetConnect();
     const repo='/repos/example/isolated';
-    const github=mock.get('https://api.github.com');
-    const site=mock.get('https://example.test');
+    const expected=[];
+    const unexpected=[];
+    // All outbound requests are intercepted by workerd's local service.
+    // Never forward an unexpected URL, including on assertion failure.
+    const enqueue=(origin,method,path,body,status=200,check=null)=>expected.push({origin,method,path,body,status,check});
+    const outboundService=async request=>{
+        const url=new URL(request.url);
+        const next=expected.shift();
+        try{
+            assert.ok(next,'Unexpected outbound request: '+request.method+' '+url.href);
+            assert.equal(url.origin,next.origin);
+            assert.equal(request.method,next.method);
+            const target=url.pathname+url.search;
+            if(typeof next.path==='function')assert.ok(next.path(target),'Unexpected outbound path '+target);
+            else assert.equal(target,next.path);
+            if(next.check)next.check(await request.text());
+            return new Response(typeof next.body==='string'?next.body:JSON.stringify(next.body),{status:next.status,headers:{'Content-Type':'application/json'}});
+        }catch(error){
+            unexpected.push(String(error.stack||error));
+            console.error('Outbound test assertion:',error);
+            return new Response('Test assertion failed',{status:599});
+        }
+    };
     const head0='a'.repeat(40),head1='b'.repeat(40),head2='c'.repeat(40);
     const empty={version:1,writings:[]};
     const mf=new Miniflare({
@@ -25,44 +44,38 @@ test('local Workers runtime and D1: private draft, interrupted publish, verifica
         bindings:{ENVIRONMENT:'development',DEV_BYPASS_AUTH:'1',
             GITHUB_TOKEN:'test-only-not-a-secret',GITHUB_OWNER:'example',GITHUB_REPO:'isolated',
             GITHUB_BRANCH:'feature/writings-test',SITE_ORIGIN:'https://example.test',WRITINGS_PUBLISH_ENABLED:'1'},
-        fetchMock:mock,cf:false
+        outboundService,cf:false
     });
     const root='http://localhost:8787';
     const call=(method,path='',body,origin=root,url=root)=>mf.dispatchFetch(url+'/api/writings'+path,{
         method,headers:{Origin:origin,'Content-Type':'application/json'},body:body===undefined?undefined:JSON.stringify(body)
     });
-    const read=(path,body)=>github.intercept({method:'GET',path:repo+path}).reply(200,JSON.stringify(body));
-    const post=(path,check,response)=>github.intercept({method:'POST',path:repo+path}).reply(options=>{
-        check(Buffer.from(options.body).toString('utf8'));
-        return {statusCode:200,data:JSON.stringify(response)};
-    });
-    const live=(path,body,status=200)=>site.intercept({method:'GET',path:p=>p.split('?')[0]===path}).reply(status,typeof body==='string'?body:JSON.stringify(body));
+    const gitOrigin='https://api.github.com',siteOrigin='https://example.test';
+    const read=(path,body,status=200)=>enqueue(gitOrigin,'GET',repo+path,body,status);
+    const post=(path,check,response)=>enqueue(gitOrigin,'POST',repo+path,response,200,check);
+    const live=(path,body,status=200)=>enqueue(siteOrigin,'GET',p=>p.split('?')[0]===path,body,status);
     const ref='/git/ref/heads/feature/writings-test';
     const refEncoded='/git/ref/heads/feature%2Fwritings-test';
     const dataPath='/contents/data/writings.json?ref=';
-    const readHead=(head)=>github.intercept({method:'GET',path:p=>p===repo+ref||p===repo+refEncoded}).reply(200,JSON.stringify({object:{sha:head}}));
+    const readHead=head=>enqueue(gitOrigin,'GET',p=>p===repo+ref||p===repo+refEncoded,{object:{sha:head}});
     function commit(oldHead,newHead,catalog,id,action){
         read('/git/commits/'+oldHead,{tree:{sha:'tree-'+oldHead}});
         post('/git/blobs',body=>{
             const p=JSON.parse(body);
             assert.equal(p.encoding,'utf-8');
             assert.deepEqual(JSON.parse(p.content),catalog);
-            return true;
         },{sha:'blob-'+newHead});
         post('/git/trees',body=>{
             const p=JSON.parse(body);
             assert.equal(p.base_tree,'tree-'+oldHead);
-            assert.deepEqual(p.tree,[{path:'data/writings.json',mode:'100644',type:'blob',sha:'blob-'+newHead}]);return true;
+            assert.deepEqual(p.tree,[{path:'data/writings.json',mode:'100644',type:'blob',sha:'blob-'+newHead}]);
         },{sha:'new-tree-'+newHead});
         post('/git/commits',body=>{
             const p=JSON.parse(body);assert.deepEqual(p.parents,[oldHead]);
-            assert.equal(p.message,'writings: '+action+' '+id);return true;
+            assert.equal(p.message,'writings: '+action+' '+id);
         },{sha:newHead});
-        github.intercept({method:'PATCH',path:p=>p===repo+ref.replace('/ref/','/refs/')||p===repo+refEncoded.replace('/ref/','/refs/'),
-            }).reply(options=>{
-            assert.deepEqual(JSON.parse(Buffer.from(options.body).toString('utf8')),{sha:newHead,force:false});
-            return {statusCode:200,data:'{}'};
-        });
+        enqueue(gitOrigin,'PATCH',p=>p===repo+ref.replace('/ref/','/refs/')||p===repo+refEncoded.replace('/ref/','/refs/'),{},200,
+            body=>assert.deepEqual(JSON.parse(body),{sha:newHead,force:false}));
     }
     try{
         const db=await mf.getD1Database('WRITINGS_DB');
@@ -83,7 +96,7 @@ test('local Workers runtime and D1: private draft, interrupted publish, verifica
 
         // Simulate GitHub failure after durable intent creation; the row must stay locked.
         readHead(head0);
-        github.intercept({method:'GET',path:repo+dataPath+head0}).reply(503,'{}');
+        read(dataPath+head0,{},503);
         response=await call('POST',path+'/publish',{revision:1});
         assert.equal(response.status,500);
         const pending=await db.prepare('SELECT * FROM writings WHERE id=?').bind(writing.id).first();
@@ -110,6 +123,7 @@ test('local Workers runtime and D1: private draft, interrupted publish, verifica
         live('/_site/version.json',{commit:head2});live('/data/writings.json',empty);
         live('/writings/runtime-test','Not found',404);live('/_site/version.json',{commit:head2});
         assert.equal((await (await call('GET',path+'/publication')).json()).status,'unpublished');
-        mock.assertNoPendingInterceptors();
-    }finally{await mf.dispose();await mock.close();}
+        assert.deepEqual(unexpected,[]);
+        assert.equal(expected.length,0,'Unconsumed outbound requests');
+    }finally{await mf.dispose();}
 });

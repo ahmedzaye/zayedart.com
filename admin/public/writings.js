@@ -76,9 +76,18 @@ async function load(targetPage=page) {
     updateCategories(); renderList(); status('w-status','تم تحميل الكتابات الخاصة.');
 }
 function canLeave() { return !dirty || confirm('لديك تعديلات غير محفوظة. هل تريد تجاهلها؟'); }
+function resizeFields() {
+    if ($("w-editor").hidden) return;
+    for (const id of ["w-excerpt","w-content"]) {
+        const field=$(id), style=getComputedStyle(field);
+        field.style.height="auto";
+        field.style.height=Math.ceil(field.scrollHeight+parseFloat(style.borderTopWidth)+parseFloat(style.borderBottomWidth))+"px";
+    }
+}
 function updateDirection() {
     $('w-content').dir=$('w-lang').value==='ar'?'rtl':'ltr';
     $('w-count').textContent=$('w-content').value.length+' / 60000';
+    resizeFields();
 }
 function defaultSlug() { return 'writing-'+crypto.randomUUID(); }
 function openEditor(w=null, imported=false) {
@@ -98,7 +107,7 @@ function openEditor(w=null, imported=false) {
     $('w-delete').hidden=!editing||editing.status!=='draft';
     $('w-preview-box').hidden=true;
     status('w-save-status',imported?'نص مستورد للمراجعة؛ لم يُحفظ بعد.':'');
-    dirty=imported; updateDirection(); $('w-editor').hidden=false;
+    dirty=imported; $('w-editor').hidden=false; updateDirection();
     status('w-publication-status',editing?.pending_action?'عملية غير مكتملة. أعد نفس المحاولة لاستكمالها.':editing?.publication_commit?'جارٍ التحقق من الموقع…':'');
     controls();
     if(editing?.publication_commit&&!editing.pending_action)startPolling();
@@ -164,6 +173,7 @@ $('w-import-file').addEventListener('change',async event=>{
         status('w-import-status',entries.length?'تم العثور على '+entries.length+' نص. اختر نصًا للمراجعة والحفظ الخاص.':'لم يتم العثور على نصوص بالعلامات المعتمدة.',!entries.length);
         for(const entry of entries){
             const row=el('div',undefined,'w-row'),info=el('div'),title=el('strong',entry.title);title.dir='auto';
+            info.lang=entry.language; info.dir=entry.language==='ar'?'rtl':'ltr';
             info.append(title,el('p',entry.content.slice(0,160)));
             const button=el('button','مراجعة النص','btn ghost');button.type='button';
             button.addEventListener('click',()=>{if(canLeave())openEditor(entry,true);});
@@ -228,4 +238,6 @@ $('w-publish').addEventListener('click',()=>publishAction('publish'));
 $('w-unpublish').addEventListener('click',()=>publishAction('unpublish'));
 $('w-check-publication').addEventListener('click',startPolling);
 window.addEventListener('beforeunload',event=>{if(dirty){event.preventDefault();event.returnValue='';}});
+window.addEventListener('resize',resizeFields);
+document.fonts?.ready.then(resizeFields);
 controls(); task(()=>load(1));

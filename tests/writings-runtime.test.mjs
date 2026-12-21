@@ -32,7 +32,10 @@ test('local Workers runtime and D1: private draft, interrupted publish, verifica
         method,headers:{Origin:origin,'Content-Type':'application/json'},body:body===undefined?undefined:JSON.stringify(body)
     });
     const read=(path,body)=>github.intercept({method:'GET',path:repo+path}).reply(200,JSON.stringify(body));
-    const post=(path,body,response)=>github.intercept({method:'POST',path:repo+path,body}).reply(200,JSON.stringify(response));
+    const post=(path,check,response)=>github.intercept({method:'POST',path:repo+path}).reply(options=>{
+        check(Buffer.from(options.body).toString('utf8'));
+        return {statusCode:200,data:JSON.stringify(response)};
+    });
     const live=(path,body,status=200)=>site.intercept({method:'GET',path:p=>p.split('?')[0]===path}).reply(status,typeof body==='string'?body:JSON.stringify(body));
     const ref='/git/ref/heads/feature/writings-test';
     const refEncoded='/git/ref/heads/feature%2Fwritings-test';
@@ -56,8 +59,10 @@ test('local Workers runtime and D1: private draft, interrupted publish, verifica
             assert.equal(p.message,'writings: '+action+' '+id);return true;
         },{sha:newHead});
         github.intercept({method:'PATCH',path:p=>p===repo+ref.replace('/ref/','/refs/')||p===repo+refEncoded.replace('/ref/','/refs/'),
-            body:body=>{assert.deepEqual(JSON.parse(body),{sha:newHead,force:false});return true;}
-        }).reply(200,'{}');
+            }).reply(options=>{
+            assert.deepEqual(JSON.parse(Buffer.from(options.body).toString('utf8')),{sha:newHead,force:false});
+            return {statusCode:200,data:'{}'};
+        });
     }
     try{
         const db=await mf.getD1Database('WRITINGS_DB');

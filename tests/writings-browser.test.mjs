@@ -116,6 +116,17 @@ test('Chromium mobile and desktop: public reader and private dashboard', {timeou
                 await page.screenshot({path:path.join(screenshotDir,name+'-reader-en.png'),fullPage:true});
                 await page.goto(origin+'/writings.html');
                 await page.locator('#w-new').click();
+                const dimensions=async(id)=>page.locator(id).evaluate(el=>({height:el.getBoundingClientRect().height,client:el.clientHeight,scroll:el.scrollHeight,line:parseFloat(getComputedStyle(el).lineHeight)}));
+                for(const id of ['#w-excerpt','#w-content']){
+                    const initial=await dimensions(id);
+                    assert.ok(initial.height<80,name+' compact empty '+id);
+                    await page.locator(id).fill('First line\nSecond line\nThird line\nFourth line');
+                    const expanded=await dimensions(id);
+                    assert.ok(expanded.height>initial.height+20,name+' grows '+id);
+                    assert.ok(expanded.scroll<=expanded.client+1,name+' no clipped text '+id);
+                    await page.locator(id).fill('');
+                    assert.ok(Math.abs((await dimensions(id)).height-initial.height)<=2,name+' shrinks '+id);
+                }
                 await page.locator('#w-title-input').fill('مسودة تجريبية '+name);
                 await page.locator('#w-slug').fill('browser-'+name);
                 const content='نص اختبار خاص\n\n**عريض**';
@@ -141,6 +152,18 @@ test('Chromium mobile and desktop: public reader and private dashboard', {timeou
                 await page.waitForFunction(value=>document.getElementById('w-content').value===value,content);
                 assert.equal(await page.locator('#w-content').inputValue(),content);
                 await noOverflow('saved draft');
+                const reopened=await dimensions('#w-content');
+                assert.ok(reopened.scroll<=reopened.client+1,name+' reopened content fits');
+                await page.locator('#w-close').click();
+                await page.locator('#w-import-file').setInputFiles({name:'synthetic.md',mimeType:'text/markdown',buffer:Buffer.from('### 9001. عربي\n<!-- بداية النص -->\nنص عربي\n<!-- نهاية النص -->\n### 9002. English\n<!-- بداية النص -->\nEnglish text\nSecond line\nThird line\n<!-- نهاية النص -->')});
+                await page.locator('#w-import-list .w-row').nth(1).waitFor();
+                await assertReadingAlignment('#w-import-list [lang=ar] p','rtl');
+                await assertReadingAlignment('#w-import-list [lang=en] p','ltr');
+                await page.locator('#w-import-list .w-row').nth(1).getByRole('button').click();
+                const imported=await dimensions('#w-content');
+                assert.ok(imported.scroll<=imported.client+1,name+' imported content fits');
+                await noOverflow('imported editor');
+                await page.screenshot({path:path.join(screenshotDir,name+'-import.png'),fullPage:true});
                 assert.deepEqual(errors,[]);
             }finally{await context.close();}
         }

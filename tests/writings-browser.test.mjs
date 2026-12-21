@@ -71,9 +71,12 @@ test('Chromium mobile and desktop: public reader and private dashboard', {timeou
             page.on('pageerror',error=>errors.push(error.message));
             const noOverflow=async(label)=>assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+1),name+' '+label+' horizontal overflow');
             const assertReadingAlignment=async(selector,dir)=>{
-                const style=await page.locator(selector).evaluate(el=>({dir:getComputedStyle(el).direction,align:getComputedStyle(el).textAlign}));
+                const styles=await page.locator(selector).evaluateAll(els=>els.map(el=>({dir:getComputedStyle(el).direction,align:getComputedStyle(el).textAlign})));
+                assert.ok(styles.length,name+' '+selector+' missing');
+                for(const style of styles){
                 assert.equal(style.dir,dir,name+' '+selector+' direction');
                 assert.ok(style.align==='start'||style.align===(dir==='rtl'?'right':'left'),name+' '+selector+' alignment: '+style.align);
+                }
             };
             try{
                 await page.goto(origin+'/writings/');

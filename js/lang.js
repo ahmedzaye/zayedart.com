@@ -2,6 +2,7 @@
 const translations = {
   en: {
     dir: "ltr",
+    productsNav: "Products",
 
     // Navigation
     home: "Home",
@@ -339,6 +340,7 @@ const translations = {
 
   ar: {
     dir: "rtl",
+    productsNav: "المنتجات",
 
     // التنقل
     home: "الرئيسية",

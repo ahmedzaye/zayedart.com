@@ -1,0 +1,52 @@
+/* Products: scoped extensions to the existing Zayed Art design system. */
+.products-page .pd-container{max-width:var(--za-max-width);margin-inline:auto;padding-inline:clamp(18px,4vw,48px);width:100%}
+.products-page .pd-header{background:var(--za-dark);color:var(--za-white);border-bottom:1px solid var(--za-border)}
+.products-page .pd-header-inner{display:flex;align-items:center;justify-content:space-between;gap:18px;min-height:72px;flex-wrap:wrap;padding-block:14px}
+.products-page .pd-header .za-nav-brand{color:var(--za-white);white-space:nowrap}
+.products-page .pd-header nav{display:flex;flex-wrap:wrap;align-items:center;gap:clamp(10px,2vw,24px)}
+.products-page .pd-header nav a{color:var(--za-white);font-size:.85rem}
+.products-page .pd-lang{background:transparent;color:var(--za-accent);border:1px solid var(--za-accent);border-radius:var(--za-radius-small);padding:8px 10px;cursor:pointer;font-size:.8rem}
+.products-page .pd-hero{background:var(--za-dark);color:var(--za-white);padding-block:clamp(48px,7vw,96px)}
+.products-page .pd-eyebrow{font-family:'JetBrains Mono',monospace;font-size:.8rem;letter-spacing:.08em;color:var(--za-accent);margin-bottom:14px}
+.products-page .pd-hero h1{font-family:'Bebas Neue',sans-serif;font-size:clamp(64px,11vw,132px);line-height:.92;overflow-wrap:anywhere}
+.products-page .pd-lead{font-size:clamp(17px,2vw,23px);max-width:720px;line-height:1.6;margin-top:22px}
+.products-page .pd-catalog,.products-page .pd-detail{padding-block:clamp(28px,5vw,70px)}
+.products-page .pd-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.products-page .pd-card{display:flex;flex-direction:column;overflow:hidden;min-width:0;border:1px solid var(--za-border);border-radius:var(--za-radius);background:var(--za-surface);color:var(--za-text);box-shadow:0 4px 0 var(--za-dark)}
+.products-page .pd-card:hover{transform:translateY(-3px);box-shadow:0 7px 0 var(--za-dark)}
+.products-page .pd-card:focus-visible,.products-page a:focus-visible,.products-page button:focus-visible{outline:3px solid #578800;outline-offset:4px}
+.products-page .pd-visual{aspect-ratio:16/10;background:var(--za-dark);display:grid;place-items:center;overflow:hidden;min-width:0;border-bottom:1px solid var(--za-border)}
+.products-page .pd-visual img{width:100%;height:100%;object-fit:contain;display:block}
+.products-page .pd-placeholder{color:var(--za-white);padding:24px;text-align:center;align-content:center;gap:8px;background:var(--za-dark);background-image:linear-gradient(rgba(185,255,102,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(185,255,102,.07) 1px,transparent 1px);background-size:26px 26px}
+.products-page .pd-placeholder strong{font-family:'Bebas Neue',sans-serif;color:var(--za-accent);font-size:clamp(30px,4vw,56px);line-height:1}
+.products-page .pd-placeholder span{font-size:.75rem}
+.products-page .pd-card-info{display:flex;flex:1;flex-direction:column;gap:12px;padding:22px}
+.products-page .pd-product-name{display:flex;align-items:center;gap:12px}
+.products-page .pd-product-name img,.products-page .pd-icon{border-radius:var(--za-radius)}
+.products-page .pd-product-name :is(h2,h3){font-size:clamp(22px,2.5vw,30px);overflow-wrap:anywhere}
+.products-page .pd-category{font-family:'JetBrains Mono',monospace;color:var(--za-text-muted);font-size:.75rem}
+.products-page .pd-card-info p{font-size:.93rem;line-height:1.55}
+.products-page .pd-action{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:.9rem;font-weight:700;margin-top:auto;padding-top:14px;border-top:1px solid var(--za-border-subtle)}
+.products-page .pd-detail-hero{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:clamp(24px,4vw,54px);margin-top:24px}
+.products-page .pd-detail-hero .pd-visual{border:1px solid var(--za-border-subtle);border-radius:var(--za-radius)}
+.products-page .pd-detail-hero p:not(.pd-eyebrow){margin-block:12px;line-height:1.6}
+.products-page .pd-back{color:var(--za-accent);font-size:.9rem}
+.products-page .pd-icon{margin-bottom:16px}
+.products-page .pd-section{margin-bottom:44px}
+.products-page .pd-section h2{font-size:clamp(24px,4vw,40px);margin-bottom:20px}
+.products-page .pd-section p{line-height:1.65}
+.products-page .pd-feature-grid,.products-page .pd-gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:18px}
+.products-page .pd-feature-grid article,.products-page .pd-gallery figure{border:1px solid var(--za-border);background:var(--za-surface);border-radius:var(--za-radius);padding:20px}
+.products-page .pd-feature-grid h3{font-size:1.2rem;margin-bottom:10px}
+.products-page .pd-gallery img{display:block;width:100%;height:240px;object-fit:contain;background:var(--za-dark)}
+.products-page .pd-gallery figcaption{font-size:.8rem;margin-top:10px}
+.products-page .pd-links{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
+.products-page .pd-cta{display:inline-block;padding:12px 20px;background:var(--za-accent);border:1px solid var(--za-border);border-radius:var(--za-radius-small);font-weight:700}
+.products-page .pd-footer{padding-block:28px;border-top:1px solid var(--za-border);background:var(--za-surface)}
+.products-page .pd-footer p{font-size:.85rem}
+html[lang="ar"] .products-page .pd-hero h1:not([dir="ltr"]),html[lang="ar"] .products-page .pd-eyebrow,html[lang="ar"] .products-page .pd-category{font-family:'Tajawal',sans-serif;letter-spacing:normal}
+@media(max-width:900px){.products-page .pd-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.products-page .pd-grid,.products-page .pd-detail-hero{grid-template-columns:minmax(0,1fr)}.products-page .pd-header-inner{gap:10px}.products-page .pd-hero h1{font-size:clamp(52px,14vw,86px)}}
+@media(prefers-reduced-motion:reduce){.products-page .pd-card{transition:none}.products-page .pd-card:hover{transform:none}}
+
+.products-page .pd-section .pd-card h3{margin:0}

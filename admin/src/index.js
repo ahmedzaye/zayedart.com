@@ -1,3 +1,4 @@
+import { writingsApi } from './writings.js';
 import { PHOTO_DIR, SLUG, RESERVED_CATEGORIES, isDate, photoPath, validateData, webpInfo } from '../../shared/photography.mjs';
 
 /**
@@ -569,6 +570,8 @@ export default {
             if (request.method === 'GET' && url.pathname === '/api/state') {
                 return json(await getState(env));
             }
+
+            if (/^\/api\/writings(?:\/[^/]+(?:\/(?:publish|unpublish|publication))?)?$/.test(url.pathname)) return json(await writingsApi(request, env, HttpError, {gh,ghJson}));
 
             const handler = routes[`${request.method} ${url.pathname}`];
             if (!handler) throw new HttpError(404, 'Not found');

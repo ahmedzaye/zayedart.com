@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>الكتابات — Zayed Art Admin</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=JetBrains+Mono:wght@400;600&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/writings.css">
+<link rel="icon" href="data:,">
+</head>
+<body class="writings-admin">
+<header class="top">
+    <a class="brand" href="/">ZAYED<span>.</span>ART <small>ADMIN</small></a>
+    <nav aria-label="أقسام الإدارة">
+        <a id="writingsLink" href="/" >الصور</a>
+        <a id="siteLink" href="/writings.html" aria-current="page">الكتابات</a>
+    </nav>
+</header>
+<main>
+    <section class="card" aria-labelledby="w-title">
+        <div class="w-head">
+            <div><h1 id="w-title">الكتابات</h1><p class="hint">مسوداتك محفوظة بشكل خاص. لا يتم إرسال النص إلى الموقع العام عند الحفظ.</p></div>
+            <button type="button" class="btn primary" id="w-new">+ كتابة جديدة</button>
+        </div>
+        <p id="w-status" class="status" role="status" aria-live="polite"></p>
+        <div class="row filters">
+            <input type="search" id="w-search" aria-label="بحث في الصفحة الحالية" placeholder="بحث في الصفحة الحالية">
+            <select id="w-filter" aria-label="حالة الكتابة"><option value="">كل الحالات</option><option value="draft">مسودة</option><option value="published">لها نسخة مرسلة للنشر</option></select>
+            <select id="w-category-filter" aria-label="تصنيف الكتابة"><option value="">كل التصنيفات</option></select>
+            <button type="button" class="btn ghost" id="w-refresh">تحديث</button>
+        </div>
+        <div id="w-list" class="w-list"></div>
+        <div class="row w-pages">
+            <button type="button" class="btn ghost" id="w-prev">السابق</button>
+            <span id="w-page">1</span>
+            <button type="button" class="btn ghost" id="w-next">التالي</button>
+        </div>
+    </section>
+    <section class="card" id="w-editor" aria-labelledby="w-editor-heading" hidden>
+        <div class="w-head"><h2 id="w-editor-heading">كتابة جديدة</h2><span id="w-editor-state" class="w-chip">مسودة</span></div>
+        <form id="w-form">
+            <div class="w-fields">
+                <label class="w-full">العنوان <input id="w-title-input" required maxlength="200" dir="auto"></label>
+                <label>الرابط (Slug)<input id="w-slug" required maxlength="100" pattern="[a-z0-9]+(-[a-z0-9]+)*" dir="ltr" spellcheck="false"></label>
+                <label>اللغة <select id="w-lang"><option value="ar">العربية</option><option value="en">English</option></select></label>
+                <label>التصنيف <input id="w-category" maxlength="80" list="w-category-options" dir="auto"><datalist id="w-category-options"></datalist></label>
+                <label>تاريخ الكتابة (اختياري) <input id="w-date" type="date"></label>
+                <label class="w-full">الكلمات الدلالية (افصل بينها بفاصلة) <input id="w-tags" dir="auto" maxlength="1500"></label>
+                <label class="w-full">صورة غلاف من ملفات الموقع (اختياري) <input id="w-cover" dir="ltr" placeholder="/assets/example.webp" maxlength="500"></label>
+                <label class="w-full">المقتطف (اختياري) <textarea id="w-excerpt" rows="1" maxlength="500" dir="auto"></textarea></label>
+                <div class="w-full">
+                    <label for="w-content">النص</label>
+                    <div class="row w-toolbar" aria-label="تنسيق النص">
+                        <button type="button" class="btn ghost" data-format="bold">عريض</button>
+                        <button type="button" class="btn ghost" data-format="italic">مائل</button>
+                        <button type="button" class="btn ghost" data-format="heading">عنوان</button>
+                        <button type="button" class="btn ghost" data-format="quote">اقتباس</button>
+                    </div>
+                    <textarea id="w-content" rows="1" maxlength="60000" dir="rtl"></textarea>
+                    <p id="w-count" class="hint"></p>
+                </div>
+            </div>
+            <div class="actions">
+                <button class="btn primary" type="submit">حفظ الكتابة بشكل خاص</button>
+                <button class="btn ghost" type="button" id="w-preview">معاينة</button>
+                <button class="btn ghost" type="button" id="w-close">إغلاق</button>
+                <button class="btn danger" type="button" id="w-delete" hidden>حذف المسودة</button>
+                <span class="status" role="status" aria-live="polite" id="w-save-status"></span>
+            </div>
+            <div class="actions" id="w-publication-actions" hidden>
+                <button type="button" class="btn primary" id="w-publish">نشر النسخة المحفوظة</button>
+                <button type="button" class="btn danger" id="w-unpublish">إلغاء النشر</button>
+                <button type="button" class="btn ghost" id="w-check-publication">التحقق من الموقع</button>
+                <a id="w-live-link" target="_blank" rel="noopener" hidden>فتح النص على الموقع ↗</a>
+            </div>
+            <p id="w-publication-status" class="status" role="status" aria-live="polite"></p>
+            <p class="hint">الحفظ لا ينشر النص. عند النشر يصبح النص عامًا ويمكن أن يبقى في سجل GitHub حتى بعد إلغاء نشره.</p>
+        </form>
+        <article id="w-preview-box" class="w-preview" hidden aria-label="معاينة النص"></article>
+    </section>
+    <section class="card" aria-labelledby="w-import-heading">
+        <h2 id="w-import-heading">استيراد من الأرشيف</h2>
+        <p class="hint">اختر WRITING_CORPUS.md من جهازك. تتم قراءة الملف محليًا؛ لا يُرسل أي نص قبل اختيار مسودة وحفظها بنفسك. تاريخ الرسالة لا يُعتبر تاريخ كتابة.</p>
+        <label>ملف Markdown <input type="file" id="w-import-file" accept=".md,.txt,text/plain,text/markdown"></label>
+        <p id="w-import-status" class="status" role="status"></p>
+        <div id="w-import-list" class="w-list"></div>
+    </section>
+</main>
+<script type="module" src="/writings.js"></script>
+</body>
+</html>

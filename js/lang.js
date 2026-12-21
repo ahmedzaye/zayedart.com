@@ -2,6 +2,21 @@
 const translations = {
   en: {
     dir: "ltr",
+    zwSkip: "Skip to content",
+    zwAll: "All writings",
+    zwHome: "Back to studio",
+    zwFooter: "Writings by Ahmed Zayed",
+    zwRead: "Read writing",
+    zwLabel: "Personal journal",
+    zwTitle: "WRITINGS",
+    zwIntro: "Thoughts, essays and reflections by Ahmed Zayed.",
+    zwSearch: "Search",
+    zwCategory: "Category",
+    zwAllCategories: "All categories",
+    zwLangFilter: "Writing language",
+    zwAllLanguages: "All languages",
+    zwEmpty: "No writings to show yet.",
+    zwNoMatch: "No matching writings.",
 
     // Navigation
     home: "Home",
@@ -339,6 +354,21 @@ const translations = {
 
   ar: {
     dir: "rtl",
+    zwSkip: "تخطَّ إلى المحتوى",
+    zwAll: "كل الكتابات",
+    zwHome: "العودة للاستوديو",
+    zwFooter: "كتابات أحمد زايد",
+    zwRead: "قراءة النص",
+    zwLabel: "أرشيف الكتابات",
+    zwTitle: "كتابات",
+    zwIntro: "نصوص ومقالات وتأملات لأحمد زايد.",
+    zwSearch: "بحث",
+    zwCategory: "التصنيف",
+    zwAllCategories: "كل التصنيفات",
+    zwLangFilter: "لغة الكتابة",
+    zwAllLanguages: "كل اللغات",
+    zwEmpty: "لا توجد كتابات للعرض حتى الآن.",
+    zwNoMatch: "لا توجد كتابات مطابقة.",
 
     // التنقل
     home: "الرئيسية",

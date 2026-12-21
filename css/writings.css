@@ -1,0 +1,56 @@
+/* Reading experience; uses existing ZayedArt design tokens without changing main.css. */
+.zw-page { background:var(--za-bg); }
+.zw-page [hidden] { display:none !important; }
+.zw-page a:focus-visible,.zw-page button:focus-visible,.zw-page input:focus-visible,.zw-page select:focus-visible { outline:3px solid var(--za-dark); outline-offset:4px; }
+.zw-skip { position:absolute; inset-inline-start:1rem; top:.5rem; padding:.5rem; background:var(--za-accent); transform:translateY(-200%); z-index:100; }
+.zw-skip:focus { transform:none; }
+.zw-top { max-width:var(--za-max-width); margin:auto; padding:1.25rem clamp(1rem,4vw,2rem); display:flex; justify-content:space-between; align-items:center; gap:1rem; border-bottom:1px solid var(--za-border-subtle); }
+.zw-top .za-nav-brand { flex-shrink:0; }
+.zw-top-actions { display:flex; flex-wrap:wrap; justify-content:flex-end; align-items:center; gap:.75rem; font-size:.85rem; font-weight:700; }
+.zw-wrap { max-width:var(--za-max-width); margin:auto; padding:clamp(1rem,4vw,2rem); }
+.zw-hero { padding:clamp(2rem,7vw,5rem) 0 2.5rem; }
+.zw-eyebrow { display:inline-block; font-size:.78rem; letter-spacing:.12em; text-transform:uppercase; border-bottom:3px solid var(--za-accent); padding-bottom:.4rem; margin-bottom:1rem; }
+.zw-hero h1 { font-family:'Bebas Neue',sans-serif; font-size:clamp(3.8rem,10vw,8rem); line-height:.95; margin-bottom:1rem; }
+html[lang=ar] .zw-hero h1 { font-family:'Tajawal',sans-serif; font-weight:800; font-size:clamp(3rem,9vw,6rem); line-height:1.2; }
+.zw-intro { max-width:60ch; line-height:1.65; color:var(--za-text-muted); }
+.zw-filters { display:flex; flex-wrap:wrap; gap:.8rem; margin-bottom:1.5rem; }
+.zw-filters label { flex:1 1 190px; display:grid; gap:.4rem; font-size:.85rem; font-weight:700; }
+.zw-filters input,.zw-filters select { width:100%; min-width:0; background:var(--za-surface); border:1px solid var(--za-border-subtle); border-radius:var(--za-radius-small); padding:.65rem; color:var(--za-dark); }
+.zw-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr)); gap:1rem; }
+.zw-card { overflow:hidden; background:var(--za-surface); border:1px solid var(--za-border); border-radius:var(--za-radius); display:flex; flex-direction:column; overflow-wrap:anywhere; }
+.zw-card-inner { padding:clamp(1rem,3vw,1.5rem); flex:1; display:flex; flex-direction:column; gap:.65rem; }
+.zw-card h2 { font-size:clamp(1.3rem,3vw,1.7rem); line-height:1.35; }
+.zw-card h2 a:hover { text-decoration:underline; }
+.zw-meta { display:flex; flex-wrap:wrap; align-items:center; gap:.5rem; font-size:.78rem; color:var(--za-text-muted); }
+.zw-meta:empty { display:none; }
+.zw-meta time { direction:ltr; unicode-bidi:isolate; }
+.zw-excerpt { font-size:.95rem; line-height:1.7; white-space:pre-wrap; }
+.zw-read,.zw-return { display:inline-flex; align-items:center; align-self:flex-start; background:var(--za-accent); color:var(--za-dark); padding:.6rem .9rem; border:1px solid var(--za-border); border-radius:var(--za-radius-small); font-weight:700; font-size:.85rem; }
+.zw-read { margin-top:auto; }
+.zw-read:hover,.zw-return:hover { background:var(--za-dark); color:var(--za-accent); }
+.zw-cover { width:100%; max-height:440px; object-fit:contain; background:var(--za-surface-3); display:block; }
+.zw-card .zw-cover { aspect-ratio:16/9; object-fit:cover; }
+.zw-empty { padding:2rem; background:var(--za-surface); border:1px dashed var(--za-border-subtle); border-radius:var(--za-radius); text-align:center; color:var(--za-text-muted); }
+.zw-reader { max-width:900px; }
+.zw-paper { background:var(--za-surface); padding:clamp(1.2rem,5vw,3.5rem); border:1px solid var(--za-border); border-radius:var(--za-radius); overflow-wrap:anywhere; }
+.zw-paper[lang=ar],.zw-card[lang=ar] { font-family:'Tajawal',sans-serif; }
+.zw-paper[lang=en],.zw-card[lang=en] { font-family:'Plus Jakarta Sans',sans-serif; }
+.zw-article-head { display:grid; gap:.85rem; margin-bottom:1.5rem; }
+.zw-article-head h1 { font-size:clamp(2rem,5vw,3.5rem); line-height:1.25; }
+.zw-byline { font-weight:700; font-size:.9rem; }
+.zw-lead { line-height:1.7; color:var(--za-text-muted); font-size:1.1rem; white-space:pre-wrap; }
+.zw-paper .zw-cover { margin-bottom:1.5rem; border-radius:var(--za-radius-small); }
+.zw-body { font-size:clamp(1.06rem,2.1vw,1.25rem); line-height:1.95; }
+.zw-body p,.zw-body blockquote,.zw-body h3 { font-size:inherit; line-height:inherit; white-space:pre-wrap; margin:0 0 1.15em; }
+.zw-body h3 { font-size:1.25em; font-weight:800; line-height:1.5; margin-top:1.4em; }
+.zw-body blockquote { border-inline-start:3px solid var(--za-border); padding:.6rem 1rem; background:var(--za-accent-soft); }
+.zw-tags { list-style:none; display:flex; flex-wrap:wrap; gap:.5rem; padding-top:1rem; border-top:1px solid var(--za-border-subtle); }
+.zw-tags li { border:1px solid var(--za-border-subtle); padding:.2rem .65rem; border-radius:100px; font-size:.82rem; }
+.zw-return { margin-top:1rem; }
+.zw-footer { max-width:var(--za-max-width); margin:2rem auto 0; padding:1.25rem clamp(1rem,4vw,2rem); border-top:1px solid var(--za-border-subtle); display:flex; justify-content:space-between; flex-wrap:wrap; gap:.7rem; color:var(--za-text-muted); font-size:.8rem; }
+@media(max-width:480px) { .zw-top { align-items:flex-start; } .zw-top-actions { gap:.45rem; } .zw-top-actions .za-lang-btn { font-size:.75rem; } .zw-filters input,.zw-filters select { font-size:16px; } }
+
+/* Keep each writing's typography and alignment independent of the interface language. */
+.zw-paper[lang], .zw-card[lang] { text-align: start; }
+html[dir] .zw-page .zw-paper[lang] :is(h1,h2,h3),
+html[dir] .zw-page .zw-card[lang] :is(h1,h2,h3) { font-family: inherit; }

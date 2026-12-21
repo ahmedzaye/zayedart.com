@@ -3,6 +3,7 @@ import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import sharp from 'sharp';
 import { validateData, photoPath } from '../shared/photography.mjs';
+import { renderWritings } from './render-writings.mjs';
 
 const root = process.cwd();
 const dist = path.join(root, 'dist');
@@ -36,11 +37,22 @@ for (const photo of data.photos) {
 }
 await fs.mkdir(path.join(dist, 'data'), { recursive: true });
 await fs.writeFile(path.join(dist, 'data/photography.json'), JSON.stringify(data));
+const writings = renderWritings(JSON.parse(await fs.readFile(path.join(root, 'data/writings.json'), 'utf8')));
+await fs.mkdir(path.join(dist, 'writings'), { recursive: true });
+for (const writing of writings.data.writings) {
+    if (writing.coverImage) {
+        const stat = await fs.stat(path.join(dist, writing.coverImage.slice(1)));
+        if (!stat.isFile()) throw new Error('Missing writing cover: ' + writing.coverImage);
+    }
+}
+for (const [file, html] of writings.pages) await fs.writeFile(path.join(dist, 'writings', file), html);
+await fs.writeFile(path.join(dist, 'data/writings.json'), JSON.stringify(writings.data));
+
 let commit = process.env.WORKERS_CI_COMMIT_SHA || process.env.GITHUB_SHA || '';
 if (!commit) { try { commit = execFileSync('git', ['rev-parse', 'HEAD'], { cwd: root, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim(); } catch { /* local preview without git */ } }
 await fs.mkdir(path.join(dist, '_site'), { recursive: true });
 await fs.writeFile(path.join(dist, '_site/version.json'), JSON.stringify({ commit: /^[a-f0-9]{40}$/.test(commit) ? commit : null, builtAt: new Date().toISOString() }));
-await fs.writeFile(path.join(dist, '_headers'), '/_site/*\n  Cache-Control: no-store\n/data/*\n  Cache-Control: no-cache\n/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n');
+await fs.writeFile(path.join(dist, '_headers'), '/_site/*\n  Cache-Control: no-store\n/data/*\n  Cache-Control: no-cache\n/data/writings.json\n  X-Robots-Tag: noindex, nofollow\n/writings/*\n  X-Robots-Tag: noindex, nofollow\n/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n');
 await fs.writeFile(path.join(dist, 'robots.txt'), 'User-agent: *\nAllow: /\nSitemap: https://zayedart.com/sitemap.xml\n');
 const urls = ['/', '/portfolio', '/photography', '/zasnake/', '/zasnakeprivacy', '/zasnaketerms'];
 await fs.writeFile(path.join(dist, 'sitemap.xml'), '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + urls.map(url => '<url><loc>https://zayedart.com' + url + '</loc></url>').join('') + '</urlset>\n');

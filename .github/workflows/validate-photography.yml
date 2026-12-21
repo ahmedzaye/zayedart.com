@@ -16,6 +16,17 @@ jobs:
       - run: npm run validate
       - run: npm run build
       - run: npm run test:runtime
+      - name: Install Chromium for local UI checks
+        run: npx playwright install --with-deps chromium
+      - run: npm run test:browser
+      - name: Save UI screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: writings-browser-preview
+          path: test-output/writings-browser
+          if-no-files-found: ignore
+          retention-days: 7
       - name: Bundle dashboard without deployment
         run: npx --yes wrangler deploy --dry-run --config admin/wrangler.jsonc --outdir .worker-check
       - name: Save preview build

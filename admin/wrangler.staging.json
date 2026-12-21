@@ -23,7 +23,7 @@
     "SITE_ORIGIN": "https://writings-test.zayedart.com",
     "ACCESS_TEAM_DOMAIN": "broad-lab-ffa4.cloudflareaccess.com",
     "ACCESS_AUD": "971b6b58ff8e4d1c977db6055d4d4ebe69162246c23c47c48e9eac89013956e5",
-    "WRITINGS_PUBLISH_ENABLED": "1"
+    "WRITINGS_PUBLISH_ENABLED": "0"
   },
   "d1_databases": [
     {

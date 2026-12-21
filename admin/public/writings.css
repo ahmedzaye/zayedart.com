@@ -13,7 +13,7 @@
 .writings-admin .w-fields input, .writings-admin .w-fields select { width: 100%; min-width: 0; }
 .writings-admin .w-full { grid-column: 1/-1; }
 .writings-admin .w-toolbar { margin: .5rem 0; }
-.writings-admin #w-content { font-size: 1.1rem; line-height: 1.85; min-height: 300px; }
+.writings-admin #w-content { font-size: 1.1rem; line-height: 1.85;  }
 .writings-admin .w-pages { justify-content: center; }
 .writings-admin .w-preview { max-width: 740px; margin: 1.5rem auto 0; background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: clamp(1rem,4vw,2rem); overflow-wrap: anywhere; white-space: pre-wrap; line-height: 1.95; }
 .writings-admin .w-preview h2, .writings-admin .w-preview h3 { margin: .6em 0; line-height: 1.4; }
@@ -29,3 +29,6 @@
 
 /* A preview follows the selected writing language, not the Arabic dashboard. */
 .writings-admin .w-preview[lang] { text-align: start; }
+
+.writings-admin #w-content, .writings-admin #w-excerpt { box-sizing: border-box; min-height: 0; overflow-y: hidden; resize: none; width: 100%; }
+.writings-admin #w-import-list [lang] { text-align: start; }

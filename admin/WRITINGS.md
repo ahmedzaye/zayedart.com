@@ -18,7 +18,9 @@ CI validation trigger after enabling GitHub Actions.
 Enabling Github Actions is done.
 
 ## Local runtime integration test
-Run npm run test:runtime (also in CI). This uses Miniflare/workerd and a fresh emulated D1, a test-only compatibility date (2026-07-30), fake GitHub/live-site responses, and blocked outbound network. It does not provision a Cloudflare database, deploy a Worker, or mutate any repository. Hosted D1 and isolated live deployment are separate release gates.
+Run npm run test:runtime (also in CI). This uses Miniflare/workerd and a fresh emulated D1, a test-only compatibility date (2026-07-30), fake GitHub/live-site responses, and locally intercepted outbound requests (unexpected requests denied). It does not provision a Cloudflare database, deploy a Worker, or mutate any repository. Hosted D1 and isolated live deployment are separate release gates.
 
 ## Browser acceptance checks
 After npm run build, run npx playwright install chromium and npm run test:browser. Chromium tests exercise 390px mobile and 1440px desktop viewports, actual editor with local D1, and synthetic Arabic/English reader fixtures rendered only in memory. All external requests are blocked; publication disabled. Screenshots are in test-output/writings-browser and uploaded by CI. This is not a visual sign-off or a hosted Cloudflare routing test.
+
+Browser fixtures deliberately block external font requests; review typography with normal network access before release. Writing cards, readers and admin previews must align with their own language even when the UI uses the other language.

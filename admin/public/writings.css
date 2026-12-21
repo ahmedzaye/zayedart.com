@@ -26,3 +26,6 @@
     .writings-admin .w-row .btn { width: 100%; }
     .writings-admin .w-fields input, .writings-admin .w-fields textarea, .writings-admin .w-fields select { font-size: 16px; }
 }
+
+/* A preview follows the selected writing language, not the Arabic dashboard. */
+.writings-admin .w-preview[lang] { text-align: start; }

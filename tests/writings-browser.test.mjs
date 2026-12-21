@@ -70,11 +70,18 @@ test('Chromium mobile and desktop: public reader and private dashboard', {timeou
             const page=await context.newPage(),errors=[];
             page.on('pageerror',error=>errors.push(error.message));
             const noOverflow=async(label)=>assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+1),name+' '+label+' horizontal overflow');
+            const assertReadingAlignment=async(selector,dir)=>{
+                const style=await page.locator(selector).evaluate(el=>({dir:getComputedStyle(el).direction,align:getComputedStyle(el).textAlign}));
+                assert.equal(style.dir,dir,name+' '+selector+' direction');
+                assert.ok(style.align==='start'||style.align===(dir==='rtl'?'right':'left'),name+' '+selector+' alignment: '+style.align);
+            };
             try{
                 await page.goto(origin+'/writings/');
                 await page.locator('#zw-filters').waitFor({state:'visible'});
                 assert.equal(await page.locator('html').getAttribute('dir'),locale.startsWith('ar')?'rtl':'ltr');
                 assert.equal(await page.locator('.zw-card:visible').count(),2);
+                await assertReadingAlignment('.zw-card[lang=ar] h2','rtl');
+                await assertReadingAlignment('.zw-card[lang=en] h2','ltr');
                 await noOverflow('public list');
                 await page.screenshot({path:path.join(screenshotDir,name+'-list.png'),fullPage:true});
                 await page.locator('#zw-lang-filter').selectOption('ar');
@@ -88,13 +95,20 @@ test('Chromium mobile and desktop: public reader and private dashboard', {timeou
                 assert.equal(await page.locator('.zw-body strong').textContent(),'عنوان عريض');
                 assert.equal(await page.locator('.zw-body script').count(),0);
                 assert.match(await page.locator('.zw-body').textContent(),/<script>alert\(1\)<\/script>/);
+                await assertReadingAlignment('.zw-paper h1','rtl');
+                await assertReadingAlignment('.zw-body p','rtl');
                 await noOverflow('Arabic article');
                 await page.screenshot({path:path.join(screenshotDir,name+'-reader-ar.png'),fullPage:true});
                 await page.locator('#zw-language').click();
                 assert.equal(await page.locator('html').getAttribute('dir'),locale.startsWith('ar')?'ltr':'rtl');
                 assert.equal(await page.locator('.zw-paper').getAttribute('dir'),'rtl');
+                await assertReadingAlignment('.zw-paper h1','rtl');
+                await assertReadingAlignment('.zw-body p','rtl');
                 await page.goto(origin+'/writings/ui-en');
                 assert.equal(await page.locator('.zw-paper').getAttribute('dir'),'ltr');
+                await assertReadingAlignment('.zw-paper h1','ltr');
+                await assertReadingAlignment('.zw-body p','ltr');
+                await assertReadingAlignment('.zw-body blockquote','ltr');
                 await noOverflow('English article');
                 await page.screenshot({path:path.join(screenshotDir,name+'-reader-en.png'),fullPage:true});
                 await page.goto(origin+'/writings.html');
@@ -107,6 +121,12 @@ test('Chromium mobile and desktop: public reader and private dashboard', {timeou
                 await page.locator('#w-preview-box').waitFor({state:'visible'});
                 assert.equal(await page.locator('#w-preview-box strong').textContent(),'عريض');
                 assert.equal(await page.locator('#w-publication-actions').isVisible(),false);
+                await assertReadingAlignment('#w-preview-box p:last-child','rtl');
+                await page.locator('#w-lang').selectOption('en');
+                await page.locator('#w-preview').click();
+                await assertReadingAlignment('#w-preview-box p:last-child','ltr');
+                await page.locator('#w-lang').selectOption('ar');
+                await page.locator('#w-preview').click();
                 await noOverflow('editor preview');
                 await page.screenshot({path:path.join(screenshotDir,name+'-editor.png'),fullPage:true});
                 await page.locator('#w-form button[type=submit]').click();

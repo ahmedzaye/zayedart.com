@@ -49,3 +49,8 @@ html[lang=ar] .zw-hero h1 { font-family:'Tajawal',sans-serif; font-weight:800; f
 .zw-return { margin-top:1rem; }
 .zw-footer { max-width:var(--za-max-width); margin:2rem auto 0; padding:1.25rem clamp(1rem,4vw,2rem); border-top:1px solid var(--za-border-subtle); display:flex; justify-content:space-between; flex-wrap:wrap; gap:.7rem; color:var(--za-text-muted); font-size:.8rem; }
 @media(max-width:480px) { .zw-top { align-items:flex-start; } .zw-top-actions { gap:.45rem; } .zw-top-actions .za-lang-btn { font-size:.75rem; } .zw-filters input,.zw-filters select { font-size:16px; } }
+
+/* Keep each writing's typography and alignment independent of the interface language. */
+.zw-paper[lang], .zw-card[lang] { text-align: start; }
+html[dir] .zw-page .zw-paper[lang] :is(h1,h2,h3),
+html[dir] .zw-page .zw-card[lang] :is(h1,h2,h3) { font-family: inherit; }

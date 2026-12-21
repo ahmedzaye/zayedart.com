@@ -16,3 +16,6 @@ Full CI validation is required before production release.
 CI validation trigger after enabling GitHub Actions.
 
 Enabling Github Actions is done.
+
+## Local runtime integration test
+Run npm run test:runtime (also in CI). This uses Miniflare/workerd and a fresh emulated D1, a test-only compatibility date (2026-07-30), fake GitHub/live-site responses, and blocked outbound network. It does not provision a Cloudflare database, deploy a Worker, or mutate any repository. Hosted D1 and isolated live deployment are separate release gates.

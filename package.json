@@ -10,7 +10,7 @@
     "validate": "node scripts/validate-photography.mjs",
     "build": "npm test && node scripts/build-site.mjs",
     "test:runtime": "node --test tests/writings-runtime.test.mjs",
-    "test:browser": "node --test tests/writings-browser.test.mjs"
+    "test:browser": "node --test tests/writings-browser.test.mjs tests/products-browser.test.mjs"
   },
   "devDependencies": {
     "sharp": "0.34.5",

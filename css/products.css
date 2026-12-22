@@ -50,3 +50,11 @@ html[lang="ar"] .products-page .pd-hero h1:not([dir="ltr"]),html[lang="ar"] .pro
 @media(prefers-reduced-motion:reduce){.products-page .pd-card{transition:none}.products-page .pd-card:hover{transform:none}}
 
 .products-page .pd-section .pd-card h3{margin:0}
+
+/* Visible availability; drafts do not imply a download. */
+.products-page .pd-status{align-self:flex-start;display:inline-flex;max-width:100%;padding:6px 11px;border:1px solid var(--za-border);border-radius:999px;font-size:.78rem;font-weight:700;line-height:1.35;background:var(--za-accent);color:var(--za-dark)}
+.products-page .pd-status-draft{background:var(--za-surface);color:var(--za-text);border-color:var(--za-border)}
+.products-page .pd-card-info .pd-status{margin-block:0 2px}
+.products-page .pd-card-info>p{margin:0}
+.products-page .pd-card-info .pd-product-name{min-width:0}
+@media(max-width:600px){.products-page .pd-grid{gap:18px}.products-page .pd-card-info{padding:18px;gap:10px}.products-page .pd-card .pd-visual{aspect-ratio:16/9}.products-page .pd-action{min-height:44px;align-items:center}}

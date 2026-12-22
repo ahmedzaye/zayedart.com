@@ -3,17 +3,53 @@
     {
       "slug": "zaquarry",
       "name": "ZaQuarry",
-      "draft": true
+      "draft": true,
+      "category": {
+        "en": "Quarry management software",
+        "ar": "برنامج لإدارة المحاجر"
+      },
+      "summary": {
+        "en": "A software project for organizing quarry accounts and operational records.",
+        "ar": "مشروع برنامج لتنظيم حسابات المحاجر وسجلات التشغيل."
+      },
+      "status": {
+        "en": "In development",
+        "ar": "قيد التطوير"
+      }
     },
     {
       "slug": "zawallet",
       "name": "ZaWallet",
-      "draft": true
+      "draft": true,
+      "category": {
+        "en": "Personal finance app",
+        "ar": "تطبيق لإدارة المال الشخصي"
+      },
+      "summary": {
+        "en": "A personal finance app for tracking wallets, transactions, budgets and planned obligations.",
+        "ar": "تطبيق لمتابعة المحافظ والمعاملات والميزانيات والالتزامات المالية المخططة."
+      },
+      "status": {
+        "en": "In development",
+        "ar": "قيد التطوير"
+      }
     },
     {
       "slug": "zamister",
       "name": "ZaMister",
-      "draft": true
+      "draft": true,
+      "category": {
+        "en": "Digital product",
+        "ar": "منتج رقمي"
+      },
+      "summary": {
+        "en": "Product details are being prepared; no release or download is announced.",
+        "ar": "تفاصيل المنتج قيد التجهيز، ولم يتم الإعلان عن إصدار أو رابط تحميل."
+      },
+      "status": {
+        "en": "Details pending",
+        "ar": "التفاصيل قريبًا"
+      }
     },
     {
       "slug": "zasnake",
@@ -28,7 +64,11 @@
       },
       "icon": "/assets/ZaSnake/ZaSnakeIcon.jpg",
       "cover": "/assets/ZaSnake/1%20%281%29.jpg",
-      "existingPage": "/zasnake/"
+      "existingPage": "/zasnake/",
+      "status": {
+        "en": "Product page available",
+        "ar": "صفحة المنتج متاحة"
+      }
     }
   ]
 }

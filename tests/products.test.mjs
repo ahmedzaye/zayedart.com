@@ -8,6 +8,16 @@ test('catalog links to every product and retains existing ZaSnake URL', () => {
  for (const p of products) assert.ok(html.includes(p.existingPage || '/products/' + p.slug + '/'));
  assert.match(html, /\/zasnake\//);
 });
+test('bilingual product cards have content and clear availability status', () => {
+ const html = renderCatalog(products);
+ for (const p of products) {
+  assert.ok(p.summary?.en && p.summary?.ar && p.status?.en && p.status?.ar);
+  assert.ok(html.includes('data-i18n="'+p.slug+'_summary"'));
+  assert.ok(html.includes('data-i18n="'+p.slug+'_status"'));
+ }
+ assert.match(html,/pd-status-draft/);
+ assert.doesNotMatch(html,/ZaQMAS/);
+});
 test('drafts are noindex and contain no invented download links', () => {
  const p = products.find(p => p.draft);
  const html = renderLanding(p, products);

@@ -2,6 +2,7 @@
 const translations = {
   en: {
     dir: "ltr",
+    productsNav: "Products",
     zwSkip: "Skip to content",
     zwAll: "All writings",
     zwHome: "Back to studio",
@@ -354,6 +355,7 @@ const translations = {
 
   ar: {
     dir: "rtl",
+    productsNav: "المنتجات",
     zwSkip: "تخطَّ إلى المحتوى",
     zwAll: "كل الكتابات",
     zwHome: "العودة للاستوديو",

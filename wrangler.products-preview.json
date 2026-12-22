@@ -1,0 +1,12 @@
+{
+  "name": "zayedart-products-test",
+  "workers_dev": true,
+  "preview_urls": false,
+  "compatibility_date": "2026-09-15",
+  "assets": {
+    "directory": "./dist"
+  },
+  "build": {
+    "command": "npm run build"
+  }
+}

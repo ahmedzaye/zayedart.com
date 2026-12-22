@@ -1,0 +1,67 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { createServer } from 'node:http';
+import { readFile, mkdir } from 'node:fs/promises';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { chromium } from 'playwright';
+
+const root = fileURLToPath(new URL('../', import.meta.url));
+const dist = path.join(root, 'dist');
+const screenshots = path.join(root, 'test-output/products-browser');
+const mime = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.png': 'image/png', '.webp': 'image/webp', '.jpg': 'image/jpeg', '.svg': 'image/svg+xml' };
+
+test('Products catalog and drafts: Arabic/English mobile and desktop browser QA', { timeout: 120000 }, async () => {
+  await mkdir(screenshots, { recursive: true });
+  let browser;
+  const server = createServer(async (req, res) => {
+    try {
+      const url = new URL(req.url, 'http://localhost');
+      let pathname = decodeURIComponent(url.pathname);
+      if (pathname.includes('\\') || pathname.split('/').includes('..') || !pathname.startsWith('/')) { res.writeHead(400); res.end(); return; }
+      if (pathname.endsWith('/')) pathname += 'index.html';
+      const filepath = path.resolve(dist, '.' + pathname);
+      if (!filepath.startsWith(dist + path.sep)) { res.writeHead(404); res.end(); return; }
+      const bytes = await readFile(filepath);
+      res.writeHead(200, { 'content-type': mime[path.extname(filepath)] || 'application/octet-stream' });
+      res.end(bytes);
+    } catch { res.writeHead(404); res.end(); }
+  });
+  try {
+    await new Promise((resolve, reject) => { server.once('error', reject); server.listen(0, '127.0.0.1', resolve); });
+    const origin = 'http://127.0.0.1:' + server.address().port;
+    browser = await chromium.launch({ headless: true });
+    for (const [device, width, height, locale] of [['mobile', 390, 844, 'ar-EG'], ['desktop', 1440, 900, 'en-US']]) {
+      const context = await browser.newContext({ viewport: { width, height }, locale });
+      await context.route('**/*', route => new URL(route.request().url()).origin === origin ? route.continue() : route.abort());
+      const page = await context.newPage();
+      const errors = [];
+      page.on('pageerror', err => errors.push(err.message));
+      try {
+        await page.goto(origin + '/products/');
+        await page.locator('.pd-card').first().waitFor();
+        assert.equal(await page.locator('.pd-card').count(), 4);
+        assert.equal(await page.locator('html').getAttribute('dir'), locale.startsWith('ar') ? 'rtl' : 'ltr');
+        assert.equal(await page.locator('.pd-status-draft').count(), 3);
+        assert.equal(await page.locator('.pd-card[href="/zasnake/"]').count(), 1);
+        assert.ok(await page.locator('.pd-card').first().textContent().then(s => s.includes('ZaQuarry')));
+        assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), device + ' catalog overflow');
+        await page.screenshot({ path: path.join(screenshots, device + '-catalog.png'), fullPage: true });
+        await page.locator('#pd-lang').click();
+        assert.equal(await page.locator('html').getAttribute('dir'), locale.startsWith('ar') ? 'ltr' : 'rtl');
+        assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), device + ' switched catalog overflow');
+        await page.locator('.pd-card[href="/products/zaquarry/"]').click();
+        await page.locator('.pd-detail-hero').waitFor();
+        assert.match(await page.locator('h1').textContent(), /ZaQuarry/);
+        assert.equal(await page.locator('meta[name="robots"]').getAttribute('content'), 'noindex, follow');
+        assert.equal(await page.locator('a.pd-cta').count(), 0);
+        assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), device + ' draft overflow');
+        await page.screenshot({ path: path.join(screenshots, device + '-zaquarry.png'), fullPage: true });
+        assert.deepEqual(errors, [], device + ' browser errors');
+      } finally { await context.close(); }
+    }
+  } finally {
+    await browser?.close();
+    await new Promise(resolve => server.close(resolve));
+  }
+});

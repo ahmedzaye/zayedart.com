@@ -163,3 +163,44 @@ html[dir="rtl"] .snake-page .snake-mode-card { text-align: start; }
 @media (prefers-reduced-motion: reduce) {
   .snake-page *, .snake-page *::before, .snake-page *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
 }
+
+/* Products navigation and feature contrast */
+.snake-features-section .za-heading,
+.snake-features-section .za-label {
+    color: var(--za-dark);
+}
+
+.snake-features-section .za-label::after {
+    background: var(--za-dark);
+}
+
+.snake-back-products {
+    display: inline-flex;
+    align-items: center;
+    min-height: 36px;
+    color: var(--za-dark);
+    font-size: .78rem;
+    font-weight: 700;
+    white-space: nowrap;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
+.snake-page .za-nav.scrolled .snake-back-products {
+    color: var(--za-white);
+}
+
+@media (max-width: 480px) {
+    .snake-nav-actions {
+        gap: .45rem;
+    }
+    .snake-page .za-nav-brand {
+        font-size: 1.1rem;
+    }
+    .snake-page .za-nav {
+        padding-inline: .75rem;
+    }
+    .snake-back-products {
+        font-size: .7rem;
+    }
+}

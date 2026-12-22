@@ -27,7 +27,7 @@ test('a fully populated product renders localized sections, real links and SEO m
  assert.match(html,/https:\/\/zayedart\.com\/products\/test-fixture\//);
  assert.match(html,/https:\/\/example\.com\/download/);
  assert.match(html,/data-product-alt="test-fixture_ss0"/);
- assert.match(html,/<h3 dir="ltr">ZaQMAS<\/h3>/);
+ assert.match(html,/<h3 dir="ltr">ZaQuarry<\/h3>/);
  assert.throws(()=>validateProducts({products:[{...p,downloads:[{url:'javascript:alert(1)',label:{en:'Download',ar:'تحميل'}}]}]}));
 });
 test('build emits a catalog, individual pages and translations into a temporary directory', async () => {

@@ -54,3 +54,6 @@ html[lang=ar] .zw-hero h1 { font-family:'Tajawal',sans-serif; font-weight:800; f
 .zw-paper[lang], .zw-card[lang] { text-align: start; }
 html[dir] .zw-page .zw-paper[lang] :is(h1,h2,h3),
 html[dir] .zw-page .zw-card[lang] :is(h1,h2,h3) { font-family: inherit; }
+
+/* Center the header language control without changing shared menu spacing. */
+.zw-top-actions .za-lang-btn { margin-top:0; }

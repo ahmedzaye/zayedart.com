@@ -29,13 +29,17 @@
         "ar": "تطبيق لإدارة المال الشخصي"
       },
       "summary": {
-        "en": "A personal finance app for tracking wallets, transactions, budgets and planned obligations.",
-        "ar": "تطبيق لمتابعة المحافظ والمعاملات والميزانيات والالتزامات المالية المخططة."
+        "en": "Track daily spending across your wallets and see what’s left. Switch to Planner to budget for upcoming payments.",
+        "ar": "سجّل مصروفاتك اليومية وتابع المتبقي في كل محفظة. انتقل إلى وضع التخطيط لتوزيع ميزانيتك على الالتزامات القادمة."
       },
       "status": {
-        "en": "In development",
-        "ar": "قيد التطوير"
-      }
+        "en": "In testing",
+        "ar": "قيد التجربة"
+      },
+      "cover": "/assets/ZaWallet/02-product-card.webp",
+      "banner": "/assets/ZaWallet/03-hero-banner.webp",
+      "projectCover": "/assets/ZaWallet/01-project-cover.webp",
+      "icon": "/assets/ZaWallet/mark-color.svg"
     },
     {
       "slug": "zamister",

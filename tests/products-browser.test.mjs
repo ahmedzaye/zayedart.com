@@ -74,20 +74,25 @@ test('Products catalog and drafts: Arabic/English mobile and desktop browser QA'
           await page.locator('#pd-lang').click();
         }
         assert.equal(await page.locator('.snake-links a').first().getAttribute('href'), '/zasnake/');
-        await page.locator('.pd-card[href="/products/zawallet/"]').click();
-        assert.equal(await page.locator('h1').innerText(), 'ZaWallet');
-        assert.equal(await page.locator('.pd-gallery, .pd-cta').count(), 0);
-        assert.equal(await page.locator('.pd-banner').evaluate(async img => {
-          await img.decode();
-          return img.naturalWidth;
-        }), 2520);
-        await page.locator('.pd-icon').evaluate(img => img.decode());
-        for (let i = 0; i < 2; i++) {
-          const lang = await page.locator('html').getAttribute('lang');
-          assert.equal(await page.locator('.pd-detail-hero .pd-status').innerText(), lang === 'ar' ? 'قيد التجربة' : 'In testing');
-          assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
-          await page.screenshot({ path: path.join(screenshots, device + '-zawallet-' + lang + '.png') });
-          await page.locator('#pd-lang').click();
+        for (const [slug, name, ar, en] of [
+          ['zawallet', 'ZaWallet', 'قيد التجربة', 'In testing'],
+          ['zamister', 'ZaMister', 'قريبًا', 'Coming soon'],
+        ]) {
+          await page.locator('.pd-card[href="/products/' + slug + '/"]').click();
+          assert.equal(await page.locator('h1').innerText(), name);
+          assert.equal(await page.locator('.pd-gallery, .pd-cta').count(), 0);
+          assert.equal(await page.locator('.pd-banner').evaluate(async img => {
+            await img.decode();
+            return img.naturalWidth;
+          }), 2520);
+          await page.locator('.pd-icon').evaluate(img => img.decode());
+          for (let i = 0; i < 2; i++) {
+            const lang = await page.locator('html').getAttribute('lang');
+            assert.equal(await page.locator('.pd-detail-hero .pd-status').innerText(), lang === 'ar' ? ar : en);
+            assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
+            await page.screenshot({ path: path.join(screenshots, device + '-' + slug + '-' + lang + '.png') });
+            await page.locator('#pd-lang').click();
+          }
         }
         assert.deepEqual(errors, [], device + ' browser errors');
       } finally { await context.close(); }

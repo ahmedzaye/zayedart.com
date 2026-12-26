@@ -46,17 +46,21 @@
       "name": "ZaMister",
       "draft": true,
       "category": {
-        "en": "Digital product",
-        "ar": "منتج رقمي"
+        "en": "Private tutoring management",
+        "ar": "إدارة الدروس الخصوصية"
       },
       "summary": {
-        "en": "Product details are being prepared; no release or download is announced.",
-        "ar": "تفاصيل المنتج قيد التجهيز، ولم يتم الإعلان عن إصدار أو رابط تحميل."
+        "en": "Organize your tutoring schedule, manage student groups and record payments. Review your lesson count and total payments each month.",
+        "ar": "نظّم مواعيد دروسك ومجموعات طلابك وسجّل المدفوعات. راجع عدد الحصص وإجمالي ما حصّلته كل شهر."
       },
       "status": {
-        "en": "Details pending",
-        "ar": "التفاصيل قريبًا"
-      }
+        "en": "Coming soon",
+        "ar": "قريبًا"
+      },
+      "cover": "/assets/ZaMister/02-product-card.webp",
+      "banner": "/assets/ZaMister/03-hero-banner.webp",
+      "projectCover": "/assets/ZaMister/01-project-cover.webp",
+      "icon": "/assets/ZaMister/icon-512.png"
     },
     {
       "slug": "zasnake",

@@ -69,4 +69,4 @@ html[lang="ar"] .products-page .pd-hero h1:not([dir="ltr"]),html[lang="ar"] .pro
 .pd-detail-hero:has(.pd-icon) .pd-icon{float:inline-start;margin-inline-end:20px}.pd-detail-hero:has(.pd-icon) h1{margin-bottom:12px}
 
 .products-page img[src="/assets/ZaWallet/mark-color.svg"] {object-fit:contain;background:white;padding:6px}
-.products-page .pd-card:is([href="/products/zawallet/"],[href="/products/zamister/"]) .pd-visual {aspect-ratio:4/3}
+.products-page .pd-card:is([href="/products/zawallet/"],[href="/products/zamister/"],[href="/products/zafleet/"]) .pd-visual {aspect-ratio:4/3}

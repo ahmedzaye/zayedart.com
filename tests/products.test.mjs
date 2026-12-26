@@ -63,3 +63,15 @@ test('build emits a catalog, individual pages and translations into a temporary 
   await assert.rejects(access(join(dist,'products','existing-fixture','index.html')));
  } finally { await rm(root,{recursive:true,force:true}); }
 });
+
+test('ZaQuarry keeps the testing label, distinct campaign assets and concise introduction', () => {
+ const p = products.find(item => item.slug === 'zaquarry');
+ const html = renderLanding(p, products);
+ assert.equal(p.status.ar, 'قيد التجربة');
+ assert.equal(p.status.en, 'In testing');
+ assert.ok(p.draft);
+ assert.ok(renderCatalog(products).includes('/ZaQuarry/02-product-card.webp'));
+ assert.ok(html.includes('/ZaQuarry/03-hero-banner.webp'));
+ assert.ok(html.includes('/ZaQuarry/01-project-cover.webp'));
+ assert.doesNotMatch(html, /class="pd-cta"|class="pd-gallery"/);
+});

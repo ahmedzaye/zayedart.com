@@ -9,13 +9,16 @@
         "ar": "برنامج لإدارة المحاجر"
       },
       "summary": {
-        "en": "A software project for organizing quarry accounts and operational records.",
-        "ar": "مشروع برنامج لتنظيم حسابات المحاجر وسجلات التشغيل."
+        "en": "ZaQuarry brings daily quarry operations and accounts together on Windows. Record sales tickets, check customer balances and compare income and expenses in one place.",
+        "ar": "يجمع البرنامج عمليات المحجر وحساباته اليومية في مكان واحد على ويندوز. سجّل بونات البيع، وراجع أرصدة العملاء، وقارن الإيرادات بالمصروفات."
       },
       "status": {
-        "en": "In development",
-        "ar": "قيد التطوير"
-      }
+        "en": "In testing",
+        "ar": "قيد التجربة"
+      },
+      "cover": "/assets/ZaQuarry/02-product-card.webp",
+      "banner": "/assets/ZaQuarry/03-hero-banner.webp",
+      "projectCover": "/assets/ZaQuarry/01-project-cover.webp"
     },
     {
       "slug": "zawallet",

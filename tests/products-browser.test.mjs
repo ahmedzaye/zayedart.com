@@ -56,6 +56,12 @@ test('Products catalog and drafts: Arabic/English mobile and desktop browser QA'
         assert.equal(await page.locator('meta[name="robots"]').getAttribute('content'), 'noindex, follow');
         assert.equal(await page.locator('a.pd-cta').count(), 0);
         assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), device + ' draft overflow');
+        assert.equal(await page.locator('.pd-gallery').count(), 0);
+        assert.equal(await page.locator('.pd-banner').count(), 1);
+        await page.locator('img').evaluateAll(images => Promise.all(images.map(img => {
+          img.loading = 'eager';
+          return img.decode();
+        })));
         await page.screenshot({ path: path.join(screenshots, device + '-zaquarry.png'), fullPage: true });
         assert.deepEqual(errors, [], device + ' browser errors');
       } finally { await context.close(); }

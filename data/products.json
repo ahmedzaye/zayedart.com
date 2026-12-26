@@ -62,16 +62,18 @@
         "ar": "لعبة أندرويد"
       },
       "summary": {
-        "en": "A modern take on the classic Snake game for Android, with three game modes and colorful customization.",
-        "ar": "تجربة عصرية للعبة الثعبان الكلاسيكية على أندرويد، بثلاثة أنماط للعب وخيارات تخصيص متنوعة."
+        "en": "Chase apples in Classic, race the clock in Time Attack or relax in Zen. Pick your snake’s look and play in Arabic or English on Android.",
+        "ar": "اجمع التفاح في النمط الكلاسيكي، أو سابق الوقت، أو العب بهدوء في نمط Zen. اختر شكل الثعبان والعب بالعربية أو الإنجليزية على أندرويد."
       },
-      "icon": "/assets/ZaSnake/ZaSnakeIcon.jpg",
-      "cover": "/assets/ZaSnake/1%20%281%29.jpg",
-      "existingPage": "/zasnake/",
+      "icon": "/assets/ZaSnake/icon.png",
+      "cover": "/assets/ZaSnake/02-product-card.webp",
       "status": {
-        "en": "Product page available",
-        "ar": "صفحة المنتج متاحة"
-      }
+        "en": "Closed testing",
+        "ar": "قيد التجربة المغلقة"
+      },
+      "draft": true,
+      "banner": "/assets/ZaSnake/03-hero-banner.webp",
+      "projectCover": "/assets/ZaSnake/01-project-cover.webp"
     }
   ]
 }

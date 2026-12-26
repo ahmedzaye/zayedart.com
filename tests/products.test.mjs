@@ -3,10 +3,19 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { validateProducts, renderCatalog, renderLanding } from '../shared/products.mjs';
 const products = validateProducts(JSON.parse(readFileSync(new URL('../data/products.json', import.meta.url), 'utf8')));
-test('catalog links to every product and retains existing ZaSnake URL', () => {
+test('catalog links to every product including the ZaSnake introduction', () => {
  const html = renderCatalog(products);
  for (const p of products) assert.ok(html.includes(p.existingPage || '/products/' + p.slug + '/'));
- assert.match(html, /\/zasnake\//);
+ assert.ok(html.includes('href="/products/zasnake/"'));
+});
+test('ZaSnake retains its detailed page and legal links without a public download', () => {
+ const game = products.find(p => p.slug === 'zasnake');
+ const html = renderLanding(game, products);
+ assert.ok(game.draft);
+ for (const url of ['/zasnake/', '/zasnakeprivacy', '/zasnaketerms', 'mailto:ahmed@zayedart.com']) {
+  assert.ok(html.includes('href="' + url + '"'));
+ }
+ assert.doesNotMatch(html, /class="pd-gallery"|class="pd-cta"|play\.google\.com/);
 });
 test('bilingual product cards have content and clear availability status', () => {
  const html = renderCatalog(products);

@@ -42,8 +42,8 @@ test('Products catalog and drafts: Arabic/English mobile and desktop browser QA'
         await page.locator('.pd-card').first().waitFor();
         assert.equal(await page.locator('.pd-card').count(), 4);
         assert.equal(await page.locator('html').getAttribute('dir'), locale.startsWith('ar') ? 'rtl' : 'ltr');
-        assert.equal(await page.locator('.pd-status-draft').count(), 3);
-        assert.equal(await page.locator('.pd-card[href="/zasnake/"]').count(), 1);
+        assert.equal(await page.locator('.pd-status-draft').count(), 4);
+        assert.equal(await page.locator('.pd-card[href="/products/zasnake/"]').count(), 1);
         assert.ok(await page.locator('.pd-card').first().textContent().then(s => s.includes('ZaQuarry')));
         assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), device + ' catalog overflow');
         await page.screenshot({ path: path.join(screenshots, device + '-catalog.png'), fullPage: true });
@@ -63,6 +63,17 @@ test('Products catalog and drafts: Arabic/English mobile and desktop browser QA'
           return img.decode();
         })));
         await page.screenshot({ path: path.join(screenshots, device + '-zaquarry.png'), fullPage: true });
+        await page.locator('.pd-card[href="/products/zasnake/"]').click();
+        await page.locator('.pd-banner').evaluate(img => img.decode());
+        assert.equal(await page.locator('h1').innerText(), 'ZaSnake');
+        for (let i = 0; i < 2; i++) {
+          const lang = await page.locator('html').getAttribute('lang');
+          assert.equal(await page.locator('.pd-detail-hero .pd-status').innerText(), lang === 'ar' ? 'قيد التجربة المغلقة' : 'Closed testing');
+          assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
+          await page.screenshot({ path: path.join(screenshots, device + '-zasnake-' + lang + '.png') });
+          await page.locator('#pd-lang').click();
+        }
+        assert.equal(await page.locator('.snake-links a').first().getAttribute('href'), '/zasnake/');
         assert.deepEqual(errors, [], device + ' browser errors');
       } finally { await context.close(); }
     }

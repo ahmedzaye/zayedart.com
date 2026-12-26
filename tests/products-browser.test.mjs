@@ -40,9 +40,9 @@ test('Products catalog and drafts: Arabic/English mobile and desktop browser QA'
       try {
         await page.goto(origin + '/products/');
         await page.locator('.pd-card').first().waitFor();
-        assert.equal(await page.locator('.pd-card').count(), 4);
+        assert.equal(await page.locator('.pd-card').count(), 5);
         assert.equal(await page.locator('html').getAttribute('dir'), locale.startsWith('ar') ? 'rtl' : 'ltr');
-        assert.equal(await page.locator('.pd-status-draft').count(), 4);
+        assert.equal(await page.locator('.pd-status-draft').count(), 5);
         assert.equal(await page.locator('.pd-card[href="/products/zasnake/"]').count(), 1);
         assert.ok(await page.locator('.pd-card').first().textContent().then(s => s.includes('ZaQuarry')));
         assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), device + ' catalog overflow');
@@ -77,6 +77,7 @@ test('Products catalog and drafts: Arabic/English mobile and desktop browser QA'
         for (const [slug, name, ar, en] of [
           ['zawallet', 'ZaWallet', 'قيد التجربة', 'In testing'],
           ['zamister', 'ZaMister', 'قريبًا', 'Coming soon'],
+          ['zafleet', 'ZaFleet', 'نموذج تجريبي', 'Prototype'],
         ]) {
           await page.locator('.pd-card[href="/products/' + slug + '/"]').click();
           assert.equal(await page.locator('h1').innerText(), name);

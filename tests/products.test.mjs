@@ -84,3 +84,10 @@ test('ZaQuarry keeps the testing label, distinct campaign assets and concise int
  assert.ok(html.includes('/ZaQuarry/01-project-cover.webp'));
  assert.doesNotMatch(html, /class="pd-cta"|class="pd-gallery"/);
 });
+
+test('ZaQuarry uses its official brand symbol in catalog and landing', () => {
+ const quarry = products.find(p => p.slug === 'zaquarry');
+ assert.equal(quarry.icon, '/assets/ZaQuarry/mark-gold.svg');
+ assert.ok(renderCatalog(products).includes('src="' + quarry.icon + '"'));
+ assert.ok(renderLanding(quarry, products).includes('class="pd-icon" src="' + quarry.icon + '"'));
+});

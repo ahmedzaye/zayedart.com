@@ -1,5 +1,12 @@
 # ZayedArt — Project State
 
+## Product card consistency verified 2026-12-27
+
+- [PR #16](https://github.com/ahmedzaye/zayedart.com/pull/16) merged at `908362be8542be05d97f6598fd7d6455933c7d87` with owner authorization. Unified card image areas at 4:3 and added the official ZaQuarry gold symbol.
+- Validate workflow #52138666363 and post-merge #52138908129 succeeded, including build and browser tests. Live `/_site/version.json` matched the merge commit. Live catalog inspection measured all five image areas at 372.55 × 279.41 px and confirmed a title logo on each card.
+- This documentation-only update may trigger automatic CI and Cloudflare builds. No deployment settings changed.
+
+
 Last updated: 2026-12-23 (Asia/Dubai). Canonical on main; see AGENTS.md.
 
 ## Current priority: Website Experience

@@ -15,7 +15,7 @@
 .products-page .pd-card{display:flex;flex-direction:column;overflow:hidden;min-width:0;border:1px solid var(--za-border);border-radius:var(--za-radius);background:var(--za-surface);color:var(--za-text);box-shadow:0 4px 0 var(--za-dark)}
 .products-page .pd-card:hover{transform:translateY(-3px);box-shadow:0 7px 0 var(--za-dark)}
 .products-page .pd-card:focus-visible,.products-page a:focus-visible,.products-page button:focus-visible{outline:3px solid #578800;outline-offset:4px}
-.products-page .pd-visual{aspect-ratio:16/10;background:var(--za-dark);display:grid;place-items:center;overflow:hidden;min-width:0;border-bottom:1px solid var(--za-border)}
+.products-page .pd-visual{aspect-ratio:4/3;background:var(--za-dark);display:grid;place-items:center;overflow:hidden;min-width:0;border-bottom:1px solid var(--za-border)}
 .products-page .pd-visual img{width:100%;height:100%;object-fit:contain;display:block}
 .products-page .pd-placeholder{color:var(--za-white);padding:24px;text-align:center;align-content:center;gap:8px;background:var(--za-dark);background-image:linear-gradient(rgba(185,255,102,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(185,255,102,.07) 1px,transparent 1px);background-size:26px 26px}
 .products-page .pd-placeholder strong{font-family:'Bebas Neue',sans-serif;color:var(--za-accent);font-size:clamp(30px,4vw,56px);line-height:1}
@@ -57,7 +57,7 @@ html[lang="ar"] .products-page .pd-hero h1:not([dir="ltr"]),html[lang="ar"] .pro
 .products-page .pd-card-info .pd-status{margin-block:0 2px}
 .products-page .pd-card-info>p{margin:0}
 .products-page .pd-card-info .pd-product-name{min-width:0}
-@media(max-width:600px){.products-page .pd-grid{gap:18px}.products-page .pd-card-info{padding:18px;gap:10px}.products-page .pd-card .pd-visual{aspect-ratio:16/9}.products-page .pd-action{min-height:44px;align-items:center}}
+@media(max-width:600px){.products-page .pd-grid{gap:18px}.products-page .pd-card-info{padding:18px;gap:10px}.products-page .pd-action{min-height:44px;align-items:center}}
 
 /* Wide product banner */
 .products-page .pd-detail-hero:has(.pd-banner){grid-template-columns:minmax(0,1fr)}
@@ -69,4 +69,9 @@ html[lang="ar"] .products-page .pd-hero h1:not([dir="ltr"]),html[lang="ar"] .pro
 .pd-detail-hero:has(.pd-icon) .pd-icon{float:inline-start;margin-inline-end:20px}.pd-detail-hero:has(.pd-icon) h1{margin-bottom:12px}
 
 .products-page img[src="/assets/ZaWallet/mark-color.svg"] {object-fit:contain;background:white;padding:6px}
-.products-page .pd-card:is([href="/products/zawallet/"],[href="/products/zamister/"],[href="/products/zafleet/"]) .pd-visual {aspect-ratio:4/3}
+
+
+/* Keep every card image and title aligned at all viewport widths. */
+.products-page .pd-card .pd-visual:not(.pd-placeholder){position:relative;display:block;aspect-ratio:4/3}
+.products-page .pd-card .pd-visual img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.products-page .pd-product-name img{width:44px;height:44px;flex:none;object-fit:contain}

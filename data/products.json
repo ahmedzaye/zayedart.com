@@ -2,6 +2,7 @@
   "products": [
     {
       "slug": "zaquarry",
+      "icon": "/assets/ZaQuarry/mark-gold.svg",
       "name": "ZaQuarry",
       "draft": true,
       "category": {

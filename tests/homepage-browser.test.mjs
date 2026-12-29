@@ -42,6 +42,23 @@ test('Homepage: catalog parity, responsive EN/AR, menu, keyboard, links and prog
     assert.equal(await page.locator('html').getAttribute('dir'),lang==='ar'?'rtl':'ltr');
     assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'overflow '+width+' '+lang);
     assert.equal(await page.locator('.home-product-card').count(),4);
+    assert.equal(await page.locator('.home-hero-stage > .home-hero-art').count(),2);
+    const heroText=await page.locator('.za-hero-content').boundingBox(), heroStage=await page.locator('.home-hero-stage').boundingBox();
+    assert.ok(heroText && heroStage && (width>900 ? (heroText.x+heroText.width <= heroStage.x+1 || heroStage.x+heroStage.width<=heroText.x+1) : heroText.y+heroText.height<=heroStage.y+1),'hero action area unobstructed');
+    for (const art of await page.locator('.home-hero-art img').all()) {
+     assert.ok(await art.evaluate(async img=>{await img.decode(); return img.naturalWidth>0}));
+    }
+    const services=page.locator('details[data-service]');
+    assert.equal(await services.count(),4);
+    for (const index of [1,2,3,0]) {
+     await services.nth(index).locator('summary').focus();
+     if ((await services.nth(index).getAttribute('open'))===null) await page.keyboard.press('Enter');
+     await page.waitForFunction(n=>document.querySelector('.home-service-stage').dataset.scene===String(n),index+1);
+     assert.equal(await page.locator('details[data-service][open]').count(),1);
+     assert.ok(await services.nth(index).locator('.home-service-detail').isVisible());
+    }
+    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'V2 overflow after service interactions');
+
     for(const slug of ['zaquarry','zawallet','zamister','raiselhay']){
      const product=catalog.products.find(p=>p.slug===slug), card=page.locator('.home-product-link[href="/products/'+slug+'/"]');
      assert.equal(await card.locator('h3').innerText(),product.displayName?.[lang]||product.name);
@@ -91,6 +108,8 @@ test('Homepage: catalog parity, responsive EN/AR, menu, keyboard, links and prog
   assert.ok(await page.locator('#nav a[href="#services"]').isVisible());
   assert.equal(await page.locator('.home-product-card').count(),4);
   assert.equal(await page.locator('#home-back-top').isVisible(),false);
+  assert.equal(await page.locator('details[data-service][open]').count(),4);
+  assert.ok(await page.locator('.home-hero-art').first().isVisible());
   await ctx.close();
  }finally{await browser?.close(); await new Promise(resolve=>server.close(resolve));}
 });

@@ -10,6 +10,36 @@
     const ar = () => document.documentElement.lang === 'ar';
     const navLinks = [...document.querySelectorAll('#nav .za-nav-link, #mobileMenu .za-nav-link')];
     const sections = [...document.querySelectorAll('main section[id]')];
+    const stage = document.querySelector('.home-hero-stage');
+    const serviceStage = document.querySelector('.home-service-stage');
+    const serviceItems = [...document.querySelectorAll('details[data-service]')];
+    const process = document.querySelector('.home-process-list');
+    const steps = [...process.children];
+    const fine = window.matchMedia('(hover: hover) and (pointer: fine)');
+
+    // Native disclosures remain usable without JS. Enhanced mode starts with one open;
+    // opening a different service changes its illustrative composition.
+    serviceItems.forEach((item, index) => {
+        item.open = index === 0;
+        item.addEventListener('toggle', () => {
+            if (!item.open) return;
+            serviceItems.forEach(other => { if (other !== item) other.open = false; });
+            serviceStage.dataset.scene = item.dataset.service;
+        });
+    });
+
+    // Pointer depth only changes decorative media; text, links and scrolling stay stable.
+    const resetPointer = () => { stage.style.setProperty('--mx','0px'); stage.style.setProperty('--my','0px'); };
+    stage.addEventListener('pointermove', event => {
+        if (!fine.matches || reduce.matches) return;
+        const rect = stage.getBoundingClientRect();
+        stage.style.setProperty('--mx', ((event.clientX - rect.left) / rect.width - .5) * 16 + 'px');
+        stage.style.setProperty('--my', ((event.clientY - rect.top) / rect.height - .5) * 16 + 'px');
+    }, {passive:true});
+    stage.addEventListener('pointerleave', resetPointer);
+    reduce.addEventListener('change', resetPointer);
+    fine.addEventListener('change', resetPointer);
+
     const localize = () => {
         language.textContent = ar() ? 'English' : 'العربية';
         backTop.setAttribute('aria-label', ar() ? 'العودة إلى أعلى الصفحة' : 'Back to top');
@@ -58,7 +88,15 @@
         frame = false;
         nav.classList.toggle('scrolled',window.scrollY > 30);
         backTop.hidden = window.scrollY < Math.max(320, window.innerHeight * 0.5);
-        const current = sections.filter(section => section.getBoundingClientRect().top <= nav.offsetHeight + 32).at(-1);
+        const current = sections.filter(section => section.getBoundingClientRect().top <= nav.offsetHeight + 42).at(-1);
+        const heroRect = sections[0].getBoundingClientRect();
+        const fade = Math.min(1, Math.max(0, -heroRect.top / Math.max(1, heroRect.height)));
+        stage.style.setProperty('--departure', reduce.matches ? '0px' : (fade * 42) + 'px');
+        stage.style.setProperty('--departure-o', '1');
+        const processRect = process.getBoundingClientRect();
+        const progress = reduce.matches ? 1 : Math.min(1, Math.max(0,(window.innerHeight * .8 - processRect.top) / Math.max(140, processRect.height)));
+        process.style.setProperty('--process', progress);
+        steps.forEach((step,index) => step.classList.toggle('is-current', progress >= index / Math.max(1,steps.length-1)));
         for (const link of navLinks) {
             const active = link.hash === '#' + (current?.id || 'home');
             link.classList.toggle('active',active);

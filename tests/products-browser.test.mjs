@@ -41,6 +41,8 @@ test('Products catalog and drafts: Arabic/English mobile and desktop browser QA'
         await page.goto(origin + '/products/');
         await page.locator('.pd-card').first().waitFor();
         assert.equal(await page.locator('.pd-card').count(), 8);
+        const raisName = page.locator('.pd-card[href="/products/raiselhay/"] h2');
+        assert.equal(await raisName.innerText(), locale.startsWith('ar') ? 'رئيس الحي' : 'Rais El-Hay (District Chief)');
         assert.equal(await page.locator('html').getAttribute('dir'), locale.startsWith('ar') ? 'rtl' : 'ltr');
         assert.equal(await page.locator('.pd-status-draft').count(), 8);
         assert.equal(await page.locator('.pd-card[href="/products/zasnake/"]').count(), 1);
@@ -57,10 +59,12 @@ test('Products catalog and drafts: Arabic/English mobile and desktop browser QA'
         await page.screenshot({ path: path.join(screenshots, device + '-catalog.png'), fullPage: true });
         await page.locator('#pd-lang').click();
         assert.equal(await page.locator('html').getAttribute('dir'), locale.startsWith('ar') ? 'ltr' : 'rtl');
+        assert.equal(await raisName.innerText(), locale.startsWith('ar') ? 'Rais El-Hay (District Chief)' : 'رئيس الحي');
         assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), device + ' switched catalog overflow');
         await page.locator('.pd-card[href="/products/zaquarry/"]').click();
         await page.locator('.pd-detail-hero').waitFor();
         assert.match(await page.locator('h1').textContent(), /ZaQuarry/);
+        assert.equal(await page.locator('.pd-card[href="/products/raiselhay/"] h3').innerText(), locale.startsWith('ar') ? 'Rais El-Hay (District Chief)' : 'رئيس الحي');
         assert.equal(await page.locator('meta[name="robots"]').getAttribute('content'), 'noindex, follow');
         assert.equal(await page.locator('a.pd-cta').count(), 0);
         assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), device + ' draft overflow');
@@ -105,11 +109,11 @@ test('Products catalog and drafts: Arabic/English mobile and desktop browser QA'
         }
         for (const [slug, name, ar, en] of [
           ['zaphoto', 'ZaPhoto', 'إصدار محلي', 'Local release'],
-          ['raiselhay', 'رئيس الحي — RaisElHay', 'قيد التطوير والتجربة', 'In development and testing'],
+          ['raiselhay', 'Rais El-Hay (District Chief)', 'قيد التطوير والتجربة', 'In development and testing'],
           ['zacar', 'ZaCar', 'قيد التطوير', 'Under development'],
         ]) {
           await page.locator('.pd-card[href="/products/' + slug + '/"]').click();
-          assert.equal(await page.locator('h1').innerText(), name);
+          assert.equal(await page.locator('h1').innerText(), slug === 'raiselhay' && await page.locator('html').getAttribute('lang') === 'ar' ? 'رئيس الحي' : name);
           assert.equal(await page.locator('meta[name="robots"]').getAttribute('content'), 'noindex, follow');
           assert.equal(await page.locator('a.pd-cta').count(), 0);
           assert.equal(await page.locator('.pd-banner').evaluate(async img => { await img.decode(); return img.naturalWidth; }), 2520);
@@ -117,6 +121,12 @@ test('Products catalog and drafts: Arabic/English mobile and desktop browser QA'
           for (let i = 0; i < 2; i++) {
             const lang = await page.locator('html').getAttribute('lang');
             assert.equal(await page.locator('.pd-detail-hero .pd-status').innerText(), lang === 'ar' ? ar : en);
+            if (slug === 'raiselhay') {
+              const expected = lang === 'ar' ? 'رئيس الحي' : 'Rais El-Hay (District Chief)';
+              assert.equal(await page.locator('h1').innerText(), expected);
+              assert.equal(await page.title(), expected + ' — Zayed Art');
+              assert.equal(await page.locator('.pd-banner').getAttribute('alt'), expected);
+            }
             assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
             const summary = await page.locator('[data-i18n="' + slug + '_summary"]').first().innerText();
             assert.match(summary, lang === 'ar' ? /الذكاء الاصطناعي/ : /AI-/i);

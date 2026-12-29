@@ -119,3 +119,28 @@
  .za-home *, .za-home *::before, .za-home *::after { animation:none!important; transition:none!important; scroll-behavior:auto!important; }
  .za-home .za-reveal,.za-home .za-hero-content { opacity:1!important; transform:none!important; }
 }
+
+
+/* Back to top: existing lime/ink palette, mirrored in RTL and safe-area aware. */
+.za-home .home-back-top {
+ position:fixed;
+ inset-block-end:max(1rem, env(safe-area-inset-bottom, 0px));
+ inset-inline-end:clamp(1rem, 2.5vw, 2rem);
+ z-index:90;
+ display:grid;
+ place-items:center;
+ width:46px;
+ height:46px;
+ padding:0;
+ border:1px solid var(--za-dark);
+ border-radius:50%;
+ background:var(--za-accent);
+ color:var(--za-dark);
+ box-shadow:0 4px 16px rgba(0,0,0,.14);
+ cursor:pointer;
+}
+.za-home .home-back-top[hidden] { display:none; }
+@media (hover:hover) {
+ .za-home .home-back-top:hover { background:var(--za-dark); color:var(--za-accent); }
+}
+.za-home .home-back-top:focus-visible { outline:2px solid var(--za-accent); outline-offset:3px; box-shadow:0 0 0 5px var(--za-dark); }

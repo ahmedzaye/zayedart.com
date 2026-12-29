@@ -4,6 +4,7 @@
     const button = document.getElementById('menuBtn');
     const menu = document.getElementById('mobileMenu');
     const language = document.getElementById('home-language');
+    const backTop = document.getElementById('home-back-top');
     const mobile = window.matchMedia('(max-width: 900px)');
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
     const ar = () => document.documentElement.lang === 'ar';
@@ -11,6 +12,7 @@
     const sections = [...document.querySelectorAll('main section[id]')];
     const localize = () => {
         language.textContent = ar() ? 'English' : 'العربية';
+        backTop.setAttribute('aria-label', ar() ? 'العودة إلى أعلى الصفحة' : 'Back to top');
         language.setAttribute('aria-label', ar() ? 'التبديل إلى الإنجليزية' : 'Switch to Arabic');
         button.setAttribute('aria-label', ar() ? (menu.classList.contains('open') ? 'إغلاق القائمة' : 'فتح القائمة') : (menu.classList.contains('open') ? 'Close menu' : 'Open menu'));
         nav.setAttribute('aria-label', ar() ? 'التنقل الرئيسي' : 'Main navigation');
@@ -46,11 +48,16 @@
         const target = document.querySelector(link.hash);
         if (target) { target.tabIndex = -1; target.focus({preventScroll:true}); }
     }));
+    backTop.addEventListener('click', () => {
+        document.getElementById('home').focus({preventScroll:true});
+        window.scrollTo({top:0, behavior:reduce.matches ? 'instant' : 'smooth'});
+    });
     // Section awareness is updated once per animation frame; native scrolling is unchanged.
     let frame = false;
     const update = () => {
         frame = false;
         nav.classList.toggle('scrolled',window.scrollY > 30);
+        backTop.hidden = window.scrollY < Math.max(320, window.innerHeight * 0.5);
         const current = sections.filter(section => section.getBoundingClientRect().top <= nav.offsetHeight + 32).at(-1);
         for (const link of navLinks) {
             const active = link.hash === '#' + (current?.id || 'home');

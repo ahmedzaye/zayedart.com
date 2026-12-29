@@ -63,6 +63,18 @@ test('Homepage: catalog parity, responsive EN/AR, menu, keyboard, links and prog
      assert.ok(await page.locator('#services').evaluate(el=>el===document.activeElement));
     }
     assert.equal(await page.locator('html').evaluate(e=>getComputedStyle(e).scrollBehavior),'auto');
+    const backTop=page.locator('#home-back-top');
+    await page.evaluate(()=>window.scrollTo(0,0));
+    await backTop.waitFor({state:'hidden'});
+    await page.evaluate(()=>window.scrollTo(0,Math.round(innerHeight*1.5)));
+    await backTop.waitFor({state:'visible'});
+    assert.equal(await backTop.getAttribute('aria-label'),lang==='ar'?'العودة إلى أعلى الصفحة':'Back to top');
+    const bounds=await backTop.boundingBox();
+    assert.ok(bounds && bounds.width>=44 && bounds.height>=44 && bounds.x>=0 && bounds.x+bounds.width<=width,'back-to-top touch target');
+    await backTop.click();
+    await page.waitForFunction(()=>window.scrollY===0);
+    await backTop.waitFor({state:'hidden'});
+    assert.ok(await page.locator('#home').evaluate(el=>el===document.activeElement));
     await page.evaluate(()=>window.scrollTo(0,0));
     await page.screenshot({path:path.join(output,width+'-'+lang+'.png'),fullPage:true});
     await page.locator('#home-language').click();
@@ -78,6 +90,7 @@ test('Homepage: catalog parity, responsive EN/AR, menu, keyboard, links and prog
   assert.equal(await page.locator('.home-product-card').first().evaluate(el=>getComputedStyle(el).opacity),'1');
   assert.ok(await page.locator('#nav a[href="#services"]').isVisible());
   assert.equal(await page.locator('.home-product-card').count(),4);
+  assert.equal(await page.locator('#home-back-top').isVisible(),false);
   await ctx.close();
  }finally{await browser?.close(); await new Promise(resolve=>server.close(resolve));}
 });

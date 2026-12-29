@@ -1,0 +1,39 @@
+// Render the featured products from the same approved catalog as /products/.
+// No duplicate status or description data, and no client-side fetch required.
+import fs from 'node:fs/promises';
+import path from 'node:path';
+const featured = ['zaquarry', 'zawallet', 'zamister', 'raiselhay'];
+const esc = value => String(value).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const localized = (tag, cls, value) => {
+  if (!value?.en || !value?.ar) throw new Error('Missing bilingual home product field');
+  return `<${tag} class="${cls}" data-home-en="${esc(value.en)}" data-home-ar="${esc(value.ar)}">${esc(value.en)}</${tag}>`;
+};
+export function renderHomeProducts(template, catalog) {
+  const marker = /<!-- HOME_FEATURED_PRODUCTS_START -->[\s\S]*?<!-- HOME_FEATURED_PRODUCTS_END -->/;
+  if (!marker.test(template)) throw new Error('Missing homepage featured catalog slot');
+  const cards = featured.map(slug => {
+    const product = catalog.products.find(p => p.slug === slug);
+    if (!product || !product.cover?.startsWith('/assets/')) throw new Error('Missing featured product: ' + slug);
+    const name = product.displayName || {en:product.name, ar:product.name};
+    const url = '/products/' + slug + '/';
+    return `<article class="home-product-card za-reveal">
+  <a class="home-product-link" href="${url}">
+    <div class="home-product-visual"><img src="${esc(product.cover)}" alt="" width="800" height="600" loading="lazy" decoding="async"></div>
+    <div class="home-product-info">
+      ${localized('p','home-product-status',product.status)}
+      ${localized('h3','home-product-name',name)}
+      ${localized('p','home-product-category',product.category)}
+      ${localized('p','home-product-summary',product.summary)}
+      ${localized('span','home-product-more',{en:'Explore product',ar:'استكشف المنتج'})}
+    </div>
+  </a>
+</article>`;
+  }).join('\n');
+  return template.replace(marker, '<!-- HOME_FEATURED_PRODUCTS_START -->\n'+cards+'\n<!-- HOME_FEATURED_PRODUCTS_END -->');
+}
+export async function renderHomepage(root,dist) {
+  const file = path.join(dist,'index.html');
+  const template = await fs.readFile(file,'utf8');
+  const catalog = JSON.parse(await fs.readFile(path.join(root,'data/products.json'),'utf8'));
+  await fs.writeFile(file,renderHomeProducts(template,catalog));
+}

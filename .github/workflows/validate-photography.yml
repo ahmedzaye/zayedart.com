@@ -28,6 +28,7 @@ jobs:
           path: |
             test-output/writings-browser
             test-output/products-browser
+            test-output/homepage-browser
           if-no-files-found: ignore
           retention-days: 7
       - name: Bundle dashboard without deployment

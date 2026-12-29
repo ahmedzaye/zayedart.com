@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" dir="ltr">
+<html lang="en" dir="ltr" class="za-home-page">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -9,8 +9,9 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/main.css">
+<link rel="stylesheet" href="css/homepage.css">
+<script src="js/lang.js" defer></script>
 <script src="js/index.js" defer></script>
-<script src="js/lang.js"></script>
 
 <!-- Primary Meta Tags -->
 <meta name="title" content="ZayedArt — Digital Solutions & Products">
@@ -42,88 +43,37 @@
 <link rel="canonical" href="https://zayedart.com/">
 </head>
 
-<body>
+<body class="za-home">
 
-<!-- ================= NAV ================= -->
-
-<nav class="za-nav" id="nav">
-
-    <a href="index.html" class="za-nav-brand">
-        ZAYED<span>.</span>ART
-    </a>
-
+<a class="home-skip" href="#home" data-i18n="zwSkip">Skip to content</a>
+<nav class="za-nav" id="nav" aria-label="Main navigation">
+    <a href="#home" class="za-nav-brand" aria-label="ZayedArt">ZAYED<span>.</span>ART</a>
     <div class="za-nav-links">
-
-        <a href="#home" class="za-nav-link" data-i18n="home">Home</a>
-        <a href="portfolio.html" class="za-nav-link" data-i18n="portfolio"> Portfolio</a>
-        <a href="photography.html" class="za-nav-link" data-i18n="photography">Photography</a>
-        <a href="/products/" class="za-nav-link" data-i18n="productsNav">Products</a>        
-
+        <a href="#home" class="za-nav-link" data-i18n="home" aria-current="location">Home</a>
+        <a href="#services" class="za-nav-link" data-i18n="homeServices">Services</a>
+        <a href="#products" class="za-nav-link" data-i18n="productsNav">Products</a>
+        <a href="#about" class="za-nav-link" data-i18n="about">About</a>
     </div>
-
-    <button
-        class="za-menu-btn"
-        aria-label="Toggle menu"
-        aria-controls="mobileMenu"
-        aria-expanded="false"
-        id="menuBtn"
-    >
-        <svg
-            width="22"
-            height="22"
-            viewBox="0 0 22 22"
-            fill="none"
-            xmlns="http://www.w3.org/2000/svg"
-        >
-            <line
-                x1="3"
-                y1="6"
-                x2="19"
-                y2="6"
-                stroke="currentColor"
-                stroke-width="1.5"
-                stroke-linecap="round"
-            />
-
-            <line
-                x1="3"
-                y1="11"
-                x2="19"
-                y2="11"
-                stroke="currentColor"
-                stroke-width="1.5"
-                stroke-linecap="round"
-            />
-
-            <line
-                x1="3"
-                y1="16"
-                x2="19"
-                y2="16"
-                stroke="currentColor"
-                stroke-width="1.5"
-                stroke-linecap="round"
-            />
-        </svg>
-    </button>
-
+    <div class="home-nav-actions">
+        <button type="button" id="home-language" class="home-language" aria-label="Switch to Arabic">العربية</button>
+        <a href="#contact" class="za-nav-cta home-nav-project" data-i18n="ctaBtn">Start a Project</a>
+        <button type="button" class="za-menu-btn" aria-label="Open menu" aria-controls="mobileMenu" aria-expanded="false" id="menuBtn">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        </button>
+    </div>
 </nav>
-
-<div class="za-mobile-menu" id="mobileMenu">
-
+<div class="za-mobile-menu" id="mobileMenu" inert>
     <a href="#home" class="za-nav-link" data-i18n="home">Home</a>
+    <a href="#services" class="za-nav-link" data-i18n="homeServices">Services</a>
+    <a href="#products" class="za-nav-link" data-i18n="productsNav">Products</a>
     <a href="#about" class="za-nav-link" data-i18n="about">About</a>
-    <a href="#contact" class="za-nav-link" data-i18n="contact">Contact</a>
-    <a href="photography.html" class="za-nav-link" data-i18n="photography">Photography</a>
-        <a href="/products/" class="za-nav-link" data-i18n="productsNav">Products</a>
-    <a href="portfolio.html" class="za-nav-cta" data-i18n="portfolio">
-        Portfolio
-    </a>
+    <a href="#contact" class="za-nav-cta" data-i18n="ctaBtn">Start a Project</a>
 </div>
+<main id="main-content">
 
 <!-- ================= HERO ================= -->
 
-<section class="za-hero" id="home">
+<section class="za-hero" id="home" tabindex="-1">
 
     <div class="za-hero-grid"></div>
 
@@ -145,15 +95,10 @@
 
 
         <div class="za-hero-actions">
-    <a href="#contact" class="za-btn-outline" data-i18n="ctaBtn">
+    <a href="#contact" class="za-btn-primary" data-i18n="ctaBtn">
         Start a Project
     </a>
-    <a href="/products/" class="za-btn-outline" data-i18n="homeExploreProducts">Explore Our Products</a>
-
-
-    <button onclick="setLanguage(document.documentElement.lang === 'ar' ? 'en' : 'ar')" class="za-btn-outline">
-        EN / عربي
-    </button>
+    <a href="#products" class="za-btn-outline" data-i18n="homeExploreProducts">Explore Our Products</a>
 </div>
     </div>
 
@@ -167,6 +112,174 @@
 
 </section>
 
+<!-- ================= FOCUS AREAS ================= -->
+
+<section class="za-section-full" id="services">
+
+    <span id="focus" class="home-anchor" aria-hidden="true"></span>
+    <div class="za-section-full-inner">
+
+        <p class="za-label" data-i18n="homeServices">
+            Services
+        </p>
+
+        <h2 class="za-heading" data-i18n="homeServicesHeading">
+            Build the right digital solution
+        </h2>
+
+        <div class="za-focus-grid">
+
+            <div class="za-service-card za-reveal">
+
+                <h3 class="za-service-title" data-i18n="webDevTitle">
+                    Web Development
+                </h3>
+
+                <p class="za-service-subtitle" data-i18n="webDevSubtitle">Websites that support your business</p>
+
+                <p class="za-service-desc" data-i18n="webDevDesc">Build a clear, responsive website or web application around your customers’ needs, with attention to speed, usability and maintainability.</p>
+
+                <ul class="za-service-features">
+
+                    <li class="za-service-feature" data-i18n="webDevFeature1">
+                        Custom WordPress Development
+                    </li>
+
+                    <li class="za-service-feature" data-i18n="webDevFeature2">
+                        Landing Pages & Sales Funnels
+                    </li>
+
+                    <li class="za-service-feature" data-i18n="webDevFeature3">
+                        React & Web Application Interfaces
+                    </li>
+
+                    <li class="za-service-feature" data-i18n="webDevFeature4">
+                        Performance Optimization
+                    </li>
+
+                </ul>
+
+            </div>
+
+            <div class="za-service-card za-reveal">
+
+                <h3 class="za-service-title" data-i18n="mobileTitle">
+                    Mobile Applications
+                </h3>
+
+                <p class="za-service-subtitle" data-i18n="mobileSubtitle">Practical Android experiences</p>
+
+                <p class="za-service-desc" data-i18n="mobileDesc">Turn a workflow or idea into an Android app that helps people complete everyday tasks, with a clear interface and maintainable architecture.</p>
+
+                <ul class="za-service-features">
+
+                    <li class="za-service-feature" data-i18n="mobileFeature1">
+                        Kotlin & Jetpack Compose
+                    </li>
+
+                    <li class="za-service-feature" data-i18n="mobileFeature2">
+                        State Management
+                    </li>
+
+                    <li class="za-service-feature" data-i18n="mobileFeature3">
+                        Material UI Layouts
+                    </li>
+
+                    <li class="za-service-feature" data-i18n="mobileFeature4">
+                        App Publishing Preparation
+                    </li>
+
+                </ul>
+
+            </div>
+
+            <div class="za-service-card za-reveal">
+
+                <h3 class="za-service-title" data-i18n="designTitle">
+                    Design & Branding
+                </h3>
+
+                <p class="za-service-subtitle" data-i18n="designSubtitle">A consistent visual identity</p>
+
+                <p class="za-service-desc" data-i18n="designDesc">Make your brand recognizable and your interfaces easier to use, from identity design to responsive screens and interactive prototypes.</p>
+
+                <ul class="za-service-features">
+
+                    <li class="za-service-feature" data-i18n="designFeature1">
+                        Brand Identity & Logo Design
+                    </li>
+
+                    <li class="za-service-feature" data-i18n="designFeature2">
+                        Mobile & Web UI Design
+                    </li>
+
+                    <li class="za-service-feature" data-i18n="designFeature3">
+                        Figma Prototyping
+                    </li>
+
+                    <li class="za-service-feature" data-i18n="designFeature4">Visual assets for digital channels</li>
+
+                </ul>
+
+            </div>
+
+            <div class="za-service-card za-reveal">
+
+                <h3 class="za-service-title" data-i18n="marketingTitle">
+                    Digital Marketing
+                </h3>
+
+                <p class="za-service-subtitle" data-i18n="marketingSubtitle">Reach customers and simplify follow-up</p>
+
+                <p class="za-service-desc" data-i18n="marketingDesc">Plan campaigns around your goals, improve discoverability and organize customer communication with practical marketing automation.</p>
+
+                <ul class="za-service-features">
+
+                    <li class="za-service-feature" data-i18n="marketingFeature1">
+                        Meta & Google Ads
+                    </li>
+
+                    <li class="za-service-feature" data-i18n="marketingFeature2">Lead generation and measurement</li>
+
+                    <li class="za-service-feature" data-i18n="marketingFeature3">
+                        Marketing & WhatsApp Automation
+                    </li>
+
+                    <li class="za-service-feature" data-i18n="marketingFeature4">Search visibility (SEO)</li>
+
+                </ul>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<section class="za-section home-products" id="products">
+<div class="home-section-head"><div><p class="za-label" data-i18n="homeProductsLabel">Our Products</p><h2 class="za-heading" data-i18n="homeProductsHeading">Built by ZayedArt</h2><p class="za-body" data-i18n="homeProductsIntro">Explore our own software products and games at their current stages of development.</p></div><a class="za-btn-outline" href="/products/" data-i18n="homeAllProducts">View all products</a></div>
+<div class="home-products-grid" id="home-featured-products">
+<!-- HOME_FEATURED_PRODUCTS_START -->
+<p><a href="/products/">Explore the product catalog</a></p>
+<!-- HOME_FEATURED_PRODUCTS_END -->
+</div>
+</section>
+<section class="za-section-full home-why" id="why">
+<div class="za-section-full-inner home-why-layout"><div><p class="za-label" data-i18n="homeWhyLabel">Why ZayedArt</p><h2 class="za-heading" data-i18n="homeWhyHeading">Good design. Practical technology.</h2><p class="za-body" data-i18n="homeWhyIntro">One connected approach to the visual, technical and business sides of your project.</p></div><div class="home-why-list"><article class="home-why-item za-reveal"><h3 data-i18n="homeWhy1Title">Value and quality</h3><p data-i18n="homeWhy1Desc">Competitive pricing with an emphasis on the details that matter.</p></article>
+<article class="home-why-item za-reveal"><h3 data-i18n="homeWhy2Title">Integrated expertise</h3><p data-i18n="homeWhy2Desc">Design, development and marketing can work together around your goals.</p></article>
+<article class="home-why-item za-reveal"><h3 data-i18n="homeWhy3Title">Tailored solutions</h3><p data-i18n="homeWhy3Desc">We choose the approach around your requirements rather than forcing a template.</p></article>
+<article class="home-why-item za-reveal"><h3 data-i18n="homeWhy4Title">Clear communication</h3><p data-i18n="homeWhy4Desc">We discuss scope, priorities and feedback throughout the project.</p></article></div>
+</div>
+</section>
+<section class="za-section home-process" id="approach"><p class="za-label" data-i18n="homeProcessLabel">Our Process</p><h2 class="za-heading" data-i18n="homeProcessHeading">How we work</h2><p class="za-body" data-i18n="homeProcessIntro">From the first conversation to delivery, each step has a clear purpose.</p><ol class="home-process-list"><li class="za-reveal"><span class="home-step" aria-hidden="true">01</span><h3 data-i18n="homeStep1Title">Discovery</h3><p data-i18n="homeStep1Desc">Discuss your objectives, users and requirements.</p></li>
+<li class="za-reveal"><span class="home-step" aria-hidden="true">02</span><h3 data-i18n="homeStep2Title">Planning &amp; design</h3><p data-i18n="homeStep2Desc">Agree on scope, structure and the visual direction.</p></li>
+<li class="za-reveal"><span class="home-step" aria-hidden="true">03</span><h3 data-i18n="homeStep3Title">Development</h3><p data-i18n="homeStep3Desc">Build the agreed solution using appropriate technology.</p></li>
+<li class="za-reveal"><span class="home-step" aria-hidden="true">04</span><h3 data-i18n="homeStep4Title">Review &amp; testing</h3><p data-i18n="homeStep4Desc">Review the implementation and address feedback.</p></li>
+<li class="za-reveal"><span class="home-step" aria-hidden="true">05</span><h3 data-i18n="homeStep5Title">Delivery</h3><p data-i18n="homeStep5Desc">Hand over the agreed deliverables and usage guidance.</p></li></ol>
+</section>
+<div class="za-divider"></div>
 <!-- ================= ABOUT ================= -->
 
 <section class="za-section" id="about">
@@ -272,243 +385,6 @@
     </div>
 
 </section>
-
-<div class="za-divider"></div>
-
-<!-- ================= FOCUS AREAS ================= -->
-
-<section class="za-section-full" id="focus">
-
-    <div class="za-section-full-inner">
-
-        <p class="za-label" data-i18n="focus">
-            Focus Areas
-        </p>
-
-        <h2 class="za-heading" style="margin-bottom:0;" data-i18n="focusHeading">
-            What We Do
-        </h2>
-
-        <div class="za-focus-grid">
-
-            <div class="za-service-card za-reveal">
-
-                <h3 class="za-service-title" data-i18n="webDevTitle">
-                    Web Development
-                </h3>
-
-                <p class="za-service-subtitle" data-i18n="webDevSubtitle">
-                    Custom Web & WordPress Solutions
-                </p>
-
-                <p class="za-service-desc" data-i18n="webDevDesc">
-                    Tailored web platforms and WordPress solutions engineered for speed, stability, and high performance.
-                </p>
-
-                <ul class="za-service-features">
-
-                    <li class="za-service-feature" data-i18n="webDevFeature1">
-                        Custom WordPress Development
-                    </li>
-
-                    <li class="za-service-feature" data-i18n="webDevFeature2">
-                        Landing Pages & Sales Funnels
-                    </li>
-
-                    <li class="za-service-feature" data-i18n="webDevFeature3">
-                        React & Web Application Interfaces
-                    </li>
-
-                    <li class="za-service-feature" data-i18n="webDevFeature4">
-                        Performance Optimization
-                    </li>
-
-                </ul>
-
-            </div>
-
-            <div class="za-service-card za-reveal">
-
-                <h3 class="za-service-title" data-i18n="mobileTitle">
-                    Mobile Applications
-                </h3>
-
-                <p class="za-service-subtitle" data-i18n="mobileSubtitle">
-                    Android Apps with Modern Architecture
-                </p>
-
-                <p class="za-service-desc" data-i18n="mobileDesc">
-                    Native Android applications built with Kotlin and Jetpack Compose, focused on clean architecture and seamless experiences.
-                </p>
-
-                <ul class="za-service-features">
-
-                    <li class="za-service-feature" data-i18n="mobileFeature1">
-                        Kotlin & Jetpack Compose
-                    </li>
-
-                    <li class="za-service-feature" data-i18n="mobileFeature2">
-                        State Management
-                    </li>
-
-                    <li class="za-service-feature" data-i18n="mobileFeature3">
-                        Material UI Layouts
-                    </li>
-
-                    <li class="za-service-feature" data-i18n="mobileFeature4">
-                        App Publishing Preparation
-                    </li>
-
-                </ul>
-
-            </div>
-
-            <div class="za-service-card za-reveal">
-
-                <h3 class="za-service-title" data-i18n="designTitle">
-                    Design & Branding
-                </h3>
-
-                <p class="za-service-subtitle" data-i18n="designSubtitle">
-                    Interface Design & Brand Identity
-                </p>
-
-                <p class="za-service-desc" data-i18n="designDesc">
-                    User-centered visuals that balance aesthetics with functionality, from brand identities to seamless app and web layouts.
-                </p>
-
-                <ul class="za-service-features">
-
-                    <li class="za-service-feature" data-i18n="designFeature1">
-                        Brand Identity & Logo Design
-                    </li>
-
-                    <li class="za-service-feature" data-i18n="designFeature2">
-                        Mobile & Web UI Design
-                    </li>
-
-                    <li class="za-service-feature" data-i18n="designFeature3">
-                        Figma Prototyping
-                    </li>
-
-                    <li class="za-service-feature" data-i18n="designFeature4">
-                        Premium Visual Assets
-                    </li>
-
-                </ul>
-
-            </div>
-
-            <div class="za-service-card za-reveal">
-
-                <h3 class="za-service-title" data-i18n="marketingTitle">
-                    Digital Marketing
-                </h3>
-
-                <p class="za-service-subtitle" data-i18n="marketingSubtitle">
-                    Performance Marketing & Automation
-                </p>
-
-                <p class="za-service-desc" data-i18n="marketingDesc">
-                    Data-driven strategies that put brands in front of high-value audiences and streamline communication through automation.
-                </p>
-
-                <ul class="za-service-features">
-
-                    <li class="za-service-feature" data-i18n="marketingFeature1">
-                        Meta & Google Ads
-                    </li>
-
-                    <li class="za-service-feature" data-i18n="marketingFeature2">
-                        High-Value Lead Generation
-                    </li>
-
-                    <li class="za-service-feature" data-i18n="marketingFeature3">
-                        Marketing & WhatsApp Automation
-                    </li>
-
-                    <li class="za-service-feature" data-i18n="marketingFeature4">
-                        Local SEO & Visibility
-                    </li>
-
-                </ul>
-
-            </div>
-
-        </div>
-
-    </div>
-
-</section>
-
-<!-- ================= APPROACH ================= -->
-
-<section class="za-section" id="approach">
-
-    <p class="za-label" data-i18n="approach">
-        Our Approach
-    </p>
-
-    <h2 class="za-heading" style="margin-bottom:0;" data-i18n="approachHeading">
-        How We Work
-    </h2>
-
-    <div class="za-approach-grid">
-
-        <div class="za-approach-card za-reveal">
-
-            <span class="za-approach-num">
-                01
-            </span>
-
-            <h3 class="za-approach-title" data-i18n="approach1Title">
-                Quality First
-            </h3>
-
-            <p class="za-approach-desc" data-i18n="approach1Desc">
-                Every pixel, every line of code matters. We maintain the highest standards in everything we create.
-            </p>
-
-        </div>
-
-        <div class="za-approach-card za-reveal">
-
-            <span class="za-approach-num">
-                02
-            </span>
-
-            <h3 class="za-approach-title" data-i18n="approach2Title">
-                AI-Powered Workflows
-            </h3>
-
-            <p class="za-approach-desc" data-i18n="approach2Desc">
-                Integrating advanced AI tools and automation to deliver faster, smarter, and more efficient results.
-            </p>
-
-        </div>
-
-        <div class="za-approach-card za-reveal">
-
-            <span class="za-approach-num">
-                03
-            </span>
-
-            <h3 class="za-approach-title" data-i18n="approach3Title">
-                Performance-Driven
-            </h3>
-
-            <p class="za-approach-desc" data-i18n="approach3Desc">
-                Built to convert, designed to scale. Every decision is backed by data and focused on results.
-            </p>
-
-        </div>
-
-    </div>
-
-</section>
-
-<div class="za-divider"></div>
-
 <!-- ================= CONTACT ================= -->
 
 <section class="za-section-full" id="contact">
@@ -523,10 +399,11 @@
                     Contact
                 </p>
 
-                <h2 class="za-heading" data-i18n="contactHeading">
-                    Let's Build<br>
-                    Something Great
+                <h2 class="za-heading" data-i18n="homeContactHeading">
+                    Tell us about your project
                 </h2>
+<p class="home-contact-copy" data-i18n="homeContactIntro">Share what you want to build, your goals and any requirements you already have.</p>
+<a class="za-btn-primary" href="mailto:ahmed@zayedart.com?subject=Project%20inquiry" data-i18n="homeContactCTA">Send a project inquiry</a>
             </div>
 
             <div class="za-contact-items za-reveal">
@@ -610,7 +487,7 @@
                         >
                             +971509737113
                         </a>
-                        
+
 
                     </div>
 
@@ -618,12 +495,23 @@
 
             </div>
         </div>
-        <p class="za-copyright" data-i18n="copyrightText">
-        © 2026 Zayed.Art. All rights reserved.
-    </p>
+
     </div>
 </section>
 
 
+</main>
+<footer class="home-footer">
+<div class="home-footer-inner"><div><a href="#home" class="za-nav-brand">ZAYED<span>.</span>ART</a><p data-i18n="heroSubtitle">Design · Technology · Digital Solutions</p></div>
+<nav class="home-footer-links" aria-label="Footer navigation">
+<a href="#services" data-i18n="homeServices">Services</a>
+<a href="/products/" data-i18n="productsNav">Products</a>
+<a href="#about" data-i18n="about">About</a>
+<a href="#contact" data-i18n="contact">Contact</a>
+<a href="/portfolio.html" data-i18n="portfolio">Portfolio</a>
+<a href="/photography.html" data-i18n="photography">Photography</a>
+</nav></div>
+<p class="za-copyright" data-i18n="copyrightText">© 2026 Zayed.Art. All rights reserved.</p>
+</footer>
 </body>
 </html>

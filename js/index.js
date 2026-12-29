@@ -1,140 +1,78 @@
-
-  // Smooth scroll for nav links
-
-document.querySelectorAll('a[href^="/#"]').forEach(link => {
-
-    link.addEventListener('click', (e) => {
-
-        const href = link.getAttribute('href');
-
-        const targetId = href.split('#')[1];
-
-        if (targetId) {
-
-            e.preventDefault();
-
-            const target = document.getElementById(targetId);
-
-            if (target) {
-
-                target.scrollIntoView({
-                    behavior: 'smooth',
-                    block: 'start'
-                });
-
-            }
-
-        }
-
-    });
-
-});
-
-
-// Active nav link on scroll
-
-const sections = document.querySelectorAll('section[id]');
-
-const navLinks = document.querySelectorAll('.za-nav-link');
-
-window.addEventListener('scroll', () => {
-
-    const scrollPos = window.scrollY + 100;
-
-    sections.forEach(section => {
-
-        const top = section.offsetTop;
-
-        const height = section.offsetHeight;
-
-        const id = section.getAttribute('id');
-
-        if (
-            scrollPos >= top &&
-            scrollPos < top + height
-        ) {
-
-            navLinks.forEach(link => {
-
-                link.classList.remove('active');
-
-                if (
-                    link.getAttribute('href')
-                    .includes('#' + id)
-                ) {
-                    link.classList.add('active');
-                }
-
-            });
-
-        }
-
-    });
-
-});
-
-
-// Nav scroll state
-
-const nav = document.getElementById('nav');
-
-const onScroll = () =>
-    nav.classList.toggle(
-        'scrolled',
-        window.scrollY > 30
-    );
-
-window.addEventListener(
-    'scroll',
-    onScroll,
-    { passive: true }
-);
-
-onScroll();
-
-
-// Mobile menu
-
-const menuBtn = document.getElementById('menuBtn');
-
-const mobileMenu = document.getElementById('mobileMenu');
-
-const closeMenu = () => { mobileMenu.classList.remove('open'); menuBtn.setAttribute('aria-expanded', 'false'); };
-menuBtn.addEventListener('click', () => { const open = mobileMenu.classList.toggle('open'); menuBtn.setAttribute('aria-expanded', String(open)); });
-document.addEventListener('keydown', event => { if (event.key === 'Escape') closeMenu(); });
-
-mobileMenu.querySelectorAll('a').forEach(a =>
-    a.addEventListener('click', () =>
-        closeMenu()
-    )
-);
-
-
-// Reveal on scroll
-
-const observer = new IntersectionObserver(
-    (entries) => {
-
-        entries.forEach(entry => {
-
-            if (entry.isIntersecting) {
-
-                entry.target.classList.add('visible');
-
-                observer.unobserve(entry.target);
-
-            }
-
+// Homepage only. Native anchors and readable content work without JavaScript.
+(() => {
+    const nav = document.getElementById('nav');
+    const button = document.getElementById('menuBtn');
+    const menu = document.getElementById('mobileMenu');
+    const language = document.getElementById('home-language');
+    const mobile = window.matchMedia('(max-width: 900px)');
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const ar = () => document.documentElement.lang === 'ar';
+    const navLinks = [...document.querySelectorAll('#nav .za-nav-link, #mobileMenu .za-nav-link')];
+    const sections = [...document.querySelectorAll('main section[id]')];
+    const localize = () => {
+        language.textContent = ar() ? 'English' : 'العربية';
+        language.setAttribute('aria-label', ar() ? 'التبديل إلى الإنجليزية' : 'Switch to Arabic');
+        button.setAttribute('aria-label', ar() ? (menu.classList.contains('open') ? 'إغلاق القائمة' : 'فتح القائمة') : (menu.classList.contains('open') ? 'Close menu' : 'Open menu'));
+        nav.setAttribute('aria-label', ar() ? 'التنقل الرئيسي' : 'Main navigation');
+        document.querySelector('.home-footer-links').setAttribute('aria-label', ar() ? 'روابط التذييل' : 'Footer navigation');
+        document.querySelectorAll('[data-home-en][data-home-ar]').forEach(el => {
+            el.textContent = ar() ? el.dataset.homeAr : el.dataset.homeEn;
         });
-
-    },
-    {
-        threshold: 0.1,
-        rootMargin: '0px 0px -50px 0px'
+    };
+    const closeMenu = (returnFocus = false) => {
+        if (!menu.classList.contains('open')) return;
+        menu.classList.remove('open');
+        menu.inert = true;
+        button.setAttribute('aria-expanded','false');
+        localize();
+        if (returnFocus) button.focus({preventScroll:true});
+    };
+    button.addEventListener('click', () => {
+        if (menu.classList.contains('open')) { closeMenu(true); return; }
+        menu.inert = false;
+        menu.classList.add('open');
+        button.setAttribute('aria-expanded','true');
+        localize();
+    });
+    language.addEventListener('click', () => { setLanguage(ar() ? 'en' : 'ar'); });
+    new MutationObserver(localize).observe(document.documentElement,{attributes:true,attributeFilter:['lang','dir']});
+    document.addEventListener('keydown', event => { if (event.key === 'Escape') closeMenu(true); });
+    document.addEventListener('pointerdown', event => {
+        if (!nav.contains(event.target) && !menu.contains(event.target)) closeMenu();
+    });
+    mobile.addEventListener('change', () => closeMenu());
+    menu.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
+        closeMenu();
+        const target = document.querySelector(link.hash);
+        if (target) { target.tabIndex = -1; target.focus({preventScroll:true}); }
+    }));
+    // Section awareness is updated once per animation frame; native scrolling is unchanged.
+    let frame = false;
+    const update = () => {
+        frame = false;
+        nav.classList.toggle('scrolled',window.scrollY > 30);
+        const current = sections.filter(section => section.getBoundingClientRect().top <= nav.offsetHeight + 32).at(-1);
+        for (const link of navLinks) {
+            const active = link.hash === '#' + (current?.id || 'home');
+            link.classList.toggle('active',active);
+            if (active) link.setAttribute('aria-current','location');
+            else link.removeAttribute('aria-current');
+        }
+    };
+    const schedule = () => { if (!frame) { frame = true; requestAnimationFrame(update); } };
+    window.addEventListener('scroll',schedule,{passive:true});
+    window.addEventListener('resize',schedule,{passive:true});
+    // A reveal triggers only when the element reaches the viewport. It never gates readability.
+    if ('IntersectionObserver' in window && !reduce.matches) {
+        const observer = new IntersectionObserver(entries => {
+            for (const entry of entries) if (entry.isIntersecting) {
+                entry.target.classList.add('visible');
+                observer.unobserve(entry.target);
+            }
+        },{threshold:.16,rootMargin:'0px 0px -8% 0px'});
+        document.querySelectorAll('.za-reveal').forEach(el => observer.observe(el));
     }
-);
-
-document
-    .querySelectorAll('.za-reveal')
-    .forEach(el => observer.observe(el));
-
+    document.body.classList.add('home-ready');
+    localize();
+    update();
+})();

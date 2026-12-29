@@ -1,0 +1,83 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { createServer } from 'node:http';
+import { readFile, mkdir } from 'node:fs/promises';
+import path from 'node:path';
+import { chromium } from 'playwright';
+const dist=path.resolve('dist'), output=path.resolve('test-output/homepage-browser');
+const catalog=JSON.parse(await readFile('data/products.json','utf8'));
+const mime={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.webp':'image/webp','.png':'image/png','.svg':'image/svg+xml'};
+test('Homepage: catalog parity, responsive EN/AR, menu, keyboard, links and progressive enhancement', {timeout:120000}, async()=> {
+ const server=createServer(async(req,res)=>{
+  try {
+   let pathname=decodeURIComponent(new URL(req.url,'http://localhost').pathname);
+   if(pathname.endsWith('/')) pathname+='index.html';
+   const file=path.resolve(dist,'.'+pathname);
+   if(!file.startsWith(dist+path.sep)) throw Error('unsafe path');
+   const bytes=await readFile(file);
+   res.writeHead(200,{'Content-Type':mime[path.extname(file)]||'application/octet-stream'});
+   res.end(bytes);
+  }catch{res.writeHead(404);res.end();}
+ });
+ let browser;
+ await mkdir(output,{recursive:true});
+ try{
+  await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
+  const origin='http://127.0.0.1:'+server.address().port;
+  browser=await chromium.launch({headless:true});
+  for(const width of [320,390,768,1440]){
+   const ctx=await browser.newContext({viewport:{width,height:900},locale:'en-US',reducedMotion:'reduce'});
+   await ctx.route('**/*',r=>new URL(r.request().url()).origin===origin?r.continue():r.abort());
+   const page=await ctx.newPage(), errors=[];
+   page.on('pageerror',e=>errors.push(e.message));
+   await page.goto(origin+'/');
+   await page.locator('body.home-ready').waitFor();
+   assert.deepEqual(await page.locator('main section[id]').evaluateAll(els=>els.map(e=>e.id)),['home','services','products','why','approach','about','contact']);
+   assert.equal(await page.locator('#nav a[href*="portfolio"],#nav a[href*="photography"],#mobileMenu a[href*="portfolio"],#mobileMenu a[href*="photography"]').count(),0);
+   assert.equal(await page.locator('.home-process-list > li').count(),5);
+   assert.equal(await page.locator('a[href="mailto:ahmed@zayedart.com"]').count(),1);
+   assert.equal(await page.locator('a[href="tel:+971509737113"]').count(),1);
+   for(const lang of ['en','ar']){
+    assert.equal(await page.locator('html').getAttribute('lang'),lang);
+    assert.equal(await page.locator('html').getAttribute('dir'),lang==='ar'?'rtl':'ltr');
+    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'overflow '+width+' '+lang);
+    assert.equal(await page.locator('.home-product-card').count(),4);
+    for(const slug of ['zaquarry','zawallet','zamister','raiselhay']){
+     const product=catalog.products.find(p=>p.slug===slug), card=page.locator('.home-product-link[href="/products/'+slug+'/"]');
+     assert.equal(await card.locator('h3').innerText(),product.displayName?.[lang]||product.name);
+     assert.equal(await card.locator('.home-product-status').innerText(),product.status[lang]);
+     assert.equal(await card.locator('.home-product-summary').innerText(),product.summary[lang]);
+     assert.equal(await card.locator('img').getAttribute('src'),product.cover);
+     await card.locator('img').evaluate(async img=>{img.loading='eager';await img.decode()});
+    }
+    if(width<=900){
+     await page.locator('#menuBtn').click();
+     assert.equal(await page.locator('#menuBtn').getAttribute('aria-expanded'),'true');
+     assert.ok(await page.locator('#mobileMenu').isVisible());
+     await page.keyboard.press('Escape');
+     assert.equal(await page.locator('#menuBtn').getAttribute('aria-expanded'),'false');
+     assert.ok(await page.locator('#menuBtn').evaluate(el=>el===document.activeElement));
+     await page.locator('#menuBtn').click();
+     await page.locator('#mobileMenu a[href="#services"]').click();
+     assert.equal(await page.locator('#menuBtn').getAttribute('aria-expanded'),'false');
+     assert.ok(await page.locator('#services').evaluate(el=>el===document.activeElement));
+    }
+    assert.equal(await page.locator('html').evaluate(e=>getComputedStyle(e).scrollBehavior),'auto');
+    await page.evaluate(()=>window.scrollTo(0,0));
+    await page.screenshot({path:path.join(output,width+'-'+lang+'.png'),fullPage:true});
+    await page.locator('#home-language').click();
+    await page.waitForFunction(expected=>document.documentElement.lang===expected, lang==='en'?'ar':'en');
+   }
+   assert.deepEqual(errors,[]);
+   await ctx.close();
+  }
+  const ctx=await browser.newContext({viewport:{width:390,height:844},javaScriptEnabled:false});
+  await ctx.route('**/*',r=>new URL(r.request().url()).origin===origin?r.continue():r.abort());
+  const page=await ctx.newPage();await page.goto(origin+'/');
+  assert.ok(await page.locator('.home-product-card').first().isVisible());
+  assert.equal(await page.locator('.home-product-card').first().evaluate(el=>getComputedStyle(el).opacity),'1');
+  assert.ok(await page.locator('#nav a[href="#services"]').isVisible());
+  assert.equal(await page.locator('.home-product-card').count(),4);
+  await ctx.close();
+ }finally{await browser?.close(); await new Promise(resolve=>server.close(resolve));}
+});

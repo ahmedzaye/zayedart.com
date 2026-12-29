@@ -1,0 +1,121 @@
+/* Homepage-only experience. Shared tokens, fonts, wordmark and other pages are unchanged. */
+.za-home { --home-gutter: clamp(1rem, 4vw, 3.5rem); }
+.za-home .za-nav { gap: 1rem; padding: 1rem var(--home-gutter); }
+.za-home .za-nav.scrolled { padding-block: .65rem; }
+.za-home .za-nav-links { gap: clamp(.65rem, 2vw, 1.8rem); }
+.za-home .za-nav-brand { flex-shrink: 0; }
+.za-home .home-nav-actions { display:flex; align-items:center; gap:.6rem; }
+.za-home:not(.home-ready) .home-language { display:none; }
+.za-home .home-language { min-height:44px; padding:.45rem .75rem; border:1px solid currentColor; color:var(--za-dark); background:transparent; border-radius:4px; font-size:.85rem; cursor:pointer; }
+.za-home .za-nav.scrolled .home-language { color:var(--za-white); }
+.za-home .home-nav-project { min-height:44px; text-align:center; }
+.za-home .za-menu-btn { min-width:44px; min-height:44px; }
+.za-home .za-mobile-menu { top:66px; max-height:calc(100dvh - 66px); overflow-y:auto; }
+.za-home .za-mobile-menu .za-nav-link { padding:.6rem 0; font-size:1rem; }
+.za-home :focus-visible { outline:3px solid var(--za-dark); outline-offset:4px; }
+.za-home .za-section-full :focus-visible, .za-home .za-nav.scrolled :focus-visible, .za-home .za-mobile-menu :focus-visible, .za-home .home-footer :focus-visible { outline-color:var(--za-accent); }
+.za-home .home-skip { position:fixed; inset-block-start:.5rem; inset-inline-start:1rem; z-index:120; background:var(--za-accent); padding:.6rem 1rem; transform:translateY(-200%); }
+.za-home .home-skip:focus { transform:none; }
+.za-home .za-hero { padding:clamp(7rem,12vh,10rem) var(--home-gutter) 6rem; min-height:min(900px,100svh); }
+.za-home .za-hero-content { max-width:var(--za-max-width); }
+.za-home .za-hero-title { font-size:clamp(5.4rem,12vw,10rem); }
+.za-home #home .za-home-value-title { max-width:36rem; line-height:1.35; font-size:clamp(1.4rem,2.5vw,2rem); }
+.za-home #home .za-home-value-desc { max-width:36rem; font-size:1.05rem; }
+.za-home .za-hero-actions { gap:.7rem; }
+.za-home .za-hero-actions a { min-height:48px; font-weight:700; justify-content:center; }
+.za-home .za-hero-scroll { transform:translateX(-50%); animation:none; opacity:1; bottom:1rem; }
+.za-home .za-scroll-line { animation:none; }
+.za-home .za-hero-eyebrow,.za-home .za-hero-title,.za-home .za-hero-actions { opacity:1; animation:none; }
+.za-home.home-ready .za-hero-content { animation:home-intro .65s ease-out both; }
+@keyframes home-intro { from{opacity:.65; transform:translateY(10px)} to{opacity:1; transform:none} }
+.za-home .za-section,.za-home .za-section-full { padding-block:clamp(3rem,7vw,6rem); padding-inline:var(--home-gutter); }
+.za-home .za-heading { font-size:clamp(2.3rem,4.5vw,4rem); line-height:1.06; }
+.za-home .za-body { line-height:1.7; text-align:start; font-size:1rem; }
+.za-home .za-section-full .za-body { color:var(--za-white); }
+.za-home .home-anchor { display:block; position:relative; }
+.za-home .za-focus-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:1rem; margin-top:2rem; }
+.za-home .za-service-card { padding:clamp(1.25rem,3vw,2.5rem); border-color:rgba(243,243,243,.24); background:#22232d; }
+.za-home .za-service-title { font-size:clamp(1.4rem,2.4vw,2rem); }
+.za-home .za-service-subtitle { font-size:.95rem; }
+.za-home .za-service-desc { font-size:1rem; }
+.za-home .za-service-feature { font-size:.9rem; }
+.za-home .home-section-head { display:flex; justify-content:space-between; align-items:flex-end; gap:1rem; margin-bottom:2rem; }
+.za-home .home-section-head > div { max-width:44rem; }
+.za-home .home-section-head .za-btn-outline { flex-shrink:0; }
+.za-home .home-products-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1.25rem; }
+.za-home .home-product-card { border:1px solid var(--za-dark); background:var(--za-surface); border-radius:var(--za-radius); overflow:hidden; }
+.za-home .home-product-link { display:flex; flex-direction:column; height:100%; color:var(--za-dark); }
+.za-home .home-product-visual { aspect-ratio:4/3; background:var(--za-surface-3); overflow:hidden; border-bottom:1px solid var(--za-border-subtle); }
+.za-home .home-product-visual img { display:block; width:100%; height:100%; object-fit:cover; transition:transform .45s ease; }
+.za-home .home-product-info { padding:clamp(1rem,3vw,1.75rem); display:flex; flex-direction:column; flex:1; gap:.7rem; }
+.za-home .home-product-name { font-size:clamp(1.4rem,2.5vw,2rem); overflow-wrap:anywhere; }
+.za-home .home-product-status { align-self:flex-start; font-size:.875rem; font-weight:700; line-height:1.4; padding:.25rem .65rem; border:1px solid var(--za-dark); border-radius:4px; background:var(--za-accent); }
+.za-home .home-product-category { font-size:.9rem; font-weight:600; color:var(--za-text-muted); }
+.za-home .home-product-summary { font-size:1rem; line-height:1.65; color:var(--za-text); }
+.za-home .home-product-more { display:block; margin-top:auto; padding-top:1rem; font-weight:700; font-size:.95rem; text-decoration:underline; text-underline-offset:4px; }
+.za-home .home-product-link:focus-visible { outline-offset:-4px; }
+@media (hover:hover) {
+  .za-home .home-product-card:hover .home-product-visual img { transform:scale(1.025); }
+  .za-home .home-product-card:hover .home-product-more { color:#344814; }
+}
+.za-home .home-why-layout { display:grid; grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr); gap:clamp(2rem,6vw,5rem); align-items:start; }
+.za-home .home-why-list { display:grid; gap:0; }
+.za-home .home-why-item { padding:1.15rem 0; border-top:1px solid rgba(243,243,243,.24); }
+.za-home .home-why-item h3 { color:var(--za-accent); font-size:1.25rem; margin-bottom:.4rem; }
+.za-home .home-why-item p { color:var(--za-white); font-size:1rem; line-height:1.65; }
+.za-home .home-process-list { list-style:none; margin-top:2rem; display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); border-top:1px solid var(--za-dark); }
+.za-home .home-process-list li { min-width:0; padding:1.3rem 1rem 1rem; border-inline-end:1px solid var(--za-border-subtle); }
+.za-home .home-process-list li:last-child { border-inline-end:0; }
+.za-home .home-step { display:inline-block; font-family:'JetBrains Mono',monospace; font-size:.9rem; background:var(--za-accent); padding:.3rem .5rem; margin-bottom:.9rem; border:1px solid var(--za-dark); }
+.za-home .home-process-list h3 { font-size:1.15rem; line-height:1.35; margin-bottom:.5rem; }
+.za-home .home-process-list p { font-size:1rem; line-height:1.6; color:var(--za-text); }
+.za-home .home-contact-copy { color:var(--za-white); line-height:1.65; margin:0 0 1.3rem; max-width:34rem; font-size:1rem; }
+.za-home .za-contact-item-value { overflow-wrap:anywhere; }
+.za-home .za-contact-item-value[href^="tel:"] { direction:ltr; unicode-bidi:isolate; display:inline-block; }
+.za-home .home-footer { background:var(--za-dark); color:var(--za-white); padding:2rem var(--home-gutter); border-top:1px solid rgba(243,243,243,.2); }
+.za-home .home-footer-inner { max-width:var(--za-max-width); margin:0 auto 2rem; display:flex; justify-content:space-between; align-items:start; gap:2rem; }
+.za-home .home-footer .za-nav-brand { color:var(--za-white); }
+.za-home .home-footer-inner p { font-size:.9rem; color:var(--za-white); margin-top:.5rem; }
+.za-home .home-footer-links { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.8rem 1.5rem; }
+.za-home .home-footer-links a { color:var(--za-white); font-size:.95rem; }
+.za-home .home-footer-links a:hover { text-decoration:underline; color:var(--za-accent); }
+.za-home .za-copyright { color:rgba(243,243,243,.75); }
+/* Existing shared reveal is hidden by default: override only for homepage.
+   The viewport triggers a subtle entry, never a content-visibility gate. */
+.za-home .za-reveal { opacity:1; transform:none; transition:none; }
+.za-home.home-ready .za-reveal.visible { animation:home-reveal .85s ease-out both; }
+@keyframes home-reveal { from{ opacity:.5; transform:translateY(12px) } to{ opacity:1; transform:none } }
+.za-home .za-reveal:focus-within { animation:none!important; opacity:1; transform:none; }
+.za-home-page[dir="rtl"] .za-home { font-family:'Tajawal','Segoe UI',Tahoma,sans-serif; }
+.za-home-page[dir="rtl"] .za-home .za-label,.za-home-page[dir="rtl"] .za-home .za-hero-eyebrow,.za-home-page[dir="rtl"] .za-home .za-copyright { font-family:'Tajawal','Segoe UI',Tahoma,sans-serif; letter-spacing:0; }
+@media(max-width:900px) {
+ .za-home .home-process-list { grid-template-columns:repeat(3,minmax(0,1fr)); }
+ .za-home .home-process-list li { border-bottom:1px solid var(--za-border-subtle); }
+ .za-home .home-why-layout { grid-template-columns:1fr; gap:1.5rem; }
+ .za-home:not(.home-ready) .za-nav { position:static; flex-wrap:wrap; }
+ .za-home:not(.home-ready) .za-nav-links { display:flex; flex-wrap:wrap; order:3; width:100%; }
+ .za-home:not(.home-ready) .za-menu-btn,.za-home:not(.home-ready) .home-language { display:none!important; }
+}
+@media(max-width:600px) {
+ .za-home .za-nav { gap:.35rem; padding:.6rem .65rem; }
+ .za-home .za-nav.scrolled { padding:.5rem .65rem; }
+ .za-home .za-nav-brand { font-size:1.2rem; letter-spacing:.05em; }
+ .za-home .home-nav-actions { gap:.25rem; }
+ .za-home .home-language { padding:.35rem .45rem; font-size:.78rem; }
+ .za-home .home-nav-project { font-size:.72rem; padding:.3rem .45rem; letter-spacing:0; max-width:100px; }
+ .za-home .za-mobile-menu { top:63px; }
+ .za-home .za-hero { min-height: min(700px,100svh); padding:6.5rem 1rem 4.5rem; }
+ .za-home .za-hero-title { font-size:clamp(4.5rem,16vw,7rem); margin-bottom:1rem; }
+ .za-home #home .za-home-value-desc { font-size:1rem; }
+ .za-home .za-hero-actions { gap:.45rem; flex-direction:column; align-items:stretch; max-width:25rem; }
+ .za-home .za-focus-grid,.za-home .home-products-grid { grid-template-columns:1fr; }
+ .za-home .home-section-head,.za-home .home-footer-inner { flex-direction:column; align-items:flex-start; }
+ .za-home .home-process-list { grid-template-columns:1fr; }
+ .za-home .home-process-list li { border-inline-end:0; padding-inline:0; }
+ .za-home .home-footer-links { width:100%; }
+}
+@media(prefers-reduced-motion:reduce) {
+ .za-home-page { scroll-behavior:auto; }
+ .za-home *, .za-home *::before, .za-home *::after { animation:none!important; transition:none!important; scroll-behavior:auto!important; }
+ .za-home .za-reveal,.za-home .za-hero-content { opacity:1!important; transform:none!important; }
+}

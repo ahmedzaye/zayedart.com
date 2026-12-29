@@ -46,6 +46,8 @@ test('Products catalog and drafts: Arabic/English mobile and desktop browser QA'
         assert.equal(await page.locator('html').getAttribute('dir'), locale.startsWith('ar') ? 'rtl' : 'ltr');
         assert.equal(await page.locator('.pd-status-draft').count(), 8);
         assert.equal(await page.locator('.pd-card[href="/products/zasnake/"]').count(), 1);
+        assert.equal(await page.locator('.pd-card[href="/products/zacar/"]').count(), 0);
+        await page.locator('.pd-card[href="/products/zadrive/"] .pd-product-name img').evaluate(img => img.decode());
         assert.ok(await page.locator('.pd-card').first().textContent().then(s => s.includes('ZaQuarry')));
         assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), device + ' catalog overflow');
         await page.locator('.pd-card .pd-visual img').evaluateAll(async images => {
@@ -110,7 +112,7 @@ test('Products catalog and drafts: Arabic/English mobile and desktop browser QA'
         for (const [slug, name, ar, en] of [
           ['zaphoto', 'ZaPhoto', 'إصدار محلي', 'Local release'],
           ['raiselhay', 'Rais El-Hay (District Chief)', 'قيد التطوير والتجربة', 'In development and testing'],
-          ['zacar', 'ZaCar', 'قيد التطوير', 'Under development'],
+          ['zadrive', 'ZaDrive', 'قيد التطوير', 'Under development'],
         ]) {
           await page.locator('.pd-card[href="/products/' + slug + '/"]').click();
           assert.equal(await page.locator('h1').innerText(), slug === 'raiselhay' && await page.locator('html').getAttribute('lang') === 'ar' ? 'رئيس الحي' : name);
@@ -121,6 +123,11 @@ test('Products catalog and drafts: Arabic/English mobile and desktop browser QA'
           for (let i = 0; i < 2; i++) {
             const lang = await page.locator('html').getAttribute('lang');
             assert.equal(await page.locator('.pd-detail-hero .pd-status').innerText(), lang === 'ar' ? ar : en);
+            if (slug === 'zadrive') {
+              assert.equal(await page.title(), 'ZaDrive — Zayed Art');
+              assert.equal(await page.locator('link[rel="canonical"]').getAttribute('href'), 'https://zayedart.com/products/zadrive/');
+              assert.equal(await page.locator('.pd-icon').getAttribute('src'), '/assets/ZaDrive/ZaDrive_W_Font.svg');
+            }
             if (slug === 'raiselhay') {
               const expected = lang === 'ar' ? 'رئيس الحي' : 'Rais El-Hay (District Chief)';
               assert.equal(await page.locator('h1').innerText(), expected);
@@ -141,4 +148,24 @@ test('Products catalog and drafts: Arabic/English mobile and desktop browser QA'
     await browser?.close();
     await new Promise(resolve => server.close(resolve));
   }
+});
+
+test('Legacy ZaCar URLs permanently redirect through the Workers assets runtime', {timeout: 30000}, async () => {
+  const { Miniflare } = await import('miniflare');
+  const mf = new Miniflare({
+    compatibilityDate: '2026-08-06', // Supported by the pinned local runtime.
+    modules: true,
+    script: 'export default {fetch(){return new Response("Not found",{status:404})}}',
+    assets: {directory: dist, routerConfig: {has_user_worker: false}},
+  });
+  try {
+    for (const route of ['/products/zacar', '/products/zacar/', '/products/zacar/index.html']) {
+      const response = await mf.dispatchFetch('http://localhost' + route, {redirect: 'manual'});
+      assert.equal(response.status, 301);
+      assert.equal(new URL(response.headers.get('location'), 'http://localhost').pathname, '/products/zadrive/');
+    }
+    const response = await mf.dispatchFetch('http://localhost/products/zadrive/');
+    assert.equal(response.status, 200);
+    assert.match(await response.text(), /<title>ZaDrive — Zayed Art<\/title>/);
+  } finally { await mf.dispose(); }
 });

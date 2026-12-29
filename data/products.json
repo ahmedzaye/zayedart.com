@@ -160,8 +160,8 @@
       }
     },
     {
-      "slug": "zacar",
-      "name": "ZaCar",
+      "slug": "zadrive",
+      "name": "ZaDrive",
       "draft": true,
       "category": {
         "en": "3D driving simulation",
@@ -182,7 +182,8 @@
       "cover": "/assets/ZaCar/02-product-card.webp",
       "banner": "/assets/ZaCar/03-hero-banner.webp",
       "projectCover": "/assets/ZaCar/01-project-cover.webp",
-      "icon": "/assets/ZaCar/mark-preview.webp"
+      "icon": "/assets/ZaDrive/ZaDrive_B_Font.svg",
+      "iconDark": "/assets/ZaDrive/ZaDrive_W_Font.svg"
     }
   ]
 }

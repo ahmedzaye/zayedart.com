@@ -75,3 +75,7 @@ html[lang="ar"] .products-page .pd-hero h1:not([dir="ltr"]),html[lang="ar"] .pro
 .products-page .pd-card .pd-visual:not(.pd-placeholder){position:relative;display:block;aspect-ratio:4/3}
 .products-page .pd-card .pd-visual img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
 .products-page .pd-product-name img{width:44px;height:44px;flex:none;object-fit:contain}
+
+/* ZaDrive uses an approved wide monochrome wordmark, not a square icon. */
+.products-page .pd-product-name img[src="/assets/ZaDrive/ZaDrive_B_Font.svg"]{width:96px;height:auto;border-radius:0}
+.products-page .pd-icon[src="/assets/ZaDrive/ZaDrive_W_Font.svg"]{width:150px;height:auto;border-radius:0;float:none;margin-inline-end:0;display:block}

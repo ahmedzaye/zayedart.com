@@ -125,6 +125,27 @@
         "en": "A Windows application for local photo management and AI-assisted culling. No public installer is available.",
         "ar": "برنامج ويندوز لإدارة الصور محليًا وفرزها بمساعدة الذكاء الاصطناعي. لا يتوفر مثبت عام للتحميل."
       }
+    },
+    {
+      "slug": "raiselhay",
+      "name": "رئيس الحي — RaisElHay",
+      "draft": true,
+      "category": {
+        "en": "Arabic simulation game",
+        "ar": "لعبة محاكاة عربية"
+      },
+      "summary": {
+        "en": "Run the fictional neighborhood of Al-Fawanis, meet residents, review paperwork, stamp decisions and discover their consequences over time.",
+        "ar": "أدر حي الفوانيس الخيالي واستقبل المواطنين وراجع الطلبات واختم القرارات واكتشف نتائجها مع مرور الأيام."
+      },
+      "status": {
+        "en": "In development and testing",
+        "ar": "قيد التطوير والتجربة"
+      },
+      "overview": {
+        "en": "An offline satirical Android game in Arabic. The current build is undergoing review before publication.",
+        "ar": "لعبة أندرويد ساخرة باللغة العربية تعمل دون اتصال بالإنترنت، والنسخة الحالية قيد المراجعة قبل النشر."
+      }
     }
   ]
 }

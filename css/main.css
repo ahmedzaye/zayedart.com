@@ -3316,3 +3316,23 @@ html[dir="rtl"] .za-nav-links {
 
 
 }
+
+/* P01: homepage value proposition; scoped to the homepage hero. */
+#home .za-home-value-title {
+    font-size: clamp(1.25rem, 2.5vw, 2rem);
+    font-weight: 700;
+    line-height: 1.4;
+    color: var(--za-black);
+    max-width: 42rem;
+    margin-block: 0 .6rem;
+}
+#home .za-home-value-desc {
+    font-size: clamp(.95rem, 1.5vw, 1.1rem);
+    line-height: 1.7;
+    color: var(--za-text);
+    max-width: 42rem;
+    margin-block: 0 1.5rem;
+}
+#home:has(.za-home-value-title) { padding-block-end: 6rem; }
+html[dir="rtl"] #home .za-home-value-title,
+html[dir="rtl"] #home .za-home-value-desc { font-family: 'Tajawal', sans-serif; }

@@ -91,3 +91,14 @@ test('ZaQuarry uses its official brand symbol in catalog and landing', () => {
  assert.ok(renderCatalog(products).includes('src="' + quarry.icon + '"'));
  assert.ok(renderLanding(quarry, products).includes('class="pd-icon" src="' + quarry.icon + '"'));
 });
+
+test('Rais El-Hay has localized display names and retains its stable route', () => {
+ const p = products.find(p => p.slug === 'raiselhay');
+ assert.deepEqual(p.displayName, {en:'Rais El-Hay (District Chief)',ar:'رئيس الحي'});
+ assert.match(renderCatalog(products), /href="\/products\/raiselhay\//);
+ assert.ok(renderCatalog(products).includes('data-i18n="raiselhay_displayName">Rais El-Hay (District Chief)'));
+ const html = renderLanding(p, products);
+ assert.ok(html.includes('<h1 dir="auto" data-i18n="raiselhay_displayName">Rais El-Hay (District Chief)</h1>'));
+ assert.ok(html.includes('<title data-i18n="raiselhay_pageTitle">Rais El-Hay (District Chief) — Zayed Art</title>'));
+ assert.throws(() => validateProducts({products:[{...p,displayName:{en:p.name}}]}));
+});

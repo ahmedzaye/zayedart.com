@@ -132,7 +132,7 @@
     },
     {
       "slug": "raiselhay",
-      "name": "رئيس الحي — RaisElHay",
+      "name": "Rais El-Hay (District Chief)",
       "draft": true,
       "category": {
         "en": "Arabic simulation game",
@@ -153,7 +153,11 @@
       "cover": "/assets/RaisElHay/02-product-card.webp",
       "banner": "/assets/RaisElHay/03-hero-banner.webp",
       "projectCover": "/assets/RaisElHay/01-project-cover.webp",
-      "icon": "/assets/RaisElHay/mark-preview.webp"
+      "icon": "/assets/RaisElHay/mark-preview.webp",
+      "displayName": {
+        "en": "Rais El-Hay (District Chief)",
+        "ar": "رئيس الحي"
+      }
     },
     {
       "slug": "zacar",

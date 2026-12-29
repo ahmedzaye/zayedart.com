@@ -1,5 +1,11 @@
 # ZayedArt — Project State
 
+## ZaDrive additional page published — 2026-12-29 (Asia/Dubai)
+- Owner superseded the PR #20 rename/redirect approach: add ZaDrive as an additional page, publish it, point the catalog to it, then delete the old ZaCar page with no redirect. PR #20 left open, draft, unmerged and untouched.
+- [PR #21](https://github.com/ahmedzaye/zayedart.com/pull/21) merged at `04d9462b6bf78837f3ecfac73cb24118ad2ebc53`: added `zadrive` entry mirroring ZaCar content with new ZaDrive name/logo assets; checks passed; live catalog and https://zayedart.com/products/zadrive/ verified loading signed-out.
+- [PR #22](https://github.com/ahmedzaye/zayedart.com/pull/22) merged at `4377e617194a6f20545d12d91e77953a1e1f498f`: removed `zacar` entry so catalog has one game card pointing to ZaDrive; checks passed; old https://zayedart.com/products/zacar/ verified 404 after deploy. ZaCar image assets retained because ZaDrive page still uses them.
+- ZaDrive remains `draft: true` / noindex like all products; owner decision pending. Next: owner verifies domain ownership in Google Search Console with the same Google account, waits 24 hours, then requests branding re-verification.
+
 ## ZaDrive rename — 2026-12-29 (Asia/Dubai)
 - Owner approved isolated rename and three supplied monochrome SVG wordmarks. Draft [PR #20](https://github.com/ahmedzaye/zayedart.com/pull/20), branch `fix/zadrive-rename`, head `67cc03caf865a3a48bbab2fab3718b638bad7048`, base `775bc25e231f50cbd5041752d0593bcb43194ec7`. Exact local/remote tree `5f36099b37c12eff4219e3178c39287aca096546`.
 - Catalog slug/name, generated landing/canonical/related links, black card and white hero wordmarks, three original SVGs retained, responsive scoped CSS, legacy 301 rules and regression tests. Existing marketing media paths, draft/noindex and homepage PR #19 unchanged; no color identity or independent icon approved.

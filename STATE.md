@@ -1,5 +1,8 @@
 # ZayedArt — Project State
 
+## Rais El-Hay localized name — 2026-12-29
+- Owner confirmed the eight-product catalog is live and requested localized names. PR #18 merged with owner approval at `9998b88ecdd026c300f4d9361d664f61766a0398`; main read-back confirms `Rais El-Hay (District Chief)` / `رئيس الحي`. Catalog, landing, related cards, tab title and alt text localized; route and artwork unchanged. Push #52470668446 and PR #52470688760 passed including browser tests. Post-merge live verification pending. ZaCar logo work deferred by owner.
+
 ## Catalog completion — 2026-12-29 (Asia/Dubai)
 - Owner approved three additional product pages, marketing artwork (ZaPhoto AI concept, RaisElHay screenshot-based AI-assisted mockup, ZaCar AI-enhanced in-game concept), corrected ZaPhoto brand wordmark, merge and publication. [PR #17](https://github.com/ahmedzaye/zayedart.com/pull/17) merged at `e78a5acace819d13903a2b733da2901ddffede6d`; feature head `f14d2dc8f4d83c1f2d1f6e39c273d7bbb803c32f`. Main catalog read-back confirms eight products, with original five preserved. Changes: products JSON, 12 WebP asset paths, browser regression tests. No product code changes or download links; new pages retain draft/noindex status. 
 - Pre-merge push #52468972825 and PR #52468980816 completed successfully; PR job confirms validate, build, runtime, Chromium browser checks (desktop/mobile, EN/AR, image decoding, card ratio), screenshots upload and Worker dry-runs passed. Physical device/local owner preview not performed. Post-merge workflow #52469681035 in progress at last check; public version endpoint and catalog inaccessible via web tool, so live publication is not yet independently verified. 

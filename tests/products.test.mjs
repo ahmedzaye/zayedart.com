@@ -102,3 +102,20 @@ test('Rais El-Hay has localized display names and retains its stable route', () 
  assert.ok(html.includes('<title data-i18n="raiselhay_pageTitle">Rais El-Hay (District Chief) — Zayed Art</title>'));
  assert.throws(() => validateProducts({products:[{...p,displayName:{en:p.name}}]}));
 });
+
+test('ZaDrive replaces the previous route and uses approved monochrome wordmarks', () => {
+ const p = products.find(p => p.slug === 'zadrive');
+ assert.equal(p.name, 'ZaDrive');
+ assert.ok(p.draft);
+ assert.ok(!products.some(p => p.slug === 'zacar'));
+ assert.equal(p.icon, '/assets/ZaDrive/ZaDrive_B_Font.svg');
+ assert.equal(p.iconDark, '/assets/ZaDrive/ZaDrive_W_Font.svg');
+ assert.ok(renderCatalog(products).includes('href="/products/zadrive/"'));
+ assert.ok(!renderCatalog(products).includes('href="/products/zacar/"'));
+ const html = renderLanding(p, products);
+ assert.match(html, /<title>ZaDrive — Zayed Art<\/title>/);
+ assert.match(html, /rel="canonical" href="https:\/\/zayedart\.com\/products\/zadrive\/"/);
+ assert.ok(html.includes('class="pd-icon" src="' + p.iconDark + '"'));
+ assert.match(html, /noindex, follow/);
+ assert.throws(() => validateProducts({products:[{...p,iconDark:'//example.com/logo.svg'}]}));
+});

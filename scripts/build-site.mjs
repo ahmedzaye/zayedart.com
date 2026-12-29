@@ -56,6 +56,7 @@ await fs.writeFile(path.join(dist, '_site/version.json'), JSON.stringify({ commi
 await fs.writeFile(path.join(dist, '_headers'), '/_site/*\n  Cache-Control: no-store\n/data/*\n  Cache-Control: no-cache\n/data/writings.json\n  X-Robots-Tag: noindex, nofollow\n/writings/*\n  X-Robots-Tag: noindex, nofollow\n/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n');
 await fs.writeFile(path.join(dist, 'robots.txt'), 'User-agent: *\nAllow: /\nSitemap: https://zayedart.com/sitemap.xml\n');
 const productUrls = await generateProducts(root,dist);
+await fs.writeFile(path.join(dist, '_redirects'), '/products/zacar /products/zadrive/ 301\n/products/zacar/ /products/zadrive/ 301\n/products/zacar/index.html /products/zadrive/ 301\n');
 const urls = [...productUrls, '/', '/portfolio', '/photography', '/zasnake/', '/zasnakeprivacy', '/zasnaketerms'];
 await fs.writeFile(path.join(dist, 'sitemap.xml'), '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + urls.map(url => '<url><loc>https://zayedart.com' + url + '</loc></url>').join('') + '</urlset>\n');
 console.log('Built ' + data.photos.length + ' photos: originals ' + (originalBytes / 1048576).toFixed(1) + ' MiB, thumbnails ' + (thumbnailBytes / 1048576).toFixed(1) + ' MiB');

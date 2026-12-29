@@ -1,5 +1,11 @@
 # ZayedArt — Project State
 
+## Homepage Experience — active 2026-12-29
+- Owner approved phased homepage development: no company location or geographic target market, competitive pricing without geography, no project totals, company projects only from product catalog; remove Portfolio/Photography from header, preserve pages. Each phase requires owner review and explicit merge/publication approval.
+- Active branch `feature/homepage-experience-v1`; [approved roadmap](https://github.com/ahmedzaye/zayedart.com/blob/feature/homepage-experience-v1/docs/HOMEPAGE-ROADMAP.md), commit `cebc3b485e87a80dbc550d4823a106203df8e87f`, 21 checklist tasks.
+- P01 authored in draft [PR #19](https://github.com/ahmedzaye/zayedart.com/pull/19), head `49766940950923353e2e4bc1ca0f9c664db7fc63`: index.html, js/lang.js, css/main.css and roadmap. Bilingual hero value proposition and product CTA, revised About/metadata, removed company-wide development status, scoped CSS and corrected missing hero closing div. Remote read-back confirms status removal and both language keys. CI #52478702348 and #52478657870 in progress at last check; visual verification and owner acceptance pending.
+- Next: P01 CI and EN/AR desktop/mobile preview, then owner approval before merge/publish. P02 header/structure follows P01 gate. No functional production changes authorized. Personal portfolio location references flagged, not edited; existing phone retained. Documentation-only main update may trigger automated build of existing production source.
+
 ## Rais El-Hay localized name — 2026-12-29
 - Owner confirmed the eight-product catalog is live and requested localized names. PR #18 merged with owner approval at `9998b88ecdd026c300f4d9361d664f61766a0398`; main read-back confirms `Rais El-Hay (District Chief)` / `رئيس الحي`. Catalog, landing, related cards, tab title and alt text localized; route and artwork unchanged. Push #52470668446 and PR #52470688760 passed including browser tests. Post-merge live verification pending. ZaCar logo work deferred by owner.
 

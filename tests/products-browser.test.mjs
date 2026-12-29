@@ -46,6 +46,14 @@ test('Products catalog and drafts: Arabic/English mobile and desktop browser QA'
         assert.equal(await page.locator('.pd-card[href="/products/zasnake/"]').count(), 1);
         assert.ok(await page.locator('.pd-card').first().textContent().then(s => s.includes('ZaQuarry')));
         assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), device + ' catalog overflow');
+        await page.locator('.pd-card .pd-visual img').evaluateAll(async images => {
+          for (const img of images) { img.loading = 'eager'; await img.decode(); }
+        });
+        assert.equal(await page.locator('.pd-card .pd-visual img').count(), 8);
+        for (const visual of await page.locator('.pd-card .pd-visual').all()) {
+          const {width,height} = await visual.boundingBox();
+          assert.ok(Math.abs(width / height - 4 / 3) < 0.03, device + ' card ratio');
+        }
         await page.screenshot({ path: path.join(screenshots, device + '-catalog.png'), fullPage: true });
         await page.locator('#pd-lang').click();
         assert.equal(await page.locator('html').getAttribute('dir'), locale.startsWith('ar') ? 'ltr' : 'rtl');
@@ -104,10 +112,14 @@ test('Products catalog and drafts: Arabic/English mobile and desktop browser QA'
           assert.equal(await page.locator('h1').innerText(), name);
           assert.equal(await page.locator('meta[name="robots"]').getAttribute('content'), 'noindex, follow');
           assert.equal(await page.locator('a.pd-cta').count(), 0);
+          assert.equal(await page.locator('.pd-banner').evaluate(async img => { await img.decode(); return img.naturalWidth; }), 2520);
+          await page.locator('.pd-icon').evaluate(img => img.decode());
           for (let i = 0; i < 2; i++) {
             const lang = await page.locator('html').getAttribute('lang');
             assert.equal(await page.locator('.pd-detail-hero .pd-status').innerText(), lang === 'ar' ? ar : en);
             assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
+            const summary = await page.locator('[data-i18n="' + slug + '_summary"]').first().innerText();
+            assert.match(summary, lang === 'ar' ? /الذكاء الاصطناعي/ : /AI-/i);
             await page.screenshot({ path: path.join(screenshots, device + '-' + slug + '-' + lang + '.png'), fullPage: true });
             await page.locator('#pd-lang').click();
           }

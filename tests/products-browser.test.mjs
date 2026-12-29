@@ -40,18 +40,18 @@ test('Products catalog and drafts: Arabic/English mobile and desktop browser QA'
       try {
         await page.goto(origin + '/products/');
         await page.locator('.pd-card').first().waitFor();
-        assert.equal(await page.locator('.pd-card').count(), 9);
+        assert.equal(await page.locator('.pd-card').count(), 8);
         const raisName = page.locator('.pd-card[href="/products/raiselhay/"] h2');
         assert.equal(await raisName.innerText(), locale.startsWith('ar') ? 'رئيس الحي' : 'Rais El-Hay (District Chief)');
         assert.equal(await page.locator('html').getAttribute('dir'), locale.startsWith('ar') ? 'rtl' : 'ltr');
-        assert.equal(await page.locator('.pd-status-draft').count(), 9);
+        assert.equal(await page.locator('.pd-status-draft').count(), 8);
         assert.equal(await page.locator('.pd-card[href="/products/zasnake/"]').count(), 1);
         assert.ok(await page.locator('.pd-card').first().textContent().then(s => s.includes('ZaQuarry')));
         assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), device + ' catalog overflow');
         await page.locator('.pd-card .pd-visual img').evaluateAll(async images => {
           for (const img of images) { img.loading = 'eager'; await img.decode(); }
         });
-        assert.equal(await page.locator('.pd-card .pd-visual img').count(), 9);
+        assert.equal(await page.locator('.pd-card .pd-visual img').count(), 8);
         for (const visual of await page.locator('.pd-card .pd-visual').all()) {
           const {width,height} = await visual.boundingBox();
           assert.ok(Math.abs(width / height - 4 / 3) < 0.03, device + ' card ratio');
@@ -110,7 +110,6 @@ test('Products catalog and drafts: Arabic/English mobile and desktop browser QA'
         for (const [slug, name, ar, en] of [
           ['zaphoto', 'ZaPhoto', 'إصدار محلي', 'Local release'],
           ['raiselhay', 'Rais El-Hay (District Chief)', 'قيد التطوير والتجربة', 'In development and testing'],
-          ['zacar', 'ZaCar', 'قيد التطوير', 'Under development'],
           ['zadrive', 'ZaDrive', 'قيد التطوير', 'Under development'],
         ]) {
           await page.locator('.pd-card[href="/products/' + slug + '/"]').click();

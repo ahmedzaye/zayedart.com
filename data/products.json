@@ -146,6 +146,27 @@
         "en": "An offline satirical Android game in Arabic. The current build is undergoing review before publication.",
         "ar": "لعبة أندرويد ساخرة باللغة العربية تعمل دون اتصال بالإنترنت، والنسخة الحالية قيد المراجعة قبل النشر."
       }
+    },
+    {
+      "slug": "zacar",
+      "name": "ZaCar",
+      "draft": true,
+      "category": {
+        "en": "3D driving simulation",
+        "ar": "محاكاة قيادة ثلاثية الأبعاد"
+      },
+      "summary": {
+        "en": "Explore a town inspired by El Hammam, Egypt, complete delivery jobs, navigate the streets and upgrade your car in the workshop.",
+        "ar": "استكشف مدينة مستوحاة من مدينة الحمام المصرية ونفّذ مهام التوصيل واستخدم الملاحة وطوّر سيارتك في الورشة."
+      },
+      "status": {
+        "en": "Under development",
+        "ar": "قيد التطوير"
+      },
+      "overview": {
+        "en": "A driving game with a street network based on geographic data and procedurally designed buildings. The game is still under development.",
+        "ar": "لعبة قيادة بشبكة طرق مبنية على بيانات جغرافية ومبانٍ مصممة إجرائيًا، ولا تزال قيد التطوير."
+      }
     }
   ]
 }

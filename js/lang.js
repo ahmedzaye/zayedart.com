@@ -29,14 +29,17 @@ const translations = {
     photography: "Photography",    
 
     // Hero (the "ZAYED.ART" wordmark itself is never translated)
-    heroSubtitle: "Multidisciplinary Digital Studio",
+    heroSubtitle: "Design · Technology · Digital Solutions",
+    homeValueTitle: "We design. We develop. We build digital solutions.",
+    homeValueDesc: "Professional software and creative solutions, with competitive pricing and a focus on quality.",
+    homeExploreProducts: "Explore Our Products",
     ctaBtn: "Start a Project",
     scroll: "Scroll",
 
     // About
-    aboutHeading: "Building Digital Experiences",
-    aboutBody1: "Zayed Art is a multidisciplinary digital studio specializing in web development, UI/UX design, mobile applications, and digital marketing solutions.",
-    aboutBody2: "We combine creativity with technical expertise to build digital products that drive real business results.",
+    aboutHeading: "Design, technology and digital products",
+    aboutBody1: "ZayedArt brings together web development, mobile applications, design and digital marketing to address business needs.",
+    aboutBody2: "Alongside our services, we develop our own digital products. Each product is presented with its current development and availability status.",
     techPill1: "WordPress · React · Python",
     techPill2: "Kotlin · Jetpack Compose",
     techPill3: "Adobe Creative Cloud",
@@ -49,9 +52,6 @@ const translations = {
     domainDesignLabel: "UI/UX & Branding",
     domainGrowthNum: "GROWTH",
     domainGrowthLabel: "Marketing & Automation",
-    statusLabel: "// status",
-    statusText: "Currently in development phase",
-    statusSub: "We're building our first generation of products and services — launching soon.",
 
     // Focus Areas
     focusHeading: "What We Do",
@@ -382,14 +382,17 @@ const translations = {
     photography: "معرض الصور",
 
     // القسم الرئيسي (لا تتم ترجمة شعار "ZAYED.ART" أبداً)
-    heroSubtitle: "استوديو رقمي متعدد التخصصات",
+    heroSubtitle: "التصميم · التقنية · الحلول الرقمية",
+    homeValueTitle: "نصمّم. نطوّر. نصنع حلولًا رقمية.",
+    homeValueDesc: "حلول برمجية وإبداعية احترافية، بأسعار تنافسية واهتمام بالجودة.",
+    homeExploreProducts: "استكشف منتجاتنا",
     ctaBtn: "ابدأ مشروعك",
     scroll: "تمرير",
 
     // من نحن
-    aboutHeading: "بناء تجارب رقمية متميزة",
-    aboutBody1: "زايد آرت استوديو رقمي متعدد التخصصات، متخصص في تطوير المواقع، تصميم واجهات وتجربة المستخدم (UI/UX)، تطبيقات الجوال، وحلول التسويق الرقمي.",
-    aboutBody2: "نجمع بين الإبداع والخبرة التقنية لبناء منتجات رقمية تحقق نتائج حقيقية للأعمال.",
+    aboutHeading: "التصميم والتقنية والمنتجات الرقمية",
+    aboutBody1: "زايد آرت التصميم · التقنية · الحلول الرقمية، متخصص في تطوير المواقع، تصميم واجهات وتجربة المستخدم (UI/UX)، تطبيقات الجوال، وحلول التسويق الرقمي.",
+    aboutBody2: "إلى جانب خدماتنا، نطوّر منتجاتنا الرقمية الخاصة، ونعرض كل منتج وفق حالته الفعلية من حيث التطوير والإتاحة.",
     techPill1: "WordPress · React · Python",
     techPill2: "Kotlin · Jetpack Compose",
     techPill3: "Adobe Creative Cloud",
@@ -402,9 +405,6 @@ const translations = {
     domainDesignLabel: "واجهات وتجربة المستخدم والهوية البصرية",
     domainGrowthNum: "النمو",
     domainGrowthLabel: "التسويق والأتمتة",
-    statusLabel: "// الحالة",
-    statusText: "حالياً في مرحلة التطوير",
-    statusSub: "نعمل على بناء الجيل الأول من منتجاتنا وخدماتنا — الإطلاق قريباً.",
 
     // مجالات التركيز
     focusHeading: "ماذا نقدّم",

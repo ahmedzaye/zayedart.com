@@ -104,6 +104,81 @@
         "en": "Explore how a fleet team records vehicle departures and returns, tracks maintenance and reviews daily activity. This prototype uses fictional data.",
         "ar": "تعرّف على طريقة تسجيل خروج المركبات وعودتها، ومتابعة الصيانة ومراجعة حركة الأسطول اليومية. يستخدم النموذج بيانات افتراضية."
       }
+    },
+    {
+      "slug": "zaphoto",
+      "name": "ZaPhoto",
+      "draft": true,
+      "category": {
+        "en": "Photography management",
+        "ar": "إدارة الصور الفوتوغرافية"
+      },
+      "summary": {
+        "en": "Browse your photo library, review similar shots and aesthetic scores, and shortlist images for editing without modifying originals. AI-generated concept image; not a screenshot of the actual application.",
+        "ar": "استعرض مكتبة صورك وراجع اللقطات المتشابهة والتقييمات الجمالية واختر الصور المرشحة للتحرير دون تعديل الملفات الأصلية. صورة تصورية مولّدة بالذكاء الاصطناعي، وليست لقطة فعلية من البرنامج."
+      },
+      "status": {
+        "en": "Local release",
+        "ar": "إصدار محلي"
+      },
+      "overview": {
+        "en": "A Windows application for local photo management and AI-assisted culling. No public installer is available.",
+        "ar": "برنامج ويندوز لإدارة الصور محليًا وفرزها بمساعدة الذكاء الاصطناعي. لا يتوفر مثبت عام للتحميل."
+      },
+      "cover": "/assets/ZaPhoto/02-product-card.webp",
+      "banner": "/assets/ZaPhoto/03-hero-banner.webp",
+      "projectCover": "/assets/ZaPhoto/01-project-cover.webp",
+      "icon": "/assets/ZaPhoto/mark-preview.webp"
+    },
+    {
+      "slug": "raiselhay",
+      "name": "رئيس الحي — RaisElHay",
+      "draft": true,
+      "category": {
+        "en": "Arabic simulation game",
+        "ar": "لعبة محاكاة عربية"
+      },
+      "summary": {
+        "en": "Run the fictional neighborhood of Al-Fawanis, meet residents, review paperwork, stamp decisions and discover their consequences over time. Marketing mockup based on actual game screenshots; the presentation is AI-assisted.",
+        "ar": "أدر حي الفوانيس الخيالي واستقبل المواطنين وراجع الطلبات واختم القرارات واكتشف نتائجها مع مرور الأيام. موك أب تسويقي مبني على لقطات فعلية من اللعبة، مع معالجة العرض بالذكاء الاصطناعي."
+      },
+      "status": {
+        "en": "In development and testing",
+        "ar": "قيد التطوير والتجربة"
+      },
+      "overview": {
+        "en": "An offline satirical Android game in Arabic. The current build is undergoing review before publication.",
+        "ar": "لعبة أندرويد ساخرة باللغة العربية تعمل دون اتصال بالإنترنت، والنسخة الحالية قيد المراجعة قبل النشر."
+      },
+      "cover": "/assets/RaisElHay/02-product-card.webp",
+      "banner": "/assets/RaisElHay/03-hero-banner.webp",
+      "projectCover": "/assets/RaisElHay/01-project-cover.webp",
+      "icon": "/assets/RaisElHay/mark-preview.webp"
+    },
+    {
+      "slug": "zacar",
+      "name": "ZaCar",
+      "draft": true,
+      "category": {
+        "en": "3D driving simulation",
+        "ar": "محاكاة قيادة ثلاثية الأبعاد"
+      },
+      "summary": {
+        "en": "Explore a town inspired by El Hammam, Egypt, complete delivery jobs, navigate the streets and upgrade your car in the workshop. AI-enhanced concept preview based on an actual in-game capture; not representative of current graphics quality.",
+        "ar": "استكشف مدينة مستوحاة من مدينة الحمام المصرية ونفّذ مهام التوصيل واستخدم الملاحة وطوّر سيارتك في الورشة. صورة محسّنة بالذكاء الاصطناعي من لقطة داخل اللعبة، ولا تمثل مستوى الرسوم الحالي."
+      },
+      "status": {
+        "en": "Under development",
+        "ar": "قيد التطوير"
+      },
+      "overview": {
+        "en": "A driving game with a street network based on geographic data and procedurally designed buildings. The game is still under development.",
+        "ar": "لعبة قيادة بشبكة طرق مبنية على بيانات جغرافية ومبانٍ مصممة إجرائيًا، ولا تزال قيد التطوير."
+      },
+      "cover": "/assets/ZaCar/02-product-card.webp",
+      "banner": "/assets/ZaCar/03-hero-banner.webp",
+      "projectCover": "/assets/ZaCar/01-project-cover.webp",
+      "icon": "/assets/ZaCar/mark-preview.webp"
     }
   ]
 }

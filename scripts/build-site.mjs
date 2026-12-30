@@ -53,7 +53,7 @@ let commit = process.env.WORKERS_CI_COMMIT_SHA || process.env.GITHUB_SHA || '';
 if (!commit) { try { commit = execFileSync('git', ['rev-parse', 'HEAD'], { cwd: root, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim(); } catch { /* local preview without git */ } }
 await fs.mkdir(path.join(dist, '_site'), { recursive: true });
 await fs.writeFile(path.join(dist, '_site/version.json'), JSON.stringify({ commit: /^[a-f0-9]{40}$/.test(commit) ? commit : null, builtAt: new Date().toISOString() }));
-await fs.writeFile(path.join(dist, '_headers'), '/_site/*\n  Cache-Control: no-store\n/data/*\n  Cache-Control: no-cache\n/data/writings.json\n  X-Robots-Tag: noindex, nofollow\n/writings/*\n  X-Robots-Tag: noindex, nofollow\n/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n');
+await fs.writeFile(path.join(dist, '_headers'), '/assets/ZaSIF/downloads/ZaSIF-Setup-v1.8.2.exe\n  Content-Disposition: attachment; filename="ZaSIF-Setup-v1.8.2.exe"\n  Content-Type: application/octet-stream\n  Cache-Control: public, max-age=86400\n/_site/*\n  Cache-Control: no-store\n/data/*\n  Cache-Control: no-cache\n/data/writings.json\n  X-Robots-Tag: noindex, nofollow\n/writings/*\n  X-Robots-Tag: noindex, nofollow\n/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n');
 await fs.writeFile(path.join(dist, 'robots.txt'), 'User-agent: *\nAllow: /\nSitemap: https://zayedart.com/sitemap.xml\n');
 const productUrls = await generateProducts(root,dist);
 const urls = [...productUrls, '/', '/portfolio', '/photography', '/zasnake/', '/zasnakeprivacy', '/zasnaketerms', '/products/raiselhay/privacy/', '/products/raiselhay/terms/'];

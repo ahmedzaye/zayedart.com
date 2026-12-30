@@ -121,3 +121,17 @@ test('Rais El-Hay links both bilingual legal documents without a public download
   assert.doesNotMatch(doc, /<script|\[contact email\]|\[developer name/);
  }
 });
+
+import { createHash } from 'node:crypto';
+test('ZaSIF is the ninth product and offers a checksum-verified local Windows installer', () => {
+ const p=products.find(p=>p.slug==='zasif');
+ assert.equal(products.length,9);assert.equal(p.category.en,'Windows Tools');assert.ok(!p.draft);
+ const html=renderLanding(p,products);
+ assert.match(html,/SmartScreen/);assert.match(html,/downloadSha256|SHA-256/);assert.match(html,/content="index, follow"/);
+ assert.ok(html.includes('href="'+p.downloads[0].url+'" download'));
+ const bytes=readFileSync(new URL('..'+p.downloads[0].url,import.meta.url));
+ assert.equal(bytes.subarray(0,2).toString(),'MZ');
+ assert.equal(createHash('sha256').update(bytes).digest('hex'),p.downloadSha256);
+ assert.equal(p.screenshots.length,3);
+ assert.throws(()=>validateProducts({products:[{...p,downloadSha256:'bad'}]}));
+});

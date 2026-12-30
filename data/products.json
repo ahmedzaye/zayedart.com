@@ -157,11 +157,27 @@
       "displayName": {
         "en": "Rais El-Hay (District Chief)",
         "ar": "رئيس الحي"
-      }
+      },
+      "links": [
+        {
+          "label": {
+            "en": "Privacy Policy",
+            "ar": "سياسة الخصوصية"
+          },
+          "url": "/products/raiselhay/privacy/"
+        },
+        {
+          "label": {
+            "en": "Terms & Conditions",
+            "ar": "شروط وأحكام الاستخدام"
+          },
+          "url": "/products/raiselhay/terms/"
+        }
+      ]
     },
     {
-      "slug": "zacar",
-      "name": "ZaCar",
+      "slug": "zadrive",
+      "name": "ZaDrive",
       "draft": true,
       "category": {
         "en": "3D driving simulation",
@@ -182,12 +198,11 @@
       "cover": "/assets/ZaCar/02-product-card.webp",
       "banner": "/assets/ZaCar/03-hero-banner.webp",
       "projectCover": "/assets/ZaCar/01-project-cover.webp",
-      "icon": "/assets/ZaCar/mark-preview.webp"
+      "icon": "/assets/ZaDrive/ZaDrive_B_Font.svg"
     },
     {
       "slug": "zasif",
       "name": "ZaSIF",
-      "draft": true,
       "category": {
         "en": "Windows Tools",
         "ar": "أدوات ويندوز"
@@ -295,8 +310,8 @@
         }
       ],
       "downloadNote": {
-        "en": "This installer is not digitally signed. Windows SmartScreen may show a warning. Download only from this page, verify the SHA-256 checksum, and keep Windows security protection enabled. If you are updating, close ZaSIF before running setup.",
-        "ar": "المثبّت غير موقّع رقميًا، وقد يعرض Windows SmartScreen تحذيرًا. حمّله من هذه الصفحة فقط وتحقّق من بصمة SHA-256، واترك حماية ويندوز مفعّلة. عند التحديث، أغلق ZaSIF قبل تشغيل المثبّت."
+        "en": "This installer is not digitally signed. Windows SmartScreen may show a warning. Download only from this page and keep Windows security protection enabled. If you are updating, close ZaSIF before running setup.",
+        "ar": "المثبّت غير موقّع رقميًا، وقد يعرض Windows SmartScreen تحذيرًا. حمّله من هذه الصفحة فقط واترك حماية ويندوز مفعّلة. عند التحديث، أغلق ZaSIF قبل تشغيل المثبّت."
       },
       "downloadSha256": "482eb21bd292d53b9a9530c0215f60a88da882f82db54bb9f1b9aecf7e50fb80"
     }

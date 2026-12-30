@@ -103,13 +103,41 @@ test('Rais El-Hay has localized display names and retains its stable route', () 
  assert.throws(() => validateProducts({products:[{...p,displayName:{en:p.name}}]}));
 });
 
+test('Rais El-Hay links both bilingual legal documents without a public download', () => {
+ const game = products.find(p => p.slug === 'raiselhay');
+ const html = renderLanding(game, products);
+ assert.ok(game.draft);
+ assert.equal(game.downloads, undefined);
+ for (const [slug, other] of [['privacy', 'terms'], ['terms', 'privacy']]) {
+  const route = '/products/raiselhay/' + slug + '/';
+  assert.ok(html.includes('href="' + route + '"'));
+  const doc = readFileSync(new URL('../products/raiselhay/' + slug + '/index.html', import.meta.url), 'utf8');
+  assert.ok(doc.includes('rel="canonical" href="https://zayedart.com' + route + '"'));
+  assert.match(doc, /id="ar" lang="ar" dir="rtl"/);
+  assert.match(doc, /id="en" lang="en" dir="ltr"/);
+  assert.equal((doc.match(/<bdi>com\.zayedart\.raiselhay<\/bdi>/g) || []).length, 2);
+  assert.doesNotMatch(doc, /com\.raiselhay\.app/);
+  assert.ok(doc.includes('mailto:ahmed@zayedart.com'));
+  assert.ok(doc.includes('href="/products/raiselhay/' + other + '/"'));
+  assert.doesNotMatch(doc, /<script|\[contact email\]|\[developer name/);
+ }
+});
+
 import { createHash } from 'node:crypto';
 test('ZaSIF is the ninth product and offers a checksum-verified local Windows installer', () => {
  const p=products.find(p=>p.slug==='zasif');
- assert.equal(products.length,9);assert.equal(p.category.en,'Windows Tools');
+ assert.equal(products.length,9);assert.equal(p.category.en,'Windows Tools');assert.ok(!p.draft);
  const html=renderLanding(p,products);
- assert.match(html,/SmartScreen/);assert.match(html,/downloadSha256|SHA-256/);
- assert.ok(html.includes('href="'+p.downloads[0].url+'" download'));
+ assert.match(html,/SmartScreen/);assert.doesNotMatch(html,/downloadSha256|SHA-256/i);assert.ok(!html.includes(p.downloadSha256));
+ for(const lang of ["en","ar"]){assert.match(p.downloadNote[lang],/SmartScreen/);assert.doesNotMatch(p.downloadNote[lang],/checksum|SHA-256|بصمة/i);}
+ assert.match(html,/content="index, follow"/);
+ const [hero,details]=html.split('<div class="pd-container pd-detail">');
+ assert.ok(hero.includes(p.banner));
+ assert.doesNotMatch(hero,/pd-download-notice|class="pd-cta"|data-i18n="zasif_(?:version|tagline)"/);
+ assert.equal(details.split('href="'+p.downloads[0].url+'" download').length-1,1);
+ assert.equal(details.split('class="pd-download-notice"').length-1,1);
+ assert.ok(details.includes('data-i18n="zasif_version"'));
+ assert.ok(details.includes('data-i18n="zasif_tagline"'));
  const bytes=readFileSync(new URL('..'+p.downloads[0].url,import.meta.url));
  assert.equal(bytes.subarray(0,2).toString(),'MZ');
  assert.equal(createHash('sha256').update(bytes).digest('hex'),p.downloadSha256);

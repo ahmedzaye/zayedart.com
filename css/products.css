@@ -83,3 +83,8 @@ html[lang="ar"] .products-page .pd-hero h1:not([dir="ltr"]),html[lang="ar"] .pro
 .products-page .pd-download-notice code{overflow-wrap:anywhere;word-break:break-all}
 
 .products-page .pd-download-notice,.products-page .pd-download-notice p,.products-page .pd-hero .pd-download-notice p{color:#191a23;background-color:#f1f1f1}
+
+/* ZaMedia uses portrait device captures; give them room without changing other product galleries. */
+.products-page .pd-gallery figure:has(img[src^="/assets/ZaMedia/screenshots/"]) img {
+  height:clamp(360px,105vw,600px);
+}

@@ -124,9 +124,9 @@ test('Rais El-Hay links both bilingual legal documents without a public download
 });
 
 import { createHash } from 'node:crypto';
-test('ZaSIF is the ninth product and offers a checksum-verified local Windows installer', () => {
+test('ZaSIF offers a checksum-verified local Windows installer', () => {
  const p=products.find(p=>p.slug==='zasif');
- assert.equal(products.length,9);assert.equal(p.category.en,'Windows Tools');assert.ok(!p.draft);
+ assert.equal(p.category.en,'Windows Tools');assert.ok(!p.draft);
  const html=renderLanding(p,products);
  assert.match(html,/SmartScreen/);assert.doesNotMatch(html,/downloadSha256|SHA-256/i);assert.ok(!html.includes(p.downloadSha256));
  for(const lang of ["en","ar"]){assert.match(p.downloadNote[lang],/SmartScreen/);assert.doesNotMatch(p.downloadNote[lang],/checksum|SHA-256|بصمة/i);}
@@ -143,4 +143,31 @@ test('ZaSIF is the ninth product and offers a checksum-verified local Windows in
  assert.equal(createHash('sha256').update(bytes).digest('hex'),p.downloadSha256);
  assert.equal(p.screenshots.length,3);
  assert.throws(()=>validateProducts({products:[{...p,downloadSha256:'bad'}]}));
+});
+
+test('ZaMedia is the tenth product, bilingual, with real screenshots and no public download', () => {
+ const p=products.find(p=>p.slug==='zamedia');
+ assert.equal(products.length,10);
+ assert.equal(p.name,'ZaMedia Player');
+ assert.equal(p.draft,true);
+ assert.equal(p.status.en,'Preparing for internal testing');
+ assert.equal(p.status.ar,'قيد التحضير للاختبار الداخلي');
+ assert.match(p.version.en,/7\.2/);
+ assert.match(p.version.ar,/مجاني بالكامل/);
+ assert.equal(p.screenshots.length,2);
+ assert.equal(p.downloads,undefined);
+ assert.equal(p.links,undefined);
+ const html=renderLanding(p,products);
+ assert.match(html,/noindex, follow/);
+ assert.doesNotMatch(html,/class="pd-cta"|href="https:\/\/play\.google\.com/);
+ const [hero,detail]=html.split('<div class="pd-container pd-detail">');
+ assert.ok(hero.includes(p.banner));
+ assert.doesNotMatch(hero,/data-i18n="zamedia_(?:tagline|version)"/);
+ assert.ok(detail.includes('data-i18n="zamedia_version"'));
+ assert.ok(detail.includes('data-i18n="zamedia_tagline"'));
+ assert.ok(detail.includes('com.zayedart.zamedia'));
+ for(const asset of [p.icon,p.banner,p.cover,p.projectCover,...p.screenshots.map(s=>s.src)]){
+  assert.ok(readFileSync(new URL('..'+asset,import.meta.url)).length>0);
+ }
+ assert.ok(renderCatalog(products).includes('href="/products/zamedia/"'));
 });

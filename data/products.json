@@ -314,6 +314,141 @@
         "ar": "المثبّت غير موقّع رقميًا، وقد يعرض Windows SmartScreen تحذيرًا. حمّله من هذه الصفحة فقط واترك حماية ويندوز مفعّلة. عند التحديث، أغلق ZaSIF قبل تشغيل المثبّت."
       },
       "downloadSha256": "482eb21bd292d53b9a9530c0215f60a88da882f82db54bb9f1b9aecf7e50fb80"
+    },
+    {
+      "slug": "zamedia",
+      "name": "ZaMedia Player",
+      "draft": true,
+      "category": {
+        "en": "Android audio player",
+        "ar": "مشغل صوتيات لأندرويد"
+      },
+      "status": {
+        "en": "Preparing for internal testing",
+        "ar": "قيد التحضير للاختبار الداخلي"
+      },
+      "tagline": {
+        "en": "Your audio. Your way.",
+        "ar": "صوتياتك. بطريقتك."
+      },
+      "summary": {
+        "en": "A free, offline Android audio player with smart library filters, flexible playback and no ads.",
+        "ar": "مشغل صوتيات مجاني لأندرويد يعمل دون إنترنت، مع فلترة ذكية للمكتبة وتحكم مرن في التشغيل وبدون إعلانات."
+      },
+      "overview": {
+        "en": "ZaMedia Player brings your local audio into one organized library. Browse by folders, playlists or favorites, take control of what appears in your library, and listen at your own pace. Version 7.2 is being prepared for internal testing and has not yet been uploaded to Google Play.",
+        "ar": "يجمع ZaMedia Player ملفاتك الصوتية المحلية في مكتبة منظمة. تصفّح حسب المجلدات أو القوائم أو المفضلة، وتحكّم فيما يظهر في مكتبتك واستمع بالسرعة التي تناسبك. يجري تجهيز الإصدار 7.2 للاختبار الداخلي، ولم يُرفع بعد على Google Play."
+      },
+      "version": {
+        "en": "Version 7.2 · Free · Arabic and English",
+        "ar": "الإصدار 7.2 · مجاني بالكامل · العربية والإنجليزية"
+      },
+      "icon": "/assets/ZaMedia/ZaMedia.svg",
+      "cover": "/assets/ZaMedia/02-product-card.webp",
+      "banner": "/assets/ZaMedia/03-hero-banner.webp",
+      "projectCover": "/assets/ZaMedia/01-project-cover.webp",
+      "features": [
+        {
+          "title": {
+            "en": "Playback your way",
+            "ar": "تشغيل بطريقتك"
+          },
+          "description": {
+            "en": "Play all or shuffle the current list, queue a track with Play Next, skip forward or back 10 seconds, use repeat and continue from your last saved position. Full player and mini player included.",
+            "ar": "شغّل كل المقاطع أو شغّل القائمة المعروضة عشوائيًا، وحدّد المقطع التالي، وقدّم أو ارجع 10 ثوانٍ، وكرّر التشغيل أو أكمل من آخر موضع محفوظ. مع شاشة تشغيل كاملة ومشغل مصغّر."
+          }
+        },
+        {
+          "title": {
+            "en": "Speed and equalizer",
+            "ar": "السرعة ومعادل الصوت"
+          },
+          "description": {
+            "en": "Choose 0.75×, 1×, 1.25×, 1.5× or 2× playback with a saved preference, plus four equalizer presets: Normal, Bass Boost, Clear Voice and Night.",
+            "ar": "اختر سرعة 0.75× أو 1× أو 1.25× أو 1.5× أو 2× مع حفظ اختيارك، واستخدم أحد أوضاع معادل الصوت: عادي، تعزيز الجهير، صوت واضح أو ليلي."
+          }
+        },
+        {
+          "title": {
+            "en": "Smart format and duration filters",
+            "ar": "فلترة ذكية للصيغ والمدة"
+          },
+          "description": {
+            "en": "Choose which of the six supported formats appear with per-format file counts. Exclude OGG voice notes, or skip short tracks using presets or a custom duration in seconds.",
+            "ar": "اختر صيغ الصوت التي تظهر من بين ست صيغ مع عدد الملفات لكل صيغة. استبعد ملفات OGG مثل الرسائل الصوتية، أو تخطَّ المقاطع القصيرة بمدة جاهزة أو مخصصة بالثواني."
+          }
+        },
+        {
+          "title": {
+            "en": "Hide folders and tracks",
+            "ar": "إخفاء المجلدات والمقاطع"
+          },
+          "description": {
+            "en": "Hide specific folders or individual tracks from the library and search, then restore them in settings. View a track’s file path and open its folder inside the app.",
+            "ar": "أخفِ مجلدات أو مقاطع بعينها من المكتبة والبحث، واستعدها من الإعدادات في أي وقت. اعرض مسار الملف وافتح مجلده داخل التطبيق."
+          }
+        },
+        {
+          "title": {
+            "en": "An organized library",
+            "ar": "مكتبة منظمة"
+          },
+          "description": {
+            "en": "Explore all tracks, folders, playlists and favorites. Create, rename and delete custom playlists, and add or remove tracks. Search by track or folder and sort by name, duration or recently added.",
+            "ar": "تصفّح الكل والمجلدات والقوائم والمفضلة. أنشئ قوائم مخصصة وأعد تسميتها أو احذفها وأضف المقاطع أو أزلها. ابحث باسم المقطع أو المجلد ورتّب بالاسم أو المدة أو الأحدث إضافة."
+          }
+        },
+        {
+          "title": {
+            "en": "Listen uninterrupted",
+            "ar": "استماع مستمر"
+          },
+          "description": {
+            "en": "Keep playing in the background with lock-screen and notification controls, a home-screen widget, and a 15, 30, 45 or 60 minute sleep timer.",
+            "ar": "استمع في الخلفية مع التحكم من شاشة القفل والإشعارات وويدجت الشاشة الرئيسية، ومؤقت نوم لمدة 15 أو 30 أو 45 أو 60 دقيقة."
+          }
+        },
+        {
+          "title": {
+            "en": "A bilingual experience",
+            "ar": "تجربة بلغتين"
+          },
+          "description": {
+            "en": "Switch instantly between Arabic and English with RTL/LTR layouts. Refresh your library by pulling down and see album artwork automatically.",
+            "ar": "بدّل فورًا بين العربية والإنجليزية مع اتجاه الواجهة الصحيح. حدّث المكتبة بالسحب لأسفل واستعرض صور الألبومات تلقائيًا."
+          }
+        },
+        {
+          "title": {
+            "en": "Local and private",
+            "ar": "محلي ويحترم خصوصيتك"
+          },
+          "description": {
+            "en": "Powered by Media3 (ExoPlayer). No internet permission, account, ads or analytics; your audio files, preferences and library stay on your device.",
+            "ar": "يعمل بمحرك Media3 (ExoPlayer) دون صلاحية إنترنت أو تسجيل دخول أو إعلانات أو أدوات تتبع؛ تبقى ملفاتك الصوتية وتفضيلاتك ومكتبتك على جهازك."
+          }
+        }
+      ],
+      "screenshots": [
+        {
+          "src": "/assets/ZaMedia/screenshots/01-folders.webp",
+          "alt": {
+            "en": "Actual ZaMedia interface — folder library and mini player (English).",
+            "ar": "واجهة ZaMedia الفعلية — مكتبة المجلدات والمشغل المصغّر (بالإنجليزية)."
+          }
+        },
+        {
+          "src": "/assets/ZaMedia/screenshots/02-now-playing.webp",
+          "alt": {
+            "en": "Actual Now Playing screen — playback controls and sleep timer (English).",
+            "ar": "شاشة التشغيل الفعلية — أدوات التحكم ومؤقت النوم (بالإنجليزية)."
+          }
+        }
+      ],
+      "requirements": {
+        "en": "Android 7.0 or later (minSdk 24, targetSdk 35). Kotlin and AndroidX Media3 1.5.0. Audio only: MP3, M4A, OGG, WAV, FLAC and AAC. App ID: com.zayedart.zamedia.",
+        "ar": "أندرويد 7.0 فأحدث (minSdk 24، targetSdk 35). Kotlin وAndroidX Media3 1.5.0. للصوتيات فقط: MP3 وM4A وOGG وWAV وFLAC وAAC. معرّف التطبيق: com.zayedart.zamedia."
+      }
     }
   ]
 }

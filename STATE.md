@@ -1,5 +1,12 @@
 # ZayedArt — Project State
 
+## Rais El-Hay legal pages — published 2026-12-30 (Asia/Dubai)
+- Owner authorized publication of bilingual Privacy Policy and Terms & Conditions for the existing product. [PR #23](https://github.com/ahmedzaye/zayedart.com/pull/23) merged at `42afedbb6ea3c0ec22002f8807508439b2ba9f38` (branch `feature/raiselhay-legal-pages`, head `4595b9c5d6d50829ff1f5edd0e50c71aa776d23f`).
+- Live public pages: https://zayedart.com/products/raiselhay/privacy/ and https://zayedart.com/products/raiselhay/terms/. Browser verified exact production `/_site/version.json` commit, both Arabic/English documents and desktop layouts, and both links on the game landing page. Product remains draft/noindex; legal documents have direct URLs and sitemap entries.
+- Two static HTML files, scoped `css/raiselhay-legal.css`, `data/products.json`, `scripts/build-site.mjs`, and two product tests changed. Developer/contact follows public ZaSnake disclosure (Ahmed Zayed / Zayed Art, ahmed@zayedart.com); disclosures grounded in game manifest, Crash.kt, Share.kt, SaveStore.kt and store documentation. No game code/AAB, other product pages, homepage branch or deployment config changes.
+- Local product tests 11/11 and syntax checks passed; local Chromium executable unavailable. Full push #52678776322, PR #52678798504 and post-merge #52679116684 CI succeeded (validate/build/runtime/browser/Worker dry-runs); production Workers Builds zayedart and zayedart-admin succeeded. Physical devices and worldwide reachability not independently verified.
+- Next: owner/Claude add privacy link or text within Android app before Play review, complete Data Safety and resolve remaining asset licensing. Confirm Play Console developer display name matches disclosure. Game `STATE.md` and `store/RELEASE_CHECKLIST.md` updated on game main in documentation commit `d28dcd0`; signed AAB untouched. Documentation-only update may trigger automatic CI/production build; deployment settings unchanged.
+
 ## ZaDrive additional page published — 2026-12-29 (Asia/Dubai)
 - Owner superseded the PR #20 rename/redirect approach: add ZaDrive as an additional page, publish it, point the catalog to it, then delete the old ZaCar page with no redirect. PR #20 left open, draft, unmerged and untouched.
 - [PR #21](https://github.com/ahmedzaye/zayedart.com/pull/21) merged at `04d9462b6bf78837f3ecfac73cb24118ad2ebc53`: added `zadrive` entry mirroring ZaCar content with new ZaDrive name/logo assets; checks passed; live catalog and https://zayedart.com/products/zadrive/ verified loading signed-out.

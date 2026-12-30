@@ -448,7 +448,7 @@
 /* Story chapters share the hero ink; scrolling is native, never hijacked.
    Card offsets and sticky positions expose the real previous card underneath. */
 .za-home .za-hero { border-bottom:0; }
-.za-home .home-story {
+.za-home #services.home-story {
  background:var(--home-ink); color:var(--za-white); padding:0 var(--home-gutter) clamp(4rem,10vw,9rem);
 }
 .za-home .home-story-chapter {
@@ -478,7 +478,7 @@
 .za-home .home-story-card:last-child { margin-block-end:0; }
 .za-home .home-story-card:focus-within { z-index:8; }
 .za-home .home-story-card-link { display:block; color:var(--za-white); text-decoration:none; }
-.za-home .home-story-image { display:grid; place-items:center; height:clamp(210px,48svh,470px); background:#252732; }
+.za-home .home-story-image { display:block; overflow:hidden; height:clamp(210px,48svh,470px); background:#252732; }
 .za-home .home-story-image img { display:block; width:100%; height:100%; object-fit:contain; }
 .za-home .home-story-card-caption {
  display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:.35rem 1rem;

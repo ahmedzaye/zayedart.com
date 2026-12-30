@@ -37,6 +37,7 @@
         gooLanguage.textContent = language.textContent;
         gooLanguage.setAttribute('aria-label', ar() ? 'التبديل إلى الإنجليزية' : 'Switch to Arabic');
         gooLinks.setAttribute('aria-label', ar() ? 'التنقل السريع' : 'Quick navigation');
+        document.getElementById('services').setAttribute('aria-label', ar() ? 'خبراتنا' : 'Our expertise');
         const gooOpen = gooToggle.getAttribute('aria-expanded') === 'true';
         gooToggle.setAttribute('aria-label', ar() ? (gooOpen ? 'إغلاق التنقل' : 'فتح التنقل') : (gooOpen ? 'Close navigation' : 'Open navigation'));
         backTop.setAttribute('aria-label', ar() ? 'العودة إلى أعلى الصفحة' : 'Back to top');

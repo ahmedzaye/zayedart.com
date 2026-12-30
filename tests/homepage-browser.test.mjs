@@ -56,6 +56,7 @@ test('Homepage: catalog parity, responsive EN/AR, menu, keyboard, links and prog
     assert.equal(await page.locator('.za-home-value-title').innerText(),lang==='ar'?'الوضوح ثقة':'Clarity is trust');
     assert.deepEqual(await page.locator('.home-story-chapter h2').evaluateAll(els=>els.map(e=>e.textContent)),lang==='ar'?['تطوير المواقع','تطبيقات الجوال','البرمجيات','التسويق الرقمي']:['Web development','Mobile applications','Software','Digital marketing']);
     assert.equal(await page.locator('details[data-service],.home-service-stage').count(),0);
+    assert.ok(await page.evaluate(()=>getComputedStyle(document.getElementById('home')).backgroundColor===getComputedStyle(document.getElementById('services')).backgroundColor),'unified story background');
     assert.equal(await page.locator('.home-story-kpi').count(),3);
     assert.deepEqual(await page.locator('.home-story-kpi strong').allTextContents(),['—','—','—']);
     for(const [chapter,slugs] of Object.entries(homeStoryProducts)){

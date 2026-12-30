@@ -13,3 +13,6 @@ Open http://localhost:8080/products/ and http://localhost:8080/products/zaquarry
 
 ## Download integrity metadata
 `downloadNote` is a bilingual user-facing safety notice. `downloadSha256` is technical release metadata only: keep the expected lowercase SHA-256 in `products.json` on GitHub, never render it in product pages. The build verifies the copied installer against this value; product and browser tests verify the download bytes and that ZaSIF's notice contains no checksum instructions in either language.
+
+## Fixed product landing hierarchy
+Keep the shared hero limited to the back link, icon, category, product name, status, short summary and cover/banner. Additional tagline, version, requirements, download links and safety notices belong below the cover, with a single download section (no duplicated download control or notice above the cover). Preserve the existing ZaSnake-specific links after its banner.

@@ -142,7 +142,8 @@ test('Products catalog and drafts: Arabic/English mobile and desktop browser QA'
         assert.match(await sitemap.text(),/https:\/\/zayedart\.com\/products\/zasif\//);
         assert.equal(await page.locator('.pd-gallery img').count(),3);
         const exe='/assets/ZaSIF/downloads/ZaSIF-Setup-v1.8.2.exe';
-        assert.equal(await page.locator('a[download][href="'+exe+'"]').count(),2);
+        assert.equal(await page.locator('a[download][href="'+exe+'"]').count(),1);
+        assert.equal(await page.locator('.pd-hero .pd-cta, .pd-hero .pd-download-notice, .pd-hero [data-i18n="zasif_version"], .pd-hero [data-i18n="zasif_tagline"]').count(),0);
         const download=await context.request.get(origin+exe);
         assert.equal(download.status(),200);
         const bytes=await download.body();
@@ -152,7 +153,15 @@ test('Products catalog and drafts: Arabic/English mobile and desktop browser QA'
         for(let i=0;i<2;i++){
           const lang=await page.locator('html').getAttribute('lang');
           const notices=await page.locator('.pd-download-notice').allTextContents();
-          assert.equal(notices.length,2);
+          assert.equal(notices.length,1);
+          const banner=await page.locator('.pd-hero .pd-banner').boundingBox();
+          assert.ok(banner && banner.height>0);
+          for(const selector of ['a[download][href="'+exe+'"]','.pd-download-notice','[data-i18n="zasif_version"]','[data-i18n="zasif_tagline"]']){
+            const detail=page.locator('.pd-detail '+selector);
+            assert.equal(await detail.count(),1);
+            const box=await detail.boundingBox();
+            assert.ok(box && box.y>=banner.y+banner.height,selector+' must follow the cover');
+          }
           for(const notice of notices){assert.match(notice,/SmartScreen/);assert.doesNotMatch(notice,/checksum|SHA-256|بصمة/i);}
           const visible=await page.locator('body').innerText();
           assert.doesNotMatch(visible,/SHA-256/i);

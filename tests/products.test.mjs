@@ -131,7 +131,13 @@ test('ZaSIF is the ninth product and offers a checksum-verified local Windows in
  assert.match(html,/SmartScreen/);assert.doesNotMatch(html,/downloadSha256|SHA-256/i);assert.ok(!html.includes(p.downloadSha256));
  for(const lang of ["en","ar"]){assert.match(p.downloadNote[lang],/SmartScreen/);assert.doesNotMatch(p.downloadNote[lang],/checksum|SHA-256|بصمة/i);}
  assert.match(html,/content="index, follow"/);
- assert.ok(html.includes('href="'+p.downloads[0].url+'" download'));
+ const [hero,details]=html.split('<div class="pd-container pd-detail">');
+ assert.ok(hero.includes(p.banner));
+ assert.doesNotMatch(hero,/pd-download-notice|class="pd-cta"|data-i18n="zasif_(?:version|tagline)"/);
+ assert.equal(details.split('href="'+p.downloads[0].url+'" download').length-1,1);
+ assert.equal(details.split('class="pd-download-notice"').length-1,1);
+ assert.ok(details.includes('data-i18n="zasif_version"'));
+ assert.ok(details.includes('data-i18n="zasif_tagline"'));
  const bytes=readFileSync(new URL('..'+p.downloads[0].url,import.meta.url));
  assert.equal(bytes.subarray(0,2).toString(),'MZ');
  assert.equal(createHash('sha256').update(bytes).digest('hex'),p.downloadSha256);

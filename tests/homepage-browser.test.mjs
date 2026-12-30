@@ -77,6 +77,13 @@ test('Homepage: catalog parity, responsive EN/AR, menu, keyboard, links and prog
       assert.equal(await card.locator('.home-story-status').innerText(),product.status[lang]);
       assert.equal(await card.locator('img').getAttribute('src'),product.cover);
       assert.ok(await card.locator('img').evaluate(async img=>{img.loading='eager';await img.decode();return img.naturalWidth>0}));
+      const fit=await card.evaluate(el=>{
+       const img=el.querySelector('img'), image=el.querySelector('.home-story-image'), caption=el.querySelector('.home-story-card-caption'), name=caption.querySelector('h3');
+       const i=img.getBoundingClientRect(), box=image.getBoundingClientRect(), c=caption.getBoundingClientRect(), n=name.getBoundingClientRect();
+       return {ratioError:Math.abs(i.height-i.width*img.naturalHeight/img.naturalWidth),imageGap:Math.abs(box.height-i.height),captionGap:Math.abs(c.top-i.bottom),nameGap:n.top-c.top,bottomGap:c.bottom-n.bottom};
+      });
+      assert.ok(fit.ratioError<=1&&fit.imageGap<=1&&fit.captionGap<=1,'intrinsic artwork and adjacent caption: '+slug+' '+width+' '+lang+' '+JSON.stringify(fit));
+      assert.ok(fit.nameGap<=24,'compact caption: '+slug+' '+width+' '+lang);
      }
     }
     assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'story overflow '+width+' '+lang);

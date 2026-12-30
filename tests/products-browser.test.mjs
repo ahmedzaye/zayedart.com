@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createServer } from 'node:http';
+import { createHash } from 'node:crypto';
 import { readFile, mkdir } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -141,13 +142,30 @@ test('Products catalog and drafts: Arabic/English mobile and desktop browser QA'
         assert.match(await sitemap.text(),/https:\/\/zayedart\.com\/products\/zasif\//);
         assert.equal(await page.locator('.pd-gallery img').count(),3);
         const exe='/assets/ZaSIF/downloads/ZaSIF-Setup-v1.8.2.exe';
-        assert.equal(await page.locator('a[download][href="'+exe+'"]').count(),2);
+        assert.equal(await page.locator('a[download][href="'+exe+'"]').count(),1);
+        assert.equal(await page.locator('.pd-hero .pd-cta, .pd-hero .pd-download-notice, .pd-hero [data-i18n="zasif_version"], .pd-hero [data-i18n="zasif_tagline"]').count(),0);
         const download=await context.request.get(origin+exe);
         assert.equal(download.status(),200);
-        assert.equal((await download.body()).subarray(0,2).toString(),'MZ');
+        const bytes=await download.body();
+        assert.equal(bytes.subarray(0,2).toString(),'MZ');
+        const release=JSON.parse(await readFile(path.join(root,'data/products.json'),'utf8')).products.find(p=>p.slug==='zasif');
+        assert.equal(createHash('sha256').update(bytes).digest('hex'),release.downloadSha256);
         for(let i=0;i<2;i++){
           const lang=await page.locator('html').getAttribute('lang');
-          assert.match(await page.locator('.pd-download-notice').first().innerText(),/SmartScreen/);
+          const notices=await page.locator('.pd-download-notice').allTextContents();
+          assert.equal(notices.length,1);
+          const banner=await page.locator('.pd-hero .pd-banner').boundingBox();
+          assert.ok(banner && banner.height>0);
+          for(const selector of ['a[download][href="'+exe+'"]','.pd-download-notice','[data-i18n="zasif_version"]','[data-i18n="zasif_tagline"]']){
+            const detail=page.locator('.pd-detail '+selector);
+            assert.equal(await detail.count(),1);
+            const box=await detail.boundingBox();
+            assert.ok(box && box.y>=banner.y+banner.height,selector+' must follow the cover');
+          }
+          for(const notice of notices){assert.match(notice,/SmartScreen/);assert.doesNotMatch(notice,/checksum|SHA-256|بصمة/i);}
+          const visible=await page.locator('body').innerText();
+          assert.doesNotMatch(visible,/SHA-256/i);
+          assert.ok(!visible.includes(release.downloadSha256));
           assert.equal(await page.locator('.pd-download-notice p').first().evaluate(el=>getComputedStyle(el).color),'rgb(25, 26, 35)');
           assert.equal(await page.locator('[data-i18n="zasif_category"]').innerText(),lang==='ar'?'أدوات ويندوز':'Windows Tools');
           assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));

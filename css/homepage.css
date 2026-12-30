@@ -536,3 +536,16 @@
 @media(max-height:560px),(prefers-reduced-motion:reduce) {
  .za-home.home-ready .home-story-web .home-story-copy,.za-home.home-ready .home-story-web-card { position:relative; top:auto; }
 }
+
+/* Professional website examples are image-only exhibits, not links. */
+.za-home #home .za-home-value-title { margin-block-end:0; }
+.za-home .home-story-web-card .home-story-image { position:relative; margin:0; }
+.za-home .home-story-web-credit {
+ position:absolute; inset-inline:0; bottom:0; z-index:1;
+ padding:1.15rem .85rem .65rem; color:#fff; font-size:clamp(.75rem,1.1vw,.95rem);
+ line-height:1.4; text-align:start; font-weight:600;
+ background:linear-gradient(to top,rgba(0,0,0,.95) 0%,rgba(0,0,0,.80) 60%,rgba(0,0,0,0) 100%);
+}
+@media(max-width:600px) {
+ .za-home .home-story-web-credit { font-size:.75rem; padding:.85rem .6rem .45rem; }
+}

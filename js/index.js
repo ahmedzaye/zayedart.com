@@ -77,7 +77,7 @@
     gooLanguage.addEventListener('click', () => setLanguage(ar() ? 'en' : 'ar'));
     gooLinks.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
         setGoo(false);
-        const target = document.querySelector(link.hash);
+        const target = link.getAttribute('href')?.startsWith('#') && link.hash ? document.getElementById(link.hash.slice(1)) : null;
         if (target) { target.tabIndex = -1; target.focus({preventScroll:true}); }
     }));
     goo.addEventListener('focusout', event => {
@@ -92,7 +92,7 @@
     mobile.addEventListener('change', () => closeMenu());
     menu.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
         closeMenu();
-        const target = document.querySelector(link.hash);
+        const target = link.getAttribute('href')?.startsWith('#') && link.hash ? document.getElementById(link.hash.slice(1)) : null;
         if (target) { target.tabIndex = -1; target.focus({preventScroll:true}); }
     }));
     backTop.addEventListener('click', () => {

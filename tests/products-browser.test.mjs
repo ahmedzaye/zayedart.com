@@ -44,7 +44,7 @@ test('Products catalog and drafts: Arabic/English mobile and desktop browser QA'
         const raisName = page.locator('.pd-card[href="/products/raiselhay/"] h2');
         assert.equal(await raisName.innerText(), locale.startsWith('ar') ? 'رئيس الحي' : 'Rais El-Hay (District Chief)');
         assert.equal(await page.locator('html').getAttribute('dir'), locale.startsWith('ar') ? 'rtl' : 'ltr');
-        assert.equal(await page.locator('.pd-status-draft').count(), 9);
+        assert.equal(await page.locator('.pd-status-draft').count(), 8);
         assert.equal(await page.locator('.pd-card[href="/products/zasnake/"]').count(), 1);
         assert.ok(await page.locator('.pd-card').first().textContent().then(s => s.includes('ZaQuarry')));
         assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), device + ' catalog overflow');
@@ -136,6 +136,9 @@ test('Products catalog and drafts: Arabic/English mobile and desktop browser QA'
         }
         await page.goto(origin + '/products/zasif/');
         assert.equal(await page.locator('h1').innerText(),'ZaSIF');
+        assert.equal(await page.locator('meta[name="robots"]').getAttribute('content'),'index, follow');
+        const sitemap=await context.request.get(origin+'/sitemap.xml');
+        assert.match(await sitemap.text(),/https:\/\/zayedart\.com\/products\/zasif\//);
         assert.equal(await page.locator('.pd-gallery img').count(),3);
         const exe='/assets/ZaSIF/downloads/ZaSIF-Setup-v1.8.2.exe';
         assert.equal(await page.locator('a[download][href="'+exe+'"]').count(),2);

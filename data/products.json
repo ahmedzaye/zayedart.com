@@ -203,7 +203,6 @@
     {
       "slug": "zasif",
       "name": "ZaSIF",
-      "draft": true,
       "category": {
         "en": "Windows Tools",
         "ar": "أدوات ويندوز"

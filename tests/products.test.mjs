@@ -102,3 +102,22 @@ test('Rais El-Hay has localized display names and retains its stable route', () 
  assert.ok(html.includes('<title data-i18n="raiselhay_pageTitle">Rais El-Hay (District Chief) — Zayed Art</title>'));
  assert.throws(() => validateProducts({products:[{...p,displayName:{en:p.name}}]}));
 });
+
+test('Rais El-Hay links both bilingual legal documents without a public download', () => {
+ const game = products.find(p => p.slug === 'raiselhay');
+ const html = renderLanding(game, products);
+ assert.ok(game.draft);
+ assert.equal(game.downloads, undefined);
+ for (const [slug, other] of [['privacy', 'terms'], ['terms', 'privacy']]) {
+  const route = '/products/raiselhay/' + slug + '/';
+  assert.ok(html.includes('href="' + route + '"'));
+  const doc = readFileSync(new URL('../products/raiselhay/' + slug + '/index.html', import.meta.url), 'utf8');
+  assert.ok(doc.includes('rel="canonical" href="https://zayedart.com' + route + '"'));
+  assert.match(doc, /id="ar" lang="ar" dir="rtl"/);
+  assert.match(doc, /id="en" lang="en" dir="ltr"/);
+  assert.ok(doc.includes('com.raiselhay.app'));
+  assert.ok(doc.includes('mailto:ahmed@zayedart.com'));
+  assert.ok(doc.includes('href="/products/raiselhay/' + other + '/"'));
+  assert.doesNotMatch(doc, /<script|\[contact email\]|\[developer name/);
+ }
+});

@@ -115,7 +115,7 @@ test('Products catalog and drafts: Arabic/English mobile and desktop browser QA'
           await page.locator('.pd-card[href="/products/' + slug + '/"]').click();
           assert.equal(await page.locator('h1').innerText(), slug === 'raiselhay' && await page.locator('html').getAttribute('lang') === 'ar' ? 'رئيس الحي' : name);
           assert.equal(await page.locator('meta[name="robots"]').getAttribute('content'), 'noindex, follow');
-          assert.equal(await page.locator('a.pd-cta').count(), 0);
+          assert.equal(await page.locator('a.pd-cta').count(), slug === 'raiselhay' ? 2 : 0);
           assert.equal(await page.locator('.pd-banner').evaluate(async img => { await img.decode(); return img.naturalWidth; }), 2520);
           await page.locator('.pd-icon').evaluate(img => img.decode());
           for (let i = 0; i < 2; i++) {
@@ -133,6 +133,29 @@ test('Products catalog and drafts: Arabic/English mobile and desktop browser QA'
             await page.screenshot({ path: path.join(screenshots, device + '-' + slug + '-' + lang + '.png'), fullPage: true });
             await page.locator('#pd-lang').click();
           }
+        }
+        await page.goto(origin + '/products/raiselhay/');
+        for (const [slug, title, other] of [['privacy', /Privacy Policy/, 'terms'], ['terms', /Terms & Conditions/, 'privacy']]) {
+          const route = '/products/raiselhay/' + slug + '/';
+          const link = page.locator('a.pd-cta[href="' + route + '"]');
+          assert.equal(await link.count(), 1);
+          const response = await Promise.all([page.waitForNavigation(), link.click()]);
+          assert.equal(response[0].status(), 200);
+          assert.match(await page.title(), title);
+          assert.equal(await page.locator('link[rel="canonical"]').getAttribute('href'), 'https://zayedart.com' + route);
+          for (const [lang, dir] of [['ar', 'rtl'], ['en', 'ltr']]) {
+            const article = page.locator('article#' + lang);
+            assert.ok(await article.isVisible());
+            assert.equal(await article.getAttribute('lang'), lang);
+            assert.equal(await article.getAttribute('dir'), dir);
+            assert.equal(await article.locator('a[href="mailto:ahmed@zayedart.com"]').count(), 1);
+            await page.locator('.rh-nav a[href="#' + lang + '"]').click();
+            assert.equal(new URL(page.url()).hash, '#' + lang);
+            assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), device + ' legal overflow');
+          }
+          assert.ok(await page.locator('.rh-nav a[href="/products/raiselhay/' + other + '/"]').isVisible());
+          await page.screenshot({path: path.join(screenshots, device + '-raiselhay-' + slug + '.png'), fullPage: true});
+          await page.locator('.rh-header a[href="/products/raiselhay/"]').click();
         }
         assert.deepEqual(errors, [], device + ' browser errors');
       } finally { await context.close(); }

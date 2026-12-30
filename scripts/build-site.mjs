@@ -15,7 +15,7 @@ if (errors.length) throw new Error(errors.join('\n'));
 await fs.rm(dist, { recursive: true, force: true });
 await fs.mkdir(dist, { recursive: true });
 const publicPages = (await fs.readdir(root)).filter(name => name.endsWith('.html'));
-for (const name of [...publicPages, 'css', 'js', 'assets', 'zasnake', 'og-image.png']) {
+for (const name of [...publicPages, 'css', 'js', 'assets', 'zasnake', 'products', 'og-image.png']) {
     await fs.cp(path.join(root, name), path.join(dist, name), { recursive: true });
 }
 const data = structuredClone(source);
@@ -56,7 +56,7 @@ await fs.writeFile(path.join(dist, '_site/version.json'), JSON.stringify({ commi
 await fs.writeFile(path.join(dist, '_headers'), '/_site/*\n  Cache-Control: no-store\n/data/*\n  Cache-Control: no-cache\n/data/writings.json\n  X-Robots-Tag: noindex, nofollow\n/writings/*\n  X-Robots-Tag: noindex, nofollow\n/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n');
 await fs.writeFile(path.join(dist, 'robots.txt'), 'User-agent: *\nAllow: /\nSitemap: https://zayedart.com/sitemap.xml\n');
 const productUrls = await generateProducts(root,dist);
-const urls = [...productUrls, '/', '/portfolio', '/photography', '/zasnake/', '/zasnakeprivacy', '/zasnaketerms'];
+const urls = [...productUrls, '/', '/portfolio', '/photography', '/zasnake/', '/zasnakeprivacy', '/zasnaketerms', '/products/raiselhay/privacy/', '/products/raiselhay/terms/'];
 await fs.writeFile(path.join(dist, 'sitemap.xml'), '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + urls.map(url => '<url><loc>https://zayedart.com' + url + '</loc></url>').join('') + '</urlset>\n');
 console.log('Built ' + data.photos.length + ' photos: originals ' + (originalBytes / 1048576).toFixed(1) + ' MiB, thumbnails ' + (thumbnailBytes / 1048576).toFixed(1) + ' MiB');
 

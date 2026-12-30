@@ -4,7 +4,7 @@ import { createServer } from 'node:http';
 import { readFile, mkdir } from 'node:fs/promises';
 import path from 'node:path';
 import { chromium } from 'playwright';
-import { homeProductBlurbs } from '../scripts/render-homepage.mjs';
+import { homeProductBlurbs, homeStoryProducts } from '../scripts/render-homepage.mjs';
 const dist=path.resolve('dist'), output=path.resolve('test-output/homepage-browser');
 const catalog=JSON.parse(await readFile('data/products.json','utf8'));
 const mime={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.webp':'image/webp','.png':'image/png','.svg':'image/svg+xml'};
@@ -53,16 +53,24 @@ test('Homepage: catalog parity, responsive EN/AR, menu, keyboard, links and prog
     for (const art of await page.locator('.home-hero-art img').all()) {
      assert.ok(await art.evaluate(async img=>{await img.decode(); return img.naturalWidth>0}));
     }
-    const services=page.locator('details[data-service]');
-    assert.equal(await services.count(),4);
-    for (const index of [1,2,3,0]) {
-     await services.nth(index).locator('summary').focus();
-     if ((await services.nth(index).getAttribute('open'))===null) await page.keyboard.press('Enter');
-     await page.waitForFunction(n=>document.querySelector('.home-service-stage').dataset.scene===String(n),index+1);
-     assert.equal(await page.locator('details[data-service][open]').count(),1);
-     assert.ok(await services.nth(index).locator('.home-service-detail').isVisible());
+    assert.equal(await page.locator('.za-home-value-title').innerText(),lang==='ar'?'الوضوح ثقة':'Clarity is trust');
+    assert.deepEqual(await page.locator('.home-story-chapter h2').evaluateAll(els=>els.map(e=>e.textContent)),lang==='ar'?['تطوير المواقع','تطبيقات الجوال','البرمجيات','التسويق الرقمي']:['Web development','Mobile applications','Software','Digital marketing']);
+    assert.equal(await page.locator('details[data-service],.home-service-stage').count(),0);
+    assert.equal(await page.locator('.home-story-kpi').count(),3);
+    assert.deepEqual(await page.locator('.home-story-kpi strong').allTextContents(),['—','—','—']);
+    for(const [chapter,slugs] of Object.entries(homeStoryProducts)){
+     const stack=page.locator('[data-story-stack="'+chapter+'"]');
+     const cards=stack.locator('[data-story-card]');
+     assert.equal(await cards.count(),slugs.length);
+     assert.equal(await stack.locator('..').locator('[data-story-count]').innerText(),String(slugs.length).padStart(2,'0'));
+     for(const slug of slugs){
+      const product=catalog.products.find(p=>p.slug===slug), card=stack.locator('a[href="/products/'+slug+'/"]');
+      assert.equal(await card.locator('.home-story-status').innerText(),product.status[lang]);
+      assert.equal(await card.locator('img').getAttribute('src'),product.cover);
+      assert.ok(await card.locator('img').evaluate(async img=>{img.loading='eager';await img.decode();return img.naturalWidth>0}));
+     }
     }
-    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'V2 overflow after service interactions');
+    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'story overflow '+width+' '+lang);
 
     for(const slug of ['zaquarry','zawallet','zamister','raiselhay']){
      const product=catalog.products.find(p=>p.slug===slug), card=page.locator('.home-product-link[href="/products/'+slug+'/"]');
@@ -135,6 +143,21 @@ test('Homepage: catalog parity, responsive EN/AR, menu, keyboard, links and prog
    assert.deepEqual(errors,[]);
    await ctx.close();
   }
+  const motion=await browser.newContext({viewport:{width:1440,height:900},locale:'en-US',reducedMotion:'no-preference'});
+  await motion.route('**/*',r=>new URL(r.request().url()).origin===origin?r.continue():r.abort());
+  const motionPage=await motion.newPage(); await motionPage.goto(origin+'/');
+  await motionPage.locator('body.home-ready').waitFor();
+  const motionStack=motionPage.locator('[data-story-stack="mobile"]');
+  const motionCards=motionStack.locator('[data-story-card]');
+  const motionCount=motionStack.locator('..').locator('[data-story-count]');
+  assert.equal(await motionCards.first().evaluate(el=>getComputedStyle(el).position),'sticky');
+  await motionCards.first().evaluate(el=>window.scrollTo({top:el.getBoundingClientRect().top+scrollY-200,behavior:'instant'}));
+  await motionPage.waitForFunction(()=>document.querySelector('[aria-labelledby="story-mobile-title"] [data-story-count]').textContent==='01');
+  await motionCards.last().evaluate(el=>window.scrollTo({top:el.getBoundingClientRect().top+scrollY-200,behavior:'instant'}));
+  await motionPage.waitForFunction(()=>document.querySelector('[aria-labelledby="story-mobile-title"] [data-story-count]').textContent==='03');
+  const stacked=await motionCards.evaluateAll(els=>els.map(e=>e.getBoundingClientRect().top));
+  assert.ok(stacked[1]>stacked[0] && stacked[2]>stacked[1] && stacked[2]-stacked[0]<160,'sticky cards layered with visible offsets');
+  await motion.close();
   const ctx=await browser.newContext({viewport:{width:390,height:844},javaScriptEnabled:false});
   await ctx.route('**/*',r=>new URL(r.request().url()).origin===origin?r.continue():r.abort());
   const page=await ctx.newPage();await page.goto(origin+'/');
@@ -144,7 +167,8 @@ test('Homepage: catalog parity, responsive EN/AR, menu, keyboard, links and prog
   assert.equal(await page.locator('.home-product-card').count(),4);
   assert.equal(await page.locator('#home-back-top').isVisible(),false);
   assert.equal(await page.locator('#home-goo').isVisible(),false);
-  assert.equal(await page.locator('details[data-service][open]').count(),4);
+  assert.equal(await page.locator('.home-story-card').count(),6);
+  assert.equal(await page.locator('.home-story-card').first().evaluate(el=>getComputedStyle(el).position),'relative');
   assert.ok(await page.locator('.home-hero-art').first().isVisible());
   await ctx.close();
  }finally{await browser?.close(); await new Promise(resolve=>server.close(resolve));}

@@ -15,22 +15,10 @@
     const navLinks = [...document.querySelectorAll('#nav .za-nav-link, #mobileMenu .za-nav-link, #home-goo-links a')];
     const sections = [...document.querySelectorAll('main section[id]')];
     const stage = document.querySelector('.home-hero-stage');
-    const serviceStage = document.querySelector('.home-service-stage');
-    const serviceItems = [...document.querySelectorAll('details[data-service]')];
+    const storyStacks = [...document.querySelectorAll('[data-story-stack]')].map(stack => ({stack, cards:[...stack.querySelectorAll('[data-story-card]')], counter:stack.closest('.home-story-chapter').querySelector('[data-story-count]')}));
     const process = document.querySelector('.home-process-list');
     const steps = [...process.children];
     const fine = window.matchMedia('(hover: hover) and (pointer: fine)');
-
-    // Native disclosures remain usable without JS. Enhanced mode starts with one open;
-    // opening a different service changes its illustrative composition.
-    serviceItems.forEach((item, index) => {
-        item.open = index === 0;
-        item.addEventListener('toggle', () => {
-            if (!item.open) return;
-            serviceItems.forEach(other => { if (other !== item) other.open = false; });
-            serviceStage.dataset.scene = item.dataset.service;
-        });
-    });
 
     // Pointer depth only changes decorative media; text, links and scrolling stay stable.
     const resetPointer = () => { stage.style.setProperty('--mx','0px'); stage.style.setProperty('--my','0px'); };
@@ -132,6 +120,12 @@
         const fade = Math.min(1, Math.max(0, -heroRect.top / Math.max(1, heroRect.height)));
         stage.style.setProperty('--departure', reduce.matches ? '0px' : (fade * 42) + 'px');
         stage.style.setProperty('--departure-o', '1');
+        for (const {cards,counter} of storyStacks) {
+            if (!counter) continue;
+            const shown = reduce.matches ? cards.length : cards.filter(card => card.getBoundingClientRect().top < window.innerHeight * .78).length;
+            const value = String(shown).padStart(2,'0');
+            if (counter.textContent !== value) counter.textContent = value;
+        }
         const processRect = process.getBoundingClientRect();
         const progress = reduce.matches ? 1 : Math.min(1, Math.max(0,(window.innerHeight * .8 - processRect.top) / Math.max(140, processRect.height)));
         process.style.setProperty('--process', progress);
@@ -146,6 +140,7 @@
     const schedule = () => { if (!frame) { frame = true; requestAnimationFrame(update); } };
     window.addEventListener('scroll',schedule,{passive:true});
     window.addEventListener('resize',schedule,{passive:true});
+    reduce.addEventListener('change',schedule);
     // A reveal triggers only when the element reaches the viewport. It never gates readability.
     if ('IntersectionObserver' in window && !reduce.matches) {
         const observer = new IntersectionObserver(entries => {

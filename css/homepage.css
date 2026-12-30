@@ -517,3 +517,22 @@
 @media(max-width:400px) and (min-height:561px) and (prefers-reduced-motion:no-preference) {
  .za-home.home-ready .home-story-card { top:calc(180px + var(--story-index) * 14px); }
 }
+
+/* Owner-provided site captures and professional-record metrics. */
+.za-home .home-story-attribution { color:var(--za-accent); font-size:1rem; font-weight:700; margin-block:1.2rem .35rem; }
+.za-home .home-story-attribution-detail { color:#c6c7ce; font-size:.85rem; line-height:1.5; max-width:28rem; }
+.za-home .home-story-web-card .home-story-image { height:auto; aspect-ratio:2/1; }
+.za-home .home-story-metric-scope { color:var(--za-accent); font-weight:700; font-size:.95rem; margin-block:.7rem -.5rem; }
+.za-home .home-story-source { justify-self:start; color:var(--za-white); font-size:.95rem; text-decoration:underline; text-underline-offset:4px; }
+.za-home .home-story-source:focus-visible { outline-color:var(--za-accent); }
+.za-home .home-story-kpi { flex-wrap:wrap; align-items:baseline; }
+.za-home .home-story-kpi strong { font-size:clamp(3.1rem,7vw,6.3rem); }
+@media(max-width:900px) {
+ .za-home.home-ready .home-story-web .home-story-copy { position:sticky; top:0; }
+ .za-home .home-story-web .home-story-attribution { margin-block:.5rem .2rem; font-size:.85rem; }
+ .za-home .home-story-web .home-story-attribution-detail { font-size:.78rem; }
+ .za-home .home-story-web-card { top:calc(216px + var(--story-index) * 12px); }
+}
+@media(max-height:560px),(prefers-reduced-motion:reduce) {
+ .za-home.home-ready .home-story-web .home-story-copy,.za-home.home-ready .home-story-web-card { position:relative; top:auto; }
+}

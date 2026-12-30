@@ -16,6 +16,7 @@
     const sections = [...document.querySelectorAll('main section[id]')];
     const stage = document.querySelector('.home-hero-stage');
     const storyStacks = [...document.querySelectorAll('[data-story-stack]')].map(stack => ({stack, cards:[...stack.querySelectorAll('[data-story-card]')], counter:stack.closest('.home-story-chapter').querySelector('[data-story-count]')}));
+    const storyMetrics = [...document.querySelectorAll('[data-story-target]')].map(el=>({el, target:Number(el.dataset.storyTarget), format:new Intl.NumberFormat('en-US',{minimumFractionDigits:Number(el.dataset.storyDecimals||0),maximumFractionDigits:Number(el.dataset.storyDecimals||0)})}));
     const process = document.querySelector('.home-process-list');
     const steps = [...process.children];
     const fine = window.matchMedia('(hover: hover) and (pointer: fine)');
@@ -126,6 +127,12 @@
             const shown = reduce.matches ? cards.length : cards.filter(card => card.getBoundingClientRect().top < window.innerHeight * .78).length;
             const value = String(shown).padStart(2,'0');
             if (counter.textContent !== value) counter.textContent = value;
+        }
+        for (const {el,target,format} of storyMetrics) {
+            const top=el.getBoundingClientRect().top;
+            const progress=reduce.matches ? 1 : Math.max(0,Math.min(1,(window.innerHeight*.92-top)/(window.innerHeight*.46)));
+            const value=format.format(target*progress);
+            if(el.textContent!==value) el.textContent=value;
         }
         const processRect = process.getBoundingClientRect();
         const progress = reduce.matches ? 1 : Math.min(1, Math.max(0,(window.innerHeight * .8 - processRect.top) / Math.max(140, processRect.height)));

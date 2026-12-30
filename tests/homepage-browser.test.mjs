@@ -57,8 +57,12 @@ test('Homepage: catalog parity, responsive EN/AR, menu, keyboard, links and prog
     assert.deepEqual(await page.locator('.home-story-chapter h2').evaluateAll(els=>els.map(e=>e.textContent)),lang==='ar'?['تطوير المواقع','تطبيقات الجوال','البرمجيات','التسويق الرقمي']:['Web development','Mobile applications','Software','Digital marketing']);
     assert.equal(await page.locator('details[data-service],.home-service-stage').count(),0);
     assert.ok(await page.evaluate(()=>getComputedStyle(document.getElementById('home')).backgroundColor===getComputedStyle(document.getElementById('services')).backgroundColor),'unified story background');
-    assert.equal(await page.locator('.home-story-kpi').count(),3);
-    assert.deepEqual(await page.locator('.home-story-kpi strong').allTextContents(),['—','—','—']);
+    assert.equal(await page.locator('.home-story-kpi').count(),4);
+    assert.deepEqual(await page.locator('.home-story-kpi strong').allTextContents(),['310','6,517.27','12','6']);
+    assert.deepEqual(await page.locator('[data-story-stack="web"] a').evaluateAll(els=>els.map(e=>e.getAttribute('href'))),['https://geomakgroup.com/group/','https://geomakstudies.com/tech/','https://geomakstudies.com/ggs/','https://carbonengg.com/']);
+    assert.equal(await page.locator('.home-story-web [data-story-count]').innerText(),'04');
+    assert.ok((await page.locator('.home-story-attribution-detail').innerText()).includes(lang==='ar'?'ليست مشاريع لعملاء زايد آرت':'not ZayedArt client projects'));
+    for(const img of await page.locator('[data-story-stack="web"] img').all()) assert.ok(await img.evaluate(async img=>{img.loading='eager'; await img.decode();return img.naturalWidth>0}));
     for(const [chapter,slugs] of Object.entries(homeStoryProducts)){
      const stack=page.locator('[data-story-stack="'+chapter+'"]');
      const cards=stack.locator('[data-story-card]');
@@ -158,6 +162,9 @@ test('Homepage: catalog parity, responsive EN/AR, menu, keyboard, links and prog
   await motionPage.waitForFunction(()=>document.querySelector('[aria-labelledby="story-mobile-title"] [data-story-count]').textContent==='03');
   const stacked=await motionCards.evaluateAll(els=>els.map(e=>e.getBoundingClientRect().top));
   assert.ok(stacked[1]>stacked[0] && stacked[2]>stacked[1] && stacked[2]-stacked[0]<160,'sticky cards layered with visible offsets');
+  const metric=motionPage.locator('[data-story-target="6517.27"]');
+  await metric.evaluate(el=>window.scrollTo({top:el.getBoundingClientRect().top+scrollY-200,behavior:'instant'}));
+  await motionPage.waitForFunction(()=>document.querySelector('[data-story-target="6517.27"]').textContent==='6,517.27');
   await motion.close();
   const ctx=await browser.newContext({viewport:{width:390,height:844},javaScriptEnabled:false});
   await ctx.route('**/*',r=>new URL(r.request().url()).origin===origin?r.continue():r.abort());
@@ -168,7 +175,7 @@ test('Homepage: catalog parity, responsive EN/AR, menu, keyboard, links and prog
   assert.equal(await page.locator('.home-product-card').count(),4);
   assert.equal(await page.locator('#home-back-top').isVisible(),false);
   assert.equal(await page.locator('#home-goo').isVisible(),false);
-  assert.equal(await page.locator('.home-story-card').count(),6);
+  assert.equal(await page.locator('.home-story-card').count(),10);
   assert.equal(await page.locator('.home-story-card').first().evaluate(el=>getComputedStyle(el).position),'relative');
   assert.ok(await page.locator('.home-hero-art').first().isVisible());
   await ctx.close();

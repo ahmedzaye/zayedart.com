@@ -268,17 +268,15 @@
 .za-home .scene-growth-node:nth-child(2) { top:10%; left:44%; }.za-home .scene-growth-node:nth-child(3) { top:44%; right:10%; }.za-home .scene-growth-node:nth-child(4) { bottom:10%; left:44%; }.za-home .scene-growth-node:nth-child(5) { top:44%; left:10%; }
 /* Product exhibits: no card chrome, asymmetric editorial layout with full artwork. */
 .za-home .home-products .home-section-head { margin-bottom:3rem; }
-.za-home .home-products-grid { grid-template-columns:repeat(12,minmax(0,1fr)); gap:clamp(2rem,4vw,4rem) clamp(1rem,2.5vw,2.5rem); align-items:start; }
-.za-home .home-product-card { grid-column:span 7; background:transparent; border:0; border-radius:0; overflow:visible; min-width:0; }
-.za-home .home-product-card:nth-child(2),.za-home .home-product-card:nth-child(3) { grid-column:span 5; }
-.za-home .home-product-card:nth-child(2) { margin-top:clamp(1.5rem,8vw,7rem); }
+.za-home .home-products-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:clamp(2rem,4vw,4rem) clamp(1rem,2.5vw,2.5rem); align-items:stretch; }
+.za-home .home-product-card { background:transparent; border:0; border-radius:0; overflow:visible; min-width:0; }
 .za-home .home-product-visual { border:0; border-radius:8px; aspect-ratio:4/3; box-shadow:0 12px 30px #191a2314; }
 .za-home .home-product-visual img { object-fit:contain; }
 .za-home .home-product-info { padding:1.2rem 0 0; gap:.5rem; }
 .za-home .home-product-status { border:0; background:transparent; padding:.15rem 0; display:flex; align-items:center; gap:.5rem; color:#33452a; }
 .za-home .home-product-status::before { content:""; width:8px; height:8px; border-radius:50%; background:#59813a; }
 .za-home .home-product-name { font-size:clamp(1.65rem,3vw,2.5rem); }
-.za-home .home-product-more { border-top:1px solid #191a2333; text-decoration:none; padding-block:.9rem 0; margin-top:.4rem; }
+.za-home .home-product-more { border-top:1px solid #191a2333; text-decoration:none; padding-block:.9rem 0; margin-top:auto; }
 .za-home .home-product-link:focus-visible { outline-offset:5px; }
 .za-home .home-product-card:hover .home-product-visual img { transform:scale(1.045); }
 /* Benefits: one central brand symbol + connected open list. */
@@ -370,3 +368,14 @@
  .za-home .home-process-list { --process:1!important; }
  .za-home .home-process-list li .home-step { background:var(--za-accent); }
 }
+
+/* P06 content refinement: equal visual weight, concise home copy only. */
+.za-home #home .za-home-value-title { margin-block:0 1.5rem; }
+.za-home .home-product-artwork-note { color:var(--za-text-muted); font-size:.85rem; line-height:1.45; }
+.za-home .home-product-info { min-width:0; }
+.za-home .home-about-compact { display:grid; grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr); align-items:center; gap:clamp(1.5rem,5vw,5rem); }
+.za-home .home-about-compact .za-heading { margin:0; text-align:start; }
+.za-home .home-about-compact .za-body { font-size:clamp(1.05rem,2vw,1.45rem); max-width:34rem; }
+.za-home #about { padding-block:clamp(2.8rem,5vw,4.5rem); }
+.za-home .home-why-item { padding-block:1.1rem; }
+@media(max-width:600px) { .za-home .home-about-compact { grid-template-columns:1fr; gap:.8rem; } }

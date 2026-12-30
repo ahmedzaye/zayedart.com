@@ -4,6 +4,7 @@ import { createServer } from 'node:http';
 import { readFile, mkdir } from 'node:fs/promises';
 import path from 'node:path';
 import { chromium } from 'playwright';
+import { homeProductBlurbs } from '../scripts/render-homepage.mjs';
 const dist=path.resolve('dist'), output=path.resolve('test-output/homepage-browser');
 const catalog=JSON.parse(await readFile('data/products.json','utf8'));
 const mime={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.webp':'image/webp','.png':'image/png','.svg':'image/svg+xml'};
@@ -42,6 +43,10 @@ test('Homepage: catalog parity, responsive EN/AR, menu, keyboard, links and prog
     assert.equal(await page.locator('html').getAttribute('dir'),lang==='ar'?'rtl':'ltr');
     assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'overflow '+width+' '+lang);
     assert.equal(await page.locator('.home-product-card').count(),4);
+    assert.equal(await page.locator('.za-hero-scroll,#about .za-tech-pills,#about .za-domain-grid').count(),0);
+    const visualWidths=await page.locator('.home-product-visual').evaluateAll(els=>els.map(el=>el.getBoundingClientRect().width));
+    assert.ok(Math.max(...visualWidths)-Math.min(...visualWidths)<=1,'equal product images '+width+' '+lang);
+    assert.equal(await page.locator('.home-product-artwork-note').count(),1);
     assert.equal(await page.locator('.home-hero-stage > .home-hero-art').count(),2);
     const heroText=await page.locator('.za-hero-content').boundingBox(), heroStage=await page.locator('.home-hero-stage').boundingBox();
     assert.ok(heroText && heroStage && (width>900 ? (heroText.x+heroText.width <= heroStage.x+1 || heroStage.x+heroStage.width<=heroText.x+1) : heroText.y+heroText.height<=heroStage.y+1),'hero action area unobstructed');
@@ -63,7 +68,8 @@ test('Homepage: catalog parity, responsive EN/AR, menu, keyboard, links and prog
      const product=catalog.products.find(p=>p.slug===slug), card=page.locator('.home-product-link[href="/products/'+slug+'/"]');
      assert.equal(await card.locator('h3').innerText(),product.displayName?.[lang]||product.name);
      assert.equal(await card.locator('.home-product-status').innerText(),product.status[lang]);
-     assert.equal(await card.locator('.home-product-summary').innerText(),product.summary[lang]);
+     assert.equal(await card.locator('.home-product-summary').innerText(),homeProductBlurbs[slug][lang]);
+     assert.equal(await card.locator('.home-product-category').count(),0);
      assert.equal(await card.locator('img').getAttribute('src'),product.cover);
      await card.locator('img').evaluate(async img=>{img.loading='eager';await img.decode()});
     }

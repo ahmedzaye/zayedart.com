@@ -1,8 +1,17 @@
 // Render the featured products from the same approved catalog as /products/.
-// No duplicate status or description data, and no client-side fetch required.
+// No duplicate status or full description data; concise homepage-specific copy only.
 import fs from 'node:fs/promises';
 import path from 'node:path';
-const featured = ['zaquarry', 'zawallet', 'zamister', 'raiselhay'];
+export const homeProductBlurbs = {
+  zaquarry: {en:'Manage quarry operations and accounts.', ar:'إدارة عمليات المحاجر والحسابات.'},
+  zawallet: {en:'Track spending and plan your budget.', ar:'تابع مصروفاتك وخطّط لميزانيتك.'},
+  zamister: {en:'Organize lessons, students and payments.', ar:'نظّم الدروس والطلاب والمدفوعات.'},
+  raiselhay: {en:'Run a fictional neighborhood and see the impact of your decisions.', ar:'أدر حيًا خياليًا واكتشف نتائج قراراتك.'}
+};
+const featured = Object.keys(homeProductBlurbs);
+const homeArtworkNote = {
+  raiselhay: {en:'AI-assisted marketing mockup based on game screenshots.',ar:'موك أب تسويقي من لقطات اللعبة، بمعالجة الذكاء الاصطناعي.'}
+};
 const esc = value => String(value).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const localized = (tag, cls, value) => {
   if (!value?.en || !value?.ar) throw new Error('Missing bilingual home product field');
@@ -22,8 +31,8 @@ export function renderHomeProducts(template, catalog) {
     <div class="home-product-info">
       ${localized('p','home-product-status',product.status)}
       ${localized('h3','home-product-name',name)}
-      ${localized('p','home-product-category',product.category)}
-      ${localized('p','home-product-summary',product.summary)}
+      ${localized('p','home-product-summary',homeProductBlurbs[slug])}
+      ${homeArtworkNote[slug] ? localized('p','home-product-artwork-note',homeArtworkNote[slug]) : ''}
       ${localized('span','home-product-more',{en:'Explore product',ar:'استكشف المنتج'})}
     </div>
   </a>

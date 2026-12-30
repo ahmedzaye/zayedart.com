@@ -1,0 +1,28 @@
+/* Scoped static legal pages; both translations are available without JavaScript. */
+.rh-legal { background: var(--za-surface); color: var(--za-dark); font-family: system-ui, "Segoe UI", Tahoma, sans-serif; }
+.rh-legal .rh-wrap { width: min(100% - 2rem, 54rem); margin-inline: auto; }
+.rh-legal .rh-header { background: var(--za-dark); color: var(--za-white); }
+.rh-legal .rh-header-inner { min-height: 4rem; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .75rem; padding-block: .75rem; }
+.rh-legal .rh-header a { color: var(--za-white); font-size: .9rem; }
+.rh-legal .rh-header .rh-brand { font-size: 1.15rem; font-weight: 800; letter-spacing: .08em; }
+.rh-legal .rh-brand span { color: var(--za-accent); }
+.rh-legal .rh-intro { padding-block: clamp(2rem, 5vw, 4rem) 2rem; border-bottom: 1px solid var(--za-border-subtle); }
+.rh-legal .rh-app { display: flex; flex-wrap: wrap; gap: .5rem 1rem; align-items: baseline; font-weight: 600; font-size: .95rem; margin-bottom: .8rem; }
+.rh-legal .rh-app bdi { font-weight: 500; color: var(--za-text-muted); }
+.rh-legal h1 { font-size: clamp(2rem, 5vw, 3.3rem); line-height: 1.25; }
+.rh-legal h1 span { display: block; text-align: right; font-weight: 500; font-size: clamp(1.15rem, 3vw, 1.65rem); margin-top: .5rem; direction: ltr; }
+.rh-legal .rh-meta { font-size: .9rem; color: var(--za-text-muted); margin-top: 1rem; }
+.rh-legal .rh-nav { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 1.5rem; }
+.rh-legal .rh-nav a { display: inline-flex; align-items: center; flex-wrap: wrap; gap: .35rem; min-height: 44px; padding: .65rem .85rem; border: 1px solid var(--za-border); border-radius: var(--za-radius-small); font-size: .9rem; font-weight: 650; }
+.rh-legal .rh-nav a:hover { background: var(--za-accent); }
+.rh-legal .rh-document { padding: clamp(1.25rem, 4vw, 2.5rem); background: #fff; border: 1px solid var(--za-border-subtle); border-radius: var(--za-radius); margin-block: 1.5rem; scroll-margin-top: 1rem; overflow-wrap: anywhere; text-align: start; }
+.rh-legal .rh-document h2 { font-size: clamp(1.4rem, 3vw, 2rem); line-height: 1.4; margin-bottom: 1rem; }
+.rh-legal .rh-document h3 { font-size: 1.16rem; line-height: 1.45; margin-block: 1.65rem .65rem; }
+.rh-legal .rh-document p { font-size: 1rem; line-height: 1.85; margin-bottom: .7rem; color: var(--za-dark); }
+.rh-legal .rh-document p:last-child { margin-bottom: 0; }
+.rh-legal .rh-document a, .rh-legal .rh-footer a { text-decoration: underline; text-underline-offset: .2em; font-weight: 600; }
+.rh-legal a:focus-visible { outline: 3px solid #536b20; outline-offset: 4px; }
+.rh-legal .rh-header a:focus-visible { outline-color: var(--za-accent); }
+.rh-legal .rh-footer { display: flex; justify-content: space-between; flex-wrap: wrap; align-items: center; gap: 1rem; font-size: .85rem; padding-block: 1.5rem 2rem; border-top: 1px solid var(--za-border-subtle); }
+@media (max-width: 360px) { .rh-legal .rh-wrap { width: calc(100% - 1.25rem); } }
+@media (prefers-reduced-motion: reduce) { html:has(.rh-legal) { scroll-behavior: auto; } .rh-legal a { transition: none; } }

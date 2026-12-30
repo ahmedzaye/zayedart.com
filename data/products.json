@@ -157,7 +157,17 @@
       "displayName": {
         "en": "Rais El-Hay (District Chief)",
         "ar": "رئيس الحي"
-      }
+      },
+      "links": [
+        {
+          "label": { "en": "Privacy Policy", "ar": "سياسة الخصوصية" },
+          "url": "/products/raiselhay/privacy/"
+        },
+        {
+          "label": { "en": "Terms & Conditions", "ar": "شروط وأحكام الاستخدام" },
+          "url": "/products/raiselhay/terms/"
+        }
+      ]
     },
     {
       "slug": "zadrive",

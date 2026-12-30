@@ -10,3 +10,6 @@ npm run build
 python -m http.server 8080 --directory dist
 ```
 Open http://localhost:8080/products/ and http://localhost:8080/products/zaquarry/. This basic HTTP server is for local product previews; for Cloudflare clean-URL routing use Wrangler. Check at desktop and mobile widths and switch EN / عربي. The existing GitHub Actions workflow uploads `site-preview` (dist) on successful runs.
+
+## Download integrity metadata
+`downloadNote` is a bilingual user-facing safety notice. `downloadSha256` is technical release metadata only: keep the expected lowercase SHA-256 in `products.json` on GitHub, never render it in product pages. The build verifies the copied installer against this value; product and browser tests verify the download bytes and that ZaSIF's notice contains no checksum instructions in either language.

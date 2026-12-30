@@ -128,7 +128,9 @@ test('ZaSIF is the ninth product and offers a checksum-verified local Windows in
  const p=products.find(p=>p.slug==='zasif');
  assert.equal(products.length,9);assert.equal(p.category.en,'Windows Tools');assert.ok(!p.draft);
  const html=renderLanding(p,products);
- assert.match(html,/SmartScreen/);assert.match(html,/downloadSha256|SHA-256/);assert.match(html,/content="index, follow"/);
+ assert.match(html,/SmartScreen/);assert.doesNotMatch(html,/downloadSha256|SHA-256/i);assert.ok(!html.includes(p.downloadSha256));
+ for(const lang of ["en","ar"]){assert.match(p.downloadNote[lang],/SmartScreen/);assert.doesNotMatch(p.downloadNote[lang],/checksum|SHA-256|بصمة/i);}
+ assert.match(html,/content="index, follow"/);
  assert.ok(html.includes('href="'+p.downloads[0].url+'" download'));
  const bytes=readFileSync(new URL('..'+p.downloads[0].url,import.meta.url));
  assert.equal(bytes.subarray(0,2).toString(),'MZ');

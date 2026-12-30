@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createServer } from 'node:http';
+import { createHash } from 'node:crypto';
 import { readFile, mkdir } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -144,10 +145,18 @@ test('Products catalog and drafts: Arabic/English mobile and desktop browser QA'
         assert.equal(await page.locator('a[download][href="'+exe+'"]').count(),2);
         const download=await context.request.get(origin+exe);
         assert.equal(download.status(),200);
-        assert.equal((await download.body()).subarray(0,2).toString(),'MZ');
+        const bytes=await download.body();
+        assert.equal(bytes.subarray(0,2).toString(),'MZ');
+        const release=JSON.parse(await readFile(path.join(root,'data/products.json'),'utf8')).products.find(p=>p.slug==='zasif');
+        assert.equal(createHash('sha256').update(bytes).digest('hex'),release.downloadSha256);
         for(let i=0;i<2;i++){
           const lang=await page.locator('html').getAttribute('lang');
-          assert.match(await page.locator('.pd-download-notice').first().innerText(),/SmartScreen/);
+          const notices=await page.locator('.pd-download-notice').allTextContents();
+          assert.equal(notices.length,2);
+          for(const notice of notices){assert.match(notice,/SmartScreen/);assert.doesNotMatch(notice,/checksum|SHA-256|بصمة/i);}
+          const visible=await page.locator('body').innerText();
+          assert.doesNotMatch(visible,/SHA-256/i);
+          assert.ok(!visible.includes(release.downloadSha256));
           assert.equal(await page.locator('.pd-download-notice p').first().evaluate(el=>getComputedStyle(el).color),'rgb(25, 26, 35)');
           assert.equal(await page.locator('[data-i18n="zasif_category"]').innerText(),lang==='ar'?'أدوات ويندوز':'Windows Tools');
           assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));

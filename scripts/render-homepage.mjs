@@ -12,7 +12,7 @@ const localized = (tag, cls, value) => {
 };
 export const homeStoryProducts = {
   mobile: ['zawallet','zasnake','raiselhay'],
-  software: ['zaquarry','zafleet','zamister']
+  software: ['zaquarry','zafleet','zamister','zasif']
 };
 function renderStory(template, catalog) {
   for (const [chapter, slugs] of Object.entries(homeStoryProducts)) {

@@ -67,6 +67,8 @@ test('Homepage: catalog parity, responsive EN/AR, menu, keyboard, links and prog
     }
     assert.equal(await page.locator('#nav a[href="/products/"],#mobileMenu a[href="/products/"],#home-goo-links a[href="/products/"]').count(),3);
     for(const img of await page.locator('[data-story-stack="web"] img').all()) assert.ok(await img.evaluate(async img=>{img.loading='eager'; await img.decode();return img.naturalWidth>0}));
+    assert.equal(await page.locator('[data-story-stack="software"] a[href="/products/zasif/"]').count(),1);
+    assert.equal(await page.locator('[aria-labelledby="story-software-title"] [data-story-count]').innerText(),'04');
     for(const [chapter,slugs] of Object.entries(homeStoryProducts)){
      const stack=page.locator('[data-story-stack="'+chapter+'"]');
      const cards=stack.locator('[data-story-card]');
@@ -198,7 +200,7 @@ test('Homepage: catalog parity, responsive EN/AR, menu, keyboard, links and prog
   assert.equal(await page.locator('#products,.home-products,.home-product-card,.za-hero-actions').count(),0);
   assert.equal(await page.locator('#home-back-top').isVisible(),false);
   assert.equal(await page.locator('#home-goo').isVisible(),false);
-  assert.equal(await page.locator('.home-story-card').count(),10);
+  assert.equal(await page.locator('.home-story-card').count(),11);
   assert.equal(await page.locator('.home-story-card').first().evaluate(el=>getComputedStyle(el).position),'relative');
   assert.ok(await page.locator('.home-hero-art').first().isVisible());
   await ctx.close();

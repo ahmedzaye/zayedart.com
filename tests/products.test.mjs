@@ -102,3 +102,17 @@ test('Rais El-Hay has localized display names and retains its stable route', () 
  assert.ok(html.includes('<title data-i18n="raiselhay_pageTitle">Rais El-Hay (District Chief) — Zayed Art</title>'));
  assert.throws(() => validateProducts({products:[{...p,displayName:{en:p.name}}]}));
 });
+
+import { createHash } from 'node:crypto';
+test('ZaSIF is the ninth product and offers a checksum-verified local Windows installer', () => {
+ const p=products.find(p=>p.slug==='zasif');
+ assert.equal(products.length,9);assert.equal(p.category.en,'Windows Tools');
+ const html=renderLanding(p,products);
+ assert.match(html,/SmartScreen/);assert.match(html,/downloadSha256|SHA-256/);
+ assert.ok(html.includes('href="'+p.downloads[0].url+'" download'));
+ const bytes=readFileSync(new URL('..'+p.downloads[0].url,import.meta.url));
+ assert.equal(bytes.subarray(0,2).toString(),'MZ');
+ assert.equal(createHash('sha256').update(bytes).digest('hex'),p.downloadSha256);
+ assert.equal(p.screenshots.length,3);
+ assert.throws(()=>validateProducts({products:[{...p,downloadSha256:'bad'}]}));
+});

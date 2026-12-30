@@ -40,18 +40,18 @@ test('Products catalog and drafts: Arabic/English mobile and desktop browser QA'
       try {
         await page.goto(origin + '/products/');
         await page.locator('.pd-card').first().waitFor();
-        assert.equal(await page.locator('.pd-card').count(), 8);
+        assert.equal(await page.locator('.pd-card').count(), 9);
         const raisName = page.locator('.pd-card[href="/products/raiselhay/"] h2');
         assert.equal(await raisName.innerText(), locale.startsWith('ar') ? 'رئيس الحي' : 'Rais El-Hay (District Chief)');
         assert.equal(await page.locator('html').getAttribute('dir'), locale.startsWith('ar') ? 'rtl' : 'ltr');
-        assert.equal(await page.locator('.pd-status-draft').count(), 8);
+        assert.equal(await page.locator('.pd-status-draft').count(), 9);
         assert.equal(await page.locator('.pd-card[href="/products/zasnake/"]').count(), 1);
         assert.ok(await page.locator('.pd-card').first().textContent().then(s => s.includes('ZaQuarry')));
         assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), device + ' catalog overflow');
         await page.locator('.pd-card .pd-visual img').evaluateAll(async images => {
           for (const img of images) { img.loading = 'eager'; await img.decode(); }
         });
-        assert.equal(await page.locator('.pd-card .pd-visual img').count(), 8);
+        assert.equal(await page.locator('.pd-card .pd-visual img').count(), 9);
         for (const visual of await page.locator('.pd-card .pd-visual').all()) {
           const {width,height} = await visual.boundingBox();
           assert.ok(Math.abs(width / height - 4 / 3) < 0.03, device + ' card ratio');
@@ -133,6 +133,23 @@ test('Products catalog and drafts: Arabic/English mobile and desktop browser QA'
             await page.screenshot({ path: path.join(screenshots, device + '-' + slug + '-' + lang + '.png'), fullPage: true });
             await page.locator('#pd-lang').click();
           }
+        }
+        await page.goto(origin + '/products/zasif/');
+        assert.equal(await page.locator('h1').innerText(),'ZaSIF');
+        assert.equal(await page.locator('.pd-gallery img').count(),3);
+        const exe='/assets/ZaSIF/downloads/ZaSIF-Setup-v1.8.2.exe';
+        assert.equal(await page.locator('a[download][href="'+exe+'"]').count(),2);
+        const download=await context.request.get(origin+exe);
+        assert.equal(download.status(),200);
+        assert.equal((await download.body()).subarray(0,2).toString(),'MZ');
+        for(let i=0;i<2;i++){
+          const lang=await page.locator('html').getAttribute('lang');
+          assert.match(await page.locator('.pd-download-notice').first().innerText(),/SmartScreen/);
+          assert.equal(await page.locator('[data-i18n="zasif_category"]').innerText(),lang==='ar'?'أدوات ويندوز':'Windows Tools');
+          assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+          await page.locator('img').evaluateAll(images=>Promise.all(images.map(img=>{img.loading='eager';return img.decode();})));
+          await page.screenshot({path:path.join(screenshots,device+'-zasif-'+lang+'.png'),fullPage:true});
+          await page.locator('#pd-lang').click();
         }
         assert.deepEqual(errors, [], device + ' browser errors');
       } finally { await context.close(); }

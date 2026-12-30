@@ -183,6 +183,122 @@
       "banner": "/assets/ZaCar/03-hero-banner.webp",
       "projectCover": "/assets/ZaCar/01-project-cover.webp",
       "icon": "/assets/ZaCar/mark-preview.webp"
+    },
+    {
+      "slug": "zasif",
+      "name": "ZaSIF",
+      "draft": true,
+      "category": {
+        "en": "Windows Tools",
+        "ar": "أدوات ويندوز"
+      },
+      "status": {
+        "en": "Free download · v1.8.2",
+        "ar": "تحميل مجاني · v1.8.2"
+      },
+      "tagline": {
+        "en": "Payroll File Converter",
+        "ar": "محوّل ملفات الرواتب"
+      },
+      "summary": {
+        "en": "Validate CSV and Excel payroll files and convert valid records to SIF, entirely on your Windows computer.",
+        "ar": "تحقّق من ملفات الرواتب بصيغة CSV وExcel وحوّل السجلات السليمة إلى SIF، محليًا على جهاز ويندوز."
+      },
+      "overview": {
+        "en": "ZaSIF is an independent offline utility developed by ZayedArt for preparing payroll SIF files. It identifies invalid records with row and cell details, suggests corrections and preserves the required output filename. Always review payroll totals and confirm your bank or payment provider accepts the output before submission.",
+        "ar": "ZaSIF أداة مستقلة من ZayedArt تعمل دون إنترنت لتجهيز ملفات الرواتب بصيغة SIF. تحدّد السجلات غير السليمة وموقع الخلية، وتقترح الحلول وتحافظ على اسم ملف الإخراج المطلوب. راجع إجماليات الرواتب وتحقّق من قبول البنك أو مزود الدفع للملف قبل إرساله."
+      },
+      "version": {
+        "en": "Version 1.8.2 · Windows x64 · 205 KB installer",
+        "ar": "الإصدار 1.8.2 · ويندوز 64 بت · حجم المثبّت 205 كيلوبايت"
+      },
+      "icon": "/assets/ZaSIF/ZaSIF.svg",
+      "cover": "/assets/ZaSIF/02-product-card.webp",
+      "banner": "/assets/ZaSIF/03-hero-banner.webp",
+      "projectCover": "/assets/ZaSIF/01-project-cover.webp",
+      "requirements": {
+        "en": "Windows x64 with .NET Framework 4.8 recommended. Supports CSV and .xlsx files up to 20 MB. No Python, Microsoft Excel or internet connection required to convert files. Excel or another compatible editor can be used to fix source-file errors.",
+        "ar": "ويندوز 64 بت، ويُنصح بتوفّر .NET Framework 4.8. يدعم ملفات CSV وXLSX حتى 20 ميجابايت. لا يتطلب Python أو Microsoft Excel أو اتصالًا بالإنترنت للتحويل. يمكن استخدام Excel أو محرر متوافق لتصحيح أخطاء المصدر."
+      },
+      "features": [
+        {
+          "title": {
+            "en": "Smart validation",
+            "ar": "تحقّق ذكي"
+          },
+          "description": {
+            "en": "Locate invalid rows and cells, see the cause in red and the location highlighted in yellow, with practical correction guidance.",
+            "ar": "حدّد الصف والخلية غير السليمين مع تمييز المكان بالأصفر والسبب بالأحمر وإرشادات واضحة للتصحيح."
+          }
+        },
+        {
+          "title": {
+            "en": "Local and offline",
+            "ar": "محلي ودون اتصال"
+          },
+          "description": {
+            "en": "Payroll files are processed on the computer. The converter does not upload payroll files.",
+            "ar": "تُعالج ملفات الرواتب على الكمبيوتر دون رفعها عبر الإنترنت."
+          }
+        },
+        {
+          "title": {
+            "en": "Safe output handling",
+            "ar": "حماية ملفات الإخراج"
+          },
+          "description": {
+            "en": "Choose another folder, reuse identical output, or explicitly approve replacement without changing the required SIF filename.",
+            "ar": "اختر مجلدًا آخر أو استخدم الملف المطابق أو وافق صراحة على الاستبدال دون تغيير اسم ملف SIF المطلوب."
+          }
+        },
+        {
+          "title": {
+            "en": "Easy installation and updates",
+            "ar": "تثبيت وتحديث سهل"
+          },
+          "description": {
+            "en": "One Windows installer, with desktop and Start menu shortcuts and in-place updates for supported installations.",
+            "ar": "مثبّت ويندوز واحد، مع اختصارات سطح المكتب وقائمة ابدأ وتحديث مباشر للتثبيتات المدعومة."
+          }
+        }
+      ],
+      "screenshots": [
+        {
+          "src": "/assets/ZaSIF/screenshots/01-ready.png",
+          "alt": {
+            "en": "Actual ZaSIF 1.8.2 interface, ready to convert.",
+            "ar": "واجهة ZaSIF 1.8.2 الفعلية، جاهزة للتحويل."
+          }
+        },
+        {
+          "src": "/assets/ZaSIF/screenshots/02-validation.png",
+          "alt": {
+            "en": "Validation errors and fixes using synthetic demo data.",
+            "ar": "أخطاء التحقق والحلول باستخدام بيانات تجريبية اصطناعية."
+          }
+        },
+        {
+          "src": "/assets/ZaSIF/screenshots/03-success.png",
+          "alt": {
+            "en": "Successful conversion using synthetic demo data.",
+            "ar": "تحويل ناجح باستخدام بيانات تجريبية اصطناعية."
+          }
+        }
+      ],
+      "downloads": [
+        {
+          "url": "/assets/ZaSIF/downloads/ZaSIF-Setup-v1.8.2.exe",
+          "label": {
+            "en": "Download free for Windows",
+            "ar": "تحميل مجاني لويندوز"
+          }
+        }
+      ],
+      "downloadNote": {
+        "en": "This installer is not digitally signed. Windows SmartScreen may show a warning. Download only from this page, verify the SHA-256 checksum, and keep Windows security protection enabled. If you are updating, close ZaSIF before running setup.",
+        "ar": "المثبّت غير موقّع رقميًا، وقد يعرض Windows SmartScreen تحذيرًا. حمّله من هذه الصفحة فقط وتحقّق من بصمة SHA-256، واترك حماية ويندوز مفعّلة. عند التحديث، أغلق ZaSIF قبل تشغيل المثبّت."
+      },
+      "downloadSha256": "482eb21bd292d53b9a9530c0215f60a88da882f82db54bb9f1b9aecf7e50fb80"
     }
   ]
 }

@@ -115,7 +115,8 @@ test('Rais El-Hay links both bilingual legal documents without a public download
   assert.ok(doc.includes('rel="canonical" href="https://zayedart.com' + route + '"'));
   assert.match(doc, /id="ar" lang="ar" dir="rtl"/);
   assert.match(doc, /id="en" lang="en" dir="ltr"/);
-  assert.ok(doc.includes('com.raiselhay.app'));
+  assert.equal((doc.match(/<bdi>com\.zayedart\.raiselhay<\/bdi>/g) || []).length, 2);
+  assert.doesNotMatch(doc, /com\.raiselhay\.app/);
   assert.ok(doc.includes('mailto:ahmed@zayedart.com'));
   assert.ok(doc.includes('href="/products/raiselhay/' + other + '/"'));
   assert.doesNotMatch(doc, /<script|\[contact email\]|\[developer name/);

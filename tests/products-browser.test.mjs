@@ -145,6 +145,7 @@ test('Products catalog and drafts: Arabic/English mobile and desktop browser QA'
         for(let i=0;i<2;i++){
           const lang=await page.locator('html').getAttribute('lang');
           assert.match(await page.locator('.pd-download-notice').first().innerText(),/SmartScreen/);
+          assert.equal(await page.locator('.pd-download-notice p').first().evaluate(el=>getComputedStyle(el).color),'rgb(25, 26, 35)');
           assert.equal(await page.locator('[data-i18n="zasif_category"]').innerText(),lang==='ar'?'أدوات ويندوز':'Windows Tools');
           assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
           await page.locator('img').evaluateAll(images=>Promise.all(images.map(img=>{img.loading='eager';return img.decode();})));

@@ -172,6 +172,23 @@ test('Homepage: catalog parity, responsive EN/AR, menu, keyboard, links and prog
   await metric.evaluate(el=>window.scrollTo({top:el.getBoundingClientRect().top+scrollY-200,behavior:'instant'}));
   await motionPage.waitForFunction(()=>document.querySelector('[data-story-target="6517.27"]').textContent==='6,517.27');
   await motion.close();
+  // A visitor who stops scrolling while a KPI is visible must still see its exact final value.
+  const mobileMotion=await browser.newContext({viewport:{width:390,height:844},locale:'en-US',reducedMotion:'no-preference'});
+  await mobileMotion.route('**/*',r=>new URL(r.request().url()).origin===origin?r.continue():r.abort());
+  const kpiPage=await mobileMotion.newPage(); await kpiPage.goto(origin+'/');
+  await kpiPage.locator('body.home-ready').waitFor();
+  const finalKpis=['310','6,517.27','12','6'];
+  const kpis=kpiPage.locator('[data-story-target]');
+  for(let i=0;i<finalKpis.length;i++){
+   await kpis.nth(i).evaluate(el=>window.scrollTo({top:el.getBoundingClientRect().top+scrollY-innerHeight*.85,behavior:'instant'}));
+   const paused=await kpiPage.evaluate(()=>scrollY);
+   await kpiPage.waitForFunction(({i,value})=>document.querySelectorAll('[data-story-target]')[i].textContent===value,{i,value:finalKpis[i]},{timeout:1500});
+   assert.equal(await kpiPage.evaluate(()=>scrollY),paused,'KPI completes without further scrolling');
+  }
+  await kpiPage.evaluate(()=>window.scrollTo({top:0,behavior:'instant'}));
+  await kpiPage.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))));
+  assert.deepEqual(await kpis.allTextContents(),finalKpis,'finished KPIs never decrease when scrolling back');
+  await mobileMotion.close();
   const ctx=await browser.newContext({viewport:{width:390,height:844},javaScriptEnabled:false});
   await ctx.route('**/*',r=>new URL(r.request().url()).origin===origin?r.continue():r.abort());
   const page=await ctx.newPage();await page.goto(origin+'/');

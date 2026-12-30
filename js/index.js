@@ -128,11 +128,29 @@
             const value = String(shown).padStart(2,'0');
             if (counter.textContent !== value) counter.textContent = value;
         }
-        for (const {el,target,format} of storyMetrics) {
-            const top=el.getBoundingClientRect().top;
-            const progress=reduce.matches ? 1 : Math.max(0,Math.min(1,(window.innerHeight*.92-top)/(window.innerHeight*.46)));
-            const value=format.format(target*progress);
-            if(el.textContent!==value) el.textContent=value;
+        // Start just before a KPI enters the viewport. Once started, time (not scroll)
+        // drives the short count-up, and the verified final value never decreases.
+        for (const metric of storyMetrics) {
+            const {el,target,format} = metric;
+            if (reduce.matches) {
+                metric.started = true;
+                el.textContent = format.format(target);
+                continue;
+            }
+            if (metric.started) continue;
+            if (el.getBoundingClientRect().top > window.innerHeight * 1.15) {
+                el.textContent = format.format(0);
+                continue;
+            }
+            metric.started = true;
+            const start = performance.now();
+            const tick = now => {
+                const progress = reduce.matches ? 1 : Math.min(1,Math.max(0,(now-start)/320));
+                const eased = 1-Math.pow(1-progress,3);
+                el.textContent = format.format(target*eased);
+                if (progress < 1) requestAnimationFrame(tick);
+            };
+            requestAnimationFrame(tick);
         }
         const processRect = process.getBoundingClientRect();
         const progress = reduce.matches ? 1 : Math.min(1, Math.max(0,(window.innerHeight * .8 - processRect.top) / Math.max(140, processRect.height)));

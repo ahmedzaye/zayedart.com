@@ -73,6 +73,8 @@ test('Homepage: catalog parity, responsive EN/AR, menu, keyboard, links and prog
      assert.equal(await card.locator('img').getAttribute('src'),product.cover);
      await card.locator('img').evaluate(async img=>{img.loading='eager';await img.decode()});
     }
+    await page.evaluate(()=>window.scrollTo(0,0));
+    await page.waitForFunction(()=>!document.getElementById('nav').inert);
     if(width<=900){
      await page.locator('#menuBtn').click();
      assert.equal(await page.locator('#menuBtn').getAttribute('aria-expanded'),'true');
@@ -91,12 +93,39 @@ test('Homepage: catalog parity, responsive EN/AR, menu, keyboard, links and prog
     await backTop.waitFor({state:'hidden'});
     await page.evaluate(()=>window.scrollTo(0,Math.round(innerHeight*1.5)));
     await backTop.waitFor({state:'visible'});
+    const goo=page.locator('#home-goo'), toggle=page.locator('#home-goo-toggle'), quick=page.locator('#home-goo-links');
+    await page.waitForFunction(()=>document.getElementById('nav').inert && !document.getElementById('home-goo').inert);
+    assert.equal(await page.locator('#nav').isVisible(),false);
+    assert.ok(await toggle.isVisible());
+    const gb=await toggle.boundingBox(), bb=await backTop.boundingBox();
+    assert.ok(gb.x+gb.width>width-40 && bb.x<40 && bb.x+bb.width<gb.x,'physical right menu and separate left back-to-top');
+    await toggle.click();
+    assert.equal(await toggle.getAttribute('aria-expanded'),'true');
+    assert.deepEqual(await quick.locator('a').evaluateAll(els=>els.map(e=>e.hash)),['#home','#services','#products','#about','#contact']);
+    assert.equal(await quick.evaluate(el=>el.inert),false);
+    for (const item of await quick.locator('a,button').all()) {
+     const box=await item.boundingBox();
+     assert.ok(box && box.y>=0 && box.x>=0 && box.x+box.width<=width+1 && box.height>=44,'quick navigation target');
+    }
+    await page.locator('#home-goo-language').click();
+    await page.waitForFunction(expected=>document.documentElement.lang===expected, lang==='en'?'ar':'en');
+    await page.locator('#home-goo-language').click();
+    await page.waitForFunction(expected=>document.documentElement.lang===expected,lang);
+    await page.keyboard.press('Escape');
+    assert.equal(await toggle.getAttribute('aria-expanded'),'false');
+    assert.ok(await toggle.evaluate(el=>el===document.activeElement));
+    await toggle.click();
+    await quick.locator('a[href="#products"]').click();
+    assert.equal(await toggle.getAttribute('aria-expanded'),'false');
+    assert.ok(await page.locator('#products').evaluate(el=>el===document.activeElement));
     assert.equal(await backTop.getAttribute('aria-label'),lang==='ar'?'العودة إلى أعلى الصفحة':'Back to top');
     const bounds=await backTop.boundingBox();
     assert.ok(bounds && bounds.width>=44 && bounds.height>=44 && bounds.x>=0 && bounds.x+bounds.width<=width,'back-to-top touch target');
     await backTop.click();
     await page.waitForFunction(()=>window.scrollY===0);
     await backTop.waitFor({state:'hidden'});
+    await page.waitForFunction(()=>!document.getElementById('nav').inert && document.getElementById('home-goo').inert);
+    assert.equal(await goo.isVisible(),false);
     assert.ok(await page.locator('#home').evaluate(el=>el===document.activeElement));
     await page.evaluate(()=>window.scrollTo(0,0));
     await page.screenshot({path:path.join(output,width+'-'+lang+'.png'),fullPage:true});
@@ -114,6 +143,7 @@ test('Homepage: catalog parity, responsive EN/AR, menu, keyboard, links and prog
   assert.ok(await page.locator('#nav a[href="#services"]').isVisible());
   assert.equal(await page.locator('.home-product-card').count(),4);
   assert.equal(await page.locator('#home-back-top').isVisible(),false);
+  assert.equal(await page.locator('#home-goo').isVisible(),false);
   assert.equal(await page.locator('details[data-service][open]').count(),4);
   assert.ok(await page.locator('.home-hero-art').first().isVisible());
   await ctx.close();

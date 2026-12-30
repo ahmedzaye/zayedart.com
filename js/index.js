@@ -5,10 +5,14 @@
     const menu = document.getElementById('mobileMenu');
     const language = document.getElementById('home-language');
     const backTop = document.getElementById('home-back-top');
+    const goo = document.getElementById('home-goo');
+    const gooToggle = document.getElementById('home-goo-toggle');
+    const gooLinks = document.getElementById('home-goo-links');
+    const gooLanguage = document.getElementById('home-goo-language');
     const mobile = window.matchMedia('(max-width: 900px)');
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
     const ar = () => document.documentElement.lang === 'ar';
-    const navLinks = [...document.querySelectorAll('#nav .za-nav-link, #mobileMenu .za-nav-link')];
+    const navLinks = [...document.querySelectorAll('#nav .za-nav-link, #mobileMenu .za-nav-link, #home-goo-links a')];
     const sections = [...document.querySelectorAll('main section[id]')];
     const stage = document.querySelector('.home-hero-stage');
     const serviceStage = document.querySelector('.home-service-stage');
@@ -42,6 +46,11 @@
 
     const localize = () => {
         language.textContent = ar() ? 'English' : 'العربية';
+        gooLanguage.textContent = language.textContent;
+        gooLanguage.setAttribute('aria-label', ar() ? 'التبديل إلى الإنجليزية' : 'Switch to Arabic');
+        gooLinks.setAttribute('aria-label', ar() ? 'التنقل السريع' : 'Quick navigation');
+        const gooOpen = gooToggle.getAttribute('aria-expanded') === 'true';
+        gooToggle.setAttribute('aria-label', ar() ? (gooOpen ? 'إغلاق التنقل' : 'فتح التنقل') : (gooOpen ? 'Close navigation' : 'Open navigation'));
         backTop.setAttribute('aria-label', ar() ? 'العودة إلى أعلى الصفحة' : 'Back to top');
         language.setAttribute('aria-label', ar() ? 'التبديل إلى الإنجليزية' : 'Switch to Arabic');
         button.setAttribute('aria-label', ar() ? (menu.classList.contains('open') ? 'إغلاق القائمة' : 'فتح القائمة') : (menu.classList.contains('open') ? 'Close menu' : 'Open menu'));
@@ -67,9 +76,27 @@
         localize();
     });
     language.addEventListener('click', () => { setLanguage(ar() ? 'en' : 'ar'); });
+    const setGoo = (open, returnFocus = false) => {
+        goo.classList.toggle('is-open', open);
+        gooLinks.inert = !open;
+        gooToggle.setAttribute('aria-expanded', String(open));
+        localize();
+        if (returnFocus) gooToggle.focus({preventScroll:true});
+    };
+    gooToggle.addEventListener('click', () => setGoo(gooToggle.getAttribute('aria-expanded') !== 'true'));
+    gooLanguage.addEventListener('click', () => setLanguage(ar() ? 'en' : 'ar'));
+    gooLinks.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
+        setGoo(false);
+        const target = document.querySelector(link.hash);
+        if (target) { target.tabIndex = -1; target.focus({preventScroll:true}); }
+    }));
+    goo.addEventListener('focusout', event => {
+        if (event.relatedTarget && !goo.contains(event.relatedTarget)) setGoo(false);
+    });
     new MutationObserver(localize).observe(document.documentElement,{attributes:true,attributeFilter:['lang','dir']});
-    document.addEventListener('keydown', event => { if (event.key === 'Escape') closeMenu(true); });
+    document.addEventListener('keydown', event => { if (event.key === 'Escape') { if (goo.classList.contains('is-open')) setGoo(false, true); else closeMenu(true); } });
     document.addEventListener('pointerdown', event => {
+        if (!goo.contains(event.target)) setGoo(false);
         if (!nav.contains(event.target) && !menu.contains(event.target)) closeMenu();
     });
     mobile.addEventListener('change', () => closeMenu());
@@ -86,7 +113,19 @@
     let frame = false;
     const update = () => {
         frame = false;
-        nav.classList.toggle('scrolled',window.scrollY > 30);
+        const compact = goo.classList.contains('is-visible') ? window.scrollY > 24 : window.scrollY > 72;
+        if (compact !== goo.classList.contains('is-visible')) {
+            const focusInHeader = nav.contains(document.activeElement) || menu.contains(document.activeElement);
+            const focusInGoo = goo.contains(document.activeElement);
+            closeMenu();
+            setGoo(false);
+            goo.classList.toggle('is-visible', compact);
+            nav.classList.toggle('home-nav-away', compact);
+            nav.inert = compact;
+            goo.inert = !compact;
+            if (compact && focusInHeader) gooToggle.focus({preventScroll:true});
+            if (!compact && focusInGoo) language.focus({preventScroll:true});
+        }
         backTop.hidden = window.scrollY < Math.max(320, window.innerHeight * 0.5);
         const current = sections.filter(section => section.getBoundingClientRect().top <= nav.offsetHeight + 42).at(-1);
         const heroRect = sections[0].getBoundingClientRect();
@@ -117,7 +156,9 @@
         },{threshold:.16,rootMargin:'0px 0px -8% 0px'});
         document.querySelectorAll('.za-reveal').forEach(el => observer.observe(el));
     }
+    goo.hidden = false;
     document.body.classList.add('home-ready');
     localize();
     update();
 })();
+

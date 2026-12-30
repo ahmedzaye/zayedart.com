@@ -1,19 +1,20 @@
 <!DOCTYPE html>
-<html lang="en" dir="ltr">
+<html lang="en" dir="ltr" class="za-home-page">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Zayed Art — Digital Studio</title>
-<meta name="description" content="Zayed Art is a multidisciplinary digital studio specializing in web development, UI/UX design, mobile applications, and digital marketing solutions.">
+<title>ZayedArt — Digital Solutions & Products</title>
+<meta name="description" content="Professional digital services and original software products by ZayedArt.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/main.css">
+<link rel="stylesheet" href="css/homepage.css">
+<script src="js/lang.js" defer></script>
 <script src="js/index.js" defer></script>
-<script src="js/lang.js"></script>
 
 <!-- Primary Meta Tags -->
-<meta name="title" content="Zayed Art — Digital Design & Technology">
+<meta name="title" content="ZayedArt — Digital Solutions & Products">
 
 <meta name="keywords" content="Zayed Art, digital studio, web development, UI/UX design, mobile applications, digital marketing, WordPress, React, Kotlin">
 <meta name="author" content="Zayed Art">
@@ -21,8 +22,8 @@
 <!-- Open Graph / Facebook -->
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://zayedart.com/">
-<meta property="og:title" content="Zayed Art — Digital Design & Technology">
-<meta property="og:description" content="Design, technology, and digital thinking — brought together to create purposeful digital experiences.">
+<meta property="og:title" content="ZayedArt — Digital Solutions & Products">
+<meta property="og:description" content="Professional digital services and original software products by ZayedArt.">
 <meta property="og:image" content="https://zayedart.com/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -30,8 +31,8 @@
 <!-- Twitter -->
 <meta property="twitter:card" content="summary_large_image">
 <meta property="twitter:url" content="https://zayedart.com/">
-<meta property="twitter:title" content="Zayed Art — Digital Design & Technology">
-<meta property="twitter:description" content="Design, technology, and digital thinking — brought together to create purposeful digital experiences.">
+<meta property="twitter:title" content="ZayedArt — Digital Solutions & Products">
+<meta property="twitter:description" content="Professional digital services and original software products by ZayedArt.">
 <meta property="twitter:image" content="https://zayedart.com/og-image.png">
 
 <!-- Favicon -->
@@ -42,489 +43,198 @@
 <link rel="canonical" href="https://zayedart.com/">
 </head>
 
-<body>
+<body class="za-home">
 
-<!-- ================= NAV ================= -->
-
-<nav class="za-nav" id="nav">
-
-    <a href="index.html" class="za-nav-brand">
-        ZAYED<span>.</span>ART
-    </a>
-
+<a class="home-skip" href="#home" data-i18n="zwSkip">Skip to content</a>
+<nav class="za-nav" id="nav" aria-label="Main navigation">
+    <a href="#home" class="za-nav-brand" aria-label="ZayedArt">ZAYED<span>.</span>ART</a>
     <div class="za-nav-links">
-
-        <a href="#home" class="za-nav-link" data-i18n="home">Home</a>
-        <a href="portfolio.html" class="za-nav-link" data-i18n="portfolio"> Portfolio</a>
-        <a href="photography.html" class="za-nav-link" data-i18n="photography">Photography</a>
-        <a href="/products/" class="za-nav-link" data-i18n="productsNav">Products</a>        
-
-    </div>
-
-    <button
-        class="za-menu-btn"
-        aria-label="Toggle menu"
-        aria-controls="mobileMenu"
-        aria-expanded="false"
-        id="menuBtn"
-    >
-        <svg
-            width="22"
-            height="22"
-            viewBox="0 0 22 22"
-            fill="none"
-            xmlns="http://www.w3.org/2000/svg"
-        >
-            <line
-                x1="3"
-                y1="6"
-                x2="19"
-                y2="6"
-                stroke="currentColor"
-                stroke-width="1.5"
-                stroke-linecap="round"
-            />
-
-            <line
-                x1="3"
-                y1="11"
-                x2="19"
-                y2="11"
-                stroke="currentColor"
-                stroke-width="1.5"
-                stroke-linecap="round"
-            />
-
-            <line
-                x1="3"
-                y1="16"
-                x2="19"
-                y2="16"
-                stroke="currentColor"
-                stroke-width="1.5"
-                stroke-linecap="round"
-            />
-        </svg>
-    </button>
-
-</nav>
-
-<div class="za-mobile-menu" id="mobileMenu">
-
-    <a href="#home" class="za-nav-link" data-i18n="home">Home</a>
-    <a href="#about" class="za-nav-link" data-i18n="about">About</a>
-    <a href="#contact" class="za-nav-link" data-i18n="contact">Contact</a>
-    <a href="photography.html" class="za-nav-link" data-i18n="photography">Photography</a>
+        <a href="#home" class="za-nav-link" data-i18n="home" aria-current="location">Home</a>
+        <a href="#services" class="za-nav-link" data-i18n="homeServices">Services</a>
         <a href="/products/" class="za-nav-link" data-i18n="productsNav">Products</a>
-    <a href="portfolio.html" class="za-nav-cta" data-i18n="portfolio">
-        Portfolio
-    </a>
+        <a href="#about" class="za-nav-link" data-i18n="about">About</a>
+    </div>
+    <div class="home-nav-actions">
+        <button type="button" id="home-language" class="home-language" aria-label="Switch to Arabic">العربية</button>
+        <a href="#contact" class="za-nav-cta home-nav-project" data-i18n="ctaBtn">Start a Project</a>
+        <button type="button" class="za-menu-btn" aria-label="Open menu" aria-controls="mobileMenu" aria-expanded="false" id="menuBtn">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        </button>
+    </div>
+</nav>
+<div class="za-mobile-menu" id="mobileMenu" inert>
+    <a href="#home" class="za-nav-link" data-i18n="home">Home</a>
+    <a href="#services" class="za-nav-link" data-i18n="homeServices">Services</a>
+    <a href="/products/" class="za-nav-link" data-i18n="productsNav">Products</a>
+    <a href="#about" class="za-nav-link" data-i18n="about">About</a>
+    <a href="#contact" class="za-nav-cta" data-i18n="ctaBtn">Start a Project</a>
 </div>
+<div class="home-goo" id="home-goo" hidden inert>
+    <svg class="home-goo-defs" width="0" height="0" aria-hidden="true" focusable="false">
+        <defs><filter id="home-goo-filter" x="-35%" y="-20%" width="170%" height="140%" color-interpolation-filters="sRGB">
+            <feGaussianBlur in="SourceGraphic" stdDeviation="6" result="blur"/>
+            <feColorMatrix in="blur" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 19 -8"/>
+        </filter></defs>
+    </svg>
+    <div class="home-goo-liquid" aria-hidden="true">
+        <div class="home-goo-shapes"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+        <span class="home-goo-base"></span>
+    </div>
+    <button type="button" class="home-goo-toggle" id="home-goo-toggle" aria-controls="home-goo-links" aria-expanded="false" aria-label="Open navigation">
+        <span class="home-goo-icon" aria-hidden="true"><i></i><i></i><i></i></span>
+    </button>
+    <nav class="home-goo-links" id="home-goo-links" aria-label="Quick navigation" inert>
+        <a href="#home" class="home-goo-link" data-i18n="home">Home</a>
+        <a href="#services" class="home-goo-link" data-i18n="homeServices">Services</a>
+        <a href="/products/" class="home-goo-link" data-i18n="productsNav">Products</a>
+        <a href="#about" class="home-goo-link" data-i18n="about">About</a>
+        <button type="button" class="home-goo-link" id="home-goo-language" aria-label="Switch to Arabic">العربية</button>
+        <a href="#contact" class="home-goo-link home-goo-project" data-i18n="ctaBtn">Start a Project</a>
+    </nav>
+</div>
+<main id="main-content">
 
 <!-- ================= HERO ================= -->
 
-<section class="za-hero" id="home">
+<section class="za-hero" id="home" tabindex="-1">
 
     <div class="za-hero-grid"></div>
 
     <div class="za-hero-glow"></div>
 
+    <div class="home-hero-layout">
     <div class="za-hero-content">
-
-        <div class="za-hero-eyebrow" data-i18n="heroSubtitle">
-            Multidisciplinary Digital Studio
-        </div>
 
         <h1 class="za-hero-title">
             ZAYED<br>
             <span class="accent">ART</span>
         </h1>
+        <p class="za-home-value-title" data-home-en="Clarity is trust" data-home-ar="الوضوح ثقة">Clarity is trust</p>
 
 
-        <div class="za-hero-actions">
-    <a href="#contact" class="za-btn-outline" data-i18n="ctaBtn">
-        Start a Project
-    </a>
 
-    <button onclick="setLanguage(document.documentElement.lang === 'ar' ? 'en' : 'ar')" class="za-btn-outline">
-        EN / عربي
-    </button>
-</div>
-
-    <div class="za-hero-scroll">
-
-        <div class="za-scroll-line"></div>
-
-        <span data-i18n="scroll">Scroll</span>
 
     </div>
 
-</section>
-
-<!-- ================= ABOUT ================= -->
-
-<section class="za-section" id="about">
-
-    <div class="za-about-grid">
-
-        <div class="za-reveal">
-
-            <p class="za-label" data-i18n="about">
-                About
-            </p>
-
-            <h2 class="za-heading" data-i18n="aboutHeading">
-                Building Digital Experiences
-            </h2>
-
-            <p class="za-body" data-i18n="aboutBody1">
-                Zayed Art is a multidisciplinary digital studio specializing in web development, UI/UX design, mobile applications, and digital marketing solutions.
-            </p>
-
-            <p class="za-body" style="margin-top:1rem;" data-i18n="aboutBody2">
-                We combine creativity with technical expertise to build digital products that drive real business results.
-            </p>
-
-            <div class="za-tech-pills">
-
-                <span class="za-pill" data-i18n="techPill1">
-                    WordPress · React · Python
-                </span>
-
-                <span class="za-pill" data-i18n="techPill2">
-                    Kotlin · Jetpack Compose
-                </span>
-
-                <span class="za-pill" data-i18n="techPill3">
-                    Adobe Creative Cloud
-                </span>
-
-                <span class="za-pill" data-i18n="techPill4">
-                    Meta Ads · SEO · Automation
-                </span>
-
-            </div>
-
-        </div>
-
-        <div class="za-reveal">
-
-            <div class="za-domain-grid">
-
-                <div class="za-domain">
-
-                    <div class="za-domain-num" data-i18n="domainWebNum">
-                        WEB
-                    </div>
-
-                    <div class="za-domain-label" data-i18n="domainWebLabel">
-                        Development & Platforms
-                    </div>
-
-                </div>
-
-                <div class="za-domain">
-
-                    <div class="za-domain-num" data-i18n="domainMobileNum">
-                        MOBILE
-                    </div>
-
-                    <div class="za-domain-label" data-i18n="domainMobileLabel">
-                        Android Applications
-                    </div>
-
-                </div>
-
-                <div class="za-domain">
-
-                    <div class="za-domain-num" data-i18n="domainDesignNum">
-                        DESIGN
-                    </div>
-
-                    <div class="za-domain-label" data-i18n="domainDesignLabel">
-                        UI/UX & Branding
-                    </div>
-
-                </div>
-
-                <div class="za-domain">
-
-                    <div class="za-domain-num" data-i18n="domainGrowthNum">
-                        GROWTH
-                    </div>
-
-                    <div class="za-domain-label" data-i18n="domainGrowthLabel">
-                        Marketing & Automation
-                    </div>
-
-                </div>
-
-            </div>
-
-            <div class="za-status-box">
-
-                <p class="za-status-label" data-i18n="statusLabel">
-                    // Current status
-                </p>
-
-                <div class="za-status-row">
-
-                    <span class="za-status-dot"></span>
-
-                    <span class="za-status-text" data-i18n="statusText">
-                        Currently in development phase
-                    </span>
-
-                </div>
-
-                <p class="za-status-sub" data-i18n="statusSub">
-                    We're building our first generation of products and services — launching soon.
-                </p>
-
-            </div>
-
-        </div>
-
+    <div class="home-hero-stage">
+        <div class="home-hero-orbit" aria-hidden="true"></div>
+        <div class="home-hero-orbit home-hero-orbit-two" aria-hidden="true"></div>
+        <a class="home-hero-art home-hero-art-main" href="/products/zaquarry/" aria-label="ZaQuarry">
+            <img src="/assets/ZaQuarry/03-hero-banner.webp" alt="" width="2520" height="1080" fetchpriority="high" decoding="async">
+            <span>ZaQuarry</span>
+        </a>
+        <a class="home-hero-art home-hero-art-second" href="/products/zawallet/" aria-label="ZaWallet">
+            <img src="/assets/ZaWallet/02-product-card.webp" alt="" width="1600" height="1200" decoding="async">
+            <span>ZaWallet</span>
+        </a>
+        <div class="home-hero-mark" aria-hidden="true">Z<span>.</span>A</div>
+    </div>
     </div>
 
 </section>
-
-<div class="za-divider"></div>
 
 <!-- ================= FOCUS AREAS ================= -->
 
-<section class="za-section-full" id="focus">
-
-    <div class="za-section-full-inner">
-
-        <p class="za-label" data-i18n="focus">
-            Focus Areas
-        </p>
-
-        <h2 class="za-heading" style="margin-bottom:0;" data-i18n="focusHeading">
-            What We Do
-        </h2>
-
-        <div class="za-focus-grid">
-
-            <div class="za-service-card za-reveal">
-
-                <h3 class="za-service-title" data-i18n="webDevTitle">
-                    Web Development
-                </h3>
-
-                <p class="za-service-subtitle" data-i18n="webDevSubtitle">
-                    Custom Web & WordPress Solutions
-                </p>
-
-                <p class="za-service-desc" data-i18n="webDevDesc">
-                    Tailored web platforms and WordPress solutions engineered for speed, stability, and high performance.
-                </p>
-
-                <ul class="za-service-features">
-
-                    <li class="za-service-feature" data-i18n="webDevFeature1">
-                        Custom WordPress Development
-                    </li>
-
-                    <li class="za-service-feature" data-i18n="webDevFeature2">
-                        Landing Pages & Sales Funnels
-                    </li>
-
-                    <li class="za-service-feature" data-i18n="webDevFeature3">
-                        React & Web Application Interfaces
-                    </li>
-
-                    <li class="za-service-feature" data-i18n="webDevFeature4">
-                        Performance Optimization
-                    </li>
-
-                </ul>
-
+<section class="home-story" id="services" aria-label="Our expertise">
+    <span id="focus" class="home-anchor" aria-hidden="true"></span>
+    <article class="home-story-chapter home-story-web" aria-labelledby="story-web-title">
+        <div class="home-story-copy">
+            <h2 id="story-web-title" data-home-en="Web development" data-home-ar="تطوير المواقع">Web development</h2>
+            <div class="home-story-stat">
+                <span class="home-story-number" data-story-count="4">04</span>
+                <span data-home-en="Selected websites" data-home-ar="مواقع مختارة">Selected websites</span>
             </div>
-
-            <div class="za-service-card za-reveal">
-
-                <h3 class="za-service-title" data-i18n="mobileTitle">
-                    Mobile Applications
-                </h3>
-
-                <p class="za-service-subtitle" data-i18n="mobileSubtitle">
-                    Android Apps with Modern Architecture
-                </p>
-
-                <p class="za-service-desc" data-i18n="mobileDesc">
-                    Native Android applications built with Kotlin and Jetpack Compose, focused on clean architecture and seamless experiences.
-                </p>
-
-                <ul class="za-service-features">
-
-                    <li class="za-service-feature" data-i18n="mobileFeature1">
-                        Kotlin & Jetpack Compose
-                    </li>
-
-                    <li class="za-service-feature" data-i18n="mobileFeature2">
-                        State Management
-                    </li>
-
-                    <li class="za-service-feature" data-i18n="mobileFeature3">
-                        Material UI Layouts
-                    </li>
-
-                    <li class="za-service-feature" data-i18n="mobileFeature4">
-                        App Publishing Preparation
-                    </li>
-
-                </ul>
-
-            </div>
-
-            <div class="za-service-card za-reveal">
-
-                <h3 class="za-service-title" data-i18n="designTitle">
-                    Design & Branding
-                </h3>
-
-                <p class="za-service-subtitle" data-i18n="designSubtitle">
-                    Interface Design & Brand Identity
-                </p>
-
-                <p class="za-service-desc" data-i18n="designDesc">
-                    User-centered visuals that balance aesthetics with functionality, from brand identities to seamless app and web layouts.
-                </p>
-
-                <ul class="za-service-features">
-
-                    <li class="za-service-feature" data-i18n="designFeature1">
-                        Brand Identity & Logo Design
-                    </li>
-
-                    <li class="za-service-feature" data-i18n="designFeature2">
-                        Mobile & Web UI Design
-                    </li>
-
-                    <li class="za-service-feature" data-i18n="designFeature3">
-                        Figma Prototyping
-                    </li>
-
-                    <li class="za-service-feature" data-i18n="designFeature4">
-                        Premium Visual Assets
-                    </li>
-
-                </ul>
-
-            </div>
-
-            <div class="za-service-card za-reveal">
-
-                <h3 class="za-service-title" data-i18n="marketingTitle">
-                    Digital Marketing
-                </h3>
-
-                <p class="za-service-subtitle" data-i18n="marketingSubtitle">
-                    Performance Marketing & Automation
-                </p>
-
-                <p class="za-service-desc" data-i18n="marketingDesc">
-                    Data-driven strategies that put brands in front of high-value audiences and streamline communication through automation.
-                </p>
-
-                <ul class="za-service-features">
-
-                    <li class="za-service-feature" data-i18n="marketingFeature1">
-                        Meta & Google Ads
-                    </li>
-
-                    <li class="za-service-feature" data-i18n="marketingFeature2">
-                        High-Value Lead Generation
-                    </li>
-
-                    <li class="za-service-feature" data-i18n="marketingFeature3">
-                        Marketing & WhatsApp Automation
-                    </li>
-
-                    <li class="za-service-feature" data-i18n="marketingFeature4">
-                        Local SEO & Visibility
-                    </li>
-
-                </ul>
-
-            </div>
-
+            <p class="home-story-attribution" data-home-en="ZayedArt team experience" data-home-ar="من خبرات فريق زايد آرت">ZayedArt team experience</p>
         </div>
-
-    </div>
-
+        <div class="home-story-stack" data-story-stack="web">
+            <article class="home-story-card home-story-web-card" data-story-card style="--story-index:0">
+                <figure class="home-story-image"><img src="/assets/home-experience/geomak-group.webp" width="1906" height="947" alt="GeoMak Group website" loading="lazy" decoding="async">
+                    <figcaption class="home-story-web-credit" data-home-en="Work completed in a professional role, not ZayedArt client projects." data-home-ar="أعمال نُفذت ضمن العمل المهني، وليست مشاريع لعملاء زايد آرت.">Work completed in a professional role, not ZayedArt client projects.</figcaption>
+                </figure>
+            </article>
+            <article class="home-story-card home-story-web-card" data-story-card style="--story-index:1">
+                <figure class="home-story-image"><img src="/assets/home-experience/geomak-technologies.webp" width="1904" height="948" alt="GeoMak Technologies website" loading="lazy" decoding="async">
+                    <figcaption class="home-story-web-credit" data-home-en="Work completed in a professional role, not ZayedArt client projects." data-home-ar="أعمال نُفذت ضمن العمل المهني، وليست مشاريع لعملاء زايد آرت.">Work completed in a professional role, not ZayedArt client projects.</figcaption>
+                </figure>
+            </article>
+            <article class="home-story-card home-story-web-card" data-story-card style="--story-index:2">
+                <figure class="home-story-image"><img src="/assets/home-experience/geomak-geological-studies.webp" width="1905" height="948" alt="GeoMak Geological Studies website" loading="lazy" decoding="async">
+                    <figcaption class="home-story-web-credit" data-home-en="Work completed in a professional role, not ZayedArt client projects." data-home-ar="أعمال نُفذت ضمن العمل المهني، وليست مشاريع لعملاء زايد آرت.">Work completed in a professional role, not ZayedArt client projects.</figcaption>
+                </figure>
+            </article>
+            <article class="home-story-card home-story-web-card" data-story-card style="--story-index:3">
+                <figure class="home-story-image"><img src="/assets/home-experience/carbon-engineering.webp" width="1905" height="950" alt="Carbon Engineering website" loading="lazy" decoding="async">
+                    <figcaption class="home-story-web-credit" data-home-en="Work completed in a professional role, not ZayedArt client projects." data-home-ar="أعمال نُفذت ضمن العمل المهني، وليست مشاريع لعملاء زايد آرت.">Work completed in a professional role, not ZayedArt client projects.</figcaption>
+                </figure>
+            </article>
+        </div>
+    </article>
+    <article class="home-story-chapter" aria-labelledby="story-mobile-title">
+        <div class="home-story-copy">
+            <h2 id="story-mobile-title" data-home-en="Mobile applications" data-home-ar="تطبيقات الجوال">Mobile applications</h2>
+            <div class="home-story-stat">
+                <!-- HOME_STORY_MOBILE_COUNT_START --><span class="home-story-number">—</span><!-- HOME_STORY_MOBILE_COUNT_END -->
+                <span data-home-en="Featured examples" data-home-ar="نماذج معروضة">Featured examples</span>
+            </div>
+        </div>
+        <div class="home-story-stack" data-story-stack="mobile">
+            <!-- HOME_STORY_MOBILE_START --><a href="/products/">View products</a><!-- HOME_STORY_MOBILE_END -->
+        </div>
+    </article>
+    <article class="home-story-chapter" aria-labelledby="story-software-title">
+        <div class="home-story-copy">
+            <h2 id="story-software-title" data-home-en="Software" data-home-ar="البرمجيات">Software</h2>
+            <div class="home-story-stat">
+                <!-- HOME_STORY_SOFTWARE_COUNT_START --><span class="home-story-number">—</span><!-- HOME_STORY_SOFTWARE_COUNT_END -->
+                <span data-home-en="Featured examples" data-home-ar="نماذج معروضة">Featured examples</span>
+            </div>
+        </div>
+        <div class="home-story-stack" data-story-stack="software">
+            <!-- HOME_STORY_SOFTWARE_START --><a href="/products/">View products</a><!-- HOME_STORY_SOFTWARE_END -->
+        </div>
+    </article>
+    <article class="home-story-chapter home-story-marketing" aria-labelledby="story-marketing-title">
+        <div class="home-story-copy">
+            <h2 id="story-marketing-title" data-home-en="Digital marketing" data-home-ar="التسويق الرقمي">Digital marketing</h2>
+            <p class="home-story-attribution" data-home-en="ZayedArt team experience" data-home-ar="من خبرات فريق زايد آرت">ZayedArt team experience</p>
+        </div>
+        <div class="home-story-kpis">
+            <p class="home-story-metric-scope" data-home-en="Documented Meta ad set" data-home-ar="مجموعة إعلانية موثّقة على ميتا">Documented Meta ad set</p>
+            <div class="home-story-kpi"><strong data-story-target="310">310</strong><span data-home-en="Ad results" data-home-ar="نتائج إعلانية">Ad results</span></div>
+            <div class="home-story-kpi"><strong data-story-target="6517.27" data-story-decimals="2">6,517.27</strong><span data-home-en="Ad spend (AED)" data-home-ar="الإنفاق الإعلاني (درهم)">Ad spend (AED)</span></div>
+            <p class="home-story-metric-scope" data-home-en="Professional real estate record" data-home-ar="من سجل الخبرة العقارية">Professional real estate record</p>
+            <div class="home-story-kpi"><strong data-story-target="12">12</strong><span data-home-en="Purchase & rental requests" data-home-ar="طلبات شراء وإيجار">Purchase &amp; rental requests</span></div>
+            <div class="home-story-kpi"><strong data-story-target="6">6</strong><span data-home-en="Properties acquired from owners" data-home-ar="عقارات مكتسبة من الملاك">Properties acquired from owners</span></div>
+            <a class="home-story-source" href="/portfolio.html#achievements" data-home-en="See documented results" data-home-ar="عرض النتائج الموثّقة">See documented results</a>
+        </div>
+    </article>
 </section>
 
-<!-- ================= APPROACH ================= -->
-
-<section class="za-section" id="approach">
-
-    <p class="za-label" data-i18n="approach">
-        Our Approach
-    </p>
-
-    <h2 class="za-heading" style="margin-bottom:0;" data-i18n="approachHeading">
-        How We Work
-    </h2>
-
-    <div class="za-approach-grid">
-
-        <div class="za-approach-card za-reveal">
-
-            <span class="za-approach-num">
-                01
-            </span>
-
-            <h3 class="za-approach-title" data-i18n="approach1Title">
-                Quality First
-            </h3>
-
-            <p class="za-approach-desc" data-i18n="approach1Desc">
-                Every pixel, every line of code matters. We maintain the highest standards in everything we create.
-            </p>
-
-        </div>
-
-        <div class="za-approach-card za-reveal">
-
-            <span class="za-approach-num">
-                02
-            </span>
-
-            <h3 class="za-approach-title" data-i18n="approach2Title">
-                AI-Powered Workflows
-            </h3>
-
-            <p class="za-approach-desc" data-i18n="approach2Desc">
-                Integrating advanced AI tools and automation to deliver faster, smarter, and more efficient results.
-            </p>
-
-        </div>
-
-        <div class="za-approach-card za-reveal">
-
-            <span class="za-approach-num">
-                03
-            </span>
-
-            <h3 class="za-approach-title" data-i18n="approach3Title">
-                Performance-Driven
-            </h3>
-
-            <p class="za-approach-desc" data-i18n="approach3Desc">
-                Built to convert, designed to scale. Every decision is backed by data and focused on results.
-            </p>
-
-        </div>
-
-    </div>
-
+<section class="za-section-full home-why" id="why">
+<div class="za-section-full-inner home-why-layout"><div><p class="za-label" data-i18n="homeWhyLabel">Why ZayedArt</p><h2 class="za-heading" data-i18n="homeWhyHeading">Good design. Practical technology.</h2><div class="home-why-symbol" aria-hidden="true"><i></i><i></i><i></i><i></i><b>Z<span>.</span>A</b></div></div><div class="home-why-list"><article class="home-why-item za-reveal"><h3 data-i18n="homeWhy1Title">Value and quality</h3><p data-home-en="Competitive pricing, quality-first." data-home-ar="أسعار تنافسية واهتمام بالجودة.">Competitive pricing, quality-first.</p></article>
+<article class="home-why-item za-reveal"><h3 data-i18n="homeWhy2Title">Integrated expertise</h3><p data-home-en="Design and technology, together." data-home-ar="تصميم وتقنية في منظومة واحدة.">Design and technology, together.</p></article>
+<article class="home-why-item za-reveal"><h3 data-i18n="homeWhy3Title">Tailored solutions</h3><p data-home-en="Built around your needs." data-home-ar="حلول حسب احتياجاتك.">Built around your needs.</p></article>
+<article class="home-why-item za-reveal"><h3 data-i18n="homeWhy4Title">Clear communication</h3><p data-home-en="Clear scope and regular feedback." data-home-ar="نطاق واضح ومراجعة مستمرة.">Clear scope and regular feedback.</p></article></div>
+</div>
 </section>
-
+<section class="za-section home-process" id="approach"><p class="za-label" data-i18n="homeProcessLabel">Our Process</p><h2 class="za-heading" data-i18n="homeProcessHeading">How we work</h2><p class="za-body" data-i18n="homeProcessIntro">From the first conversation to delivery, each step has a clear purpose.</p><ol class="home-process-list"><li class="za-reveal"><span class="home-step" aria-hidden="true">01</span><h3 data-i18n="homeStep1Title">Discovery</h3><p data-i18n="homeStep1Desc">Discuss your objectives, users and requirements.</p></li>
+<li class="za-reveal"><span class="home-step" aria-hidden="true">02</span><h3 data-i18n="homeStep2Title">Planning &amp; design</h3><p data-i18n="homeStep2Desc">Agree on scope, structure and the visual direction.</p></li>
+<li class="za-reveal"><span class="home-step" aria-hidden="true">03</span><h3 data-i18n="homeStep3Title">Development</h3><p data-i18n="homeStep3Desc">Build the agreed solution using appropriate technology.</p></li>
+<li class="za-reveal"><span class="home-step" aria-hidden="true">04</span><h3 data-i18n="homeStep4Title">Review &amp; testing</h3><p data-i18n="homeStep4Desc">Review the implementation and address feedback.</p></li>
+<li class="za-reveal"><span class="home-step" aria-hidden="true">05</span><h3 data-i18n="homeStep5Title">Delivery</h3><p data-i18n="homeStep5Desc">Hand over the agreed deliverables and usage guidance.</p></li></ol>
+</section>
 <div class="za-divider"></div>
+<!-- ================= ABOUT ================= -->
 
+<section class="za-section" id="about">
+    <div class="home-about-compact za-reveal">
+        <div>
+            <p class="za-label" data-i18n="about">About</p>
+            <h2 class="za-heading" dir="ltr">ZayedArt</h2>
+        </div>
+        <p class="za-body" data-home-en="An independent digital studio building tailored solutions and original products." data-home-ar="استوديو رقمي مستقل، نصنع حلولًا حسب احتياج المشروع ونطوّر منتجاتنا الخاصة.">An independent digital studio building tailored solutions and original products.</p>
+    </div>
+</section>
 <!-- ================= CONTACT ================= -->
 
 <section class="za-section-full" id="contact">
@@ -539,10 +249,10 @@
                     Contact
                 </p>
 
-                <h2 class="za-heading" data-i18n="contactHeading">
-                    Let's Build<br>
-                    Something Great
+                <h2 class="za-heading" data-i18n="homeContactHeading">
+                    Tell us about your project
                 </h2>
+<a class="za-btn-primary" href="mailto:ahmed@zayedart.com?subject=Project%20inquiry" data-i18n="homeContactCTA">Send a project inquiry</a>
             </div>
 
             <div class="za-contact-items za-reveal">
@@ -626,7 +336,7 @@
                         >
                             +971509737113
                         </a>
-                        
+
 
                     </div>
 
@@ -634,12 +344,28 @@
 
             </div>
         </div>
-        <p class="za-copyright" data-i18n="copyrightText">
-        © 2026 Zayed.Art. All rights reserved.
-    </p>
+
     </div>
 </section>
 
 
+</main>
+<footer class="home-footer">
+<div class="home-footer-inner"><div><a href="#home" class="za-nav-brand">ZAYED<span>.</span>ART</a></div>
+<nav class="home-footer-links" aria-label="Footer navigation">
+<a href="#services" data-i18n="homeServices">Services</a>
+<a href="/products/" data-i18n="productsNav">Products</a>
+<a href="#about" data-i18n="about">About</a>
+<a href="#contact" data-i18n="contact">Contact</a>
+<a href="/portfolio.html" data-i18n="portfolio">Portfolio</a>
+<a href="/photography.html" data-i18n="photography">Photography</a>
+</nav></div>
+<p class="za-copyright" data-i18n="copyrightText">© 2026 Zayed.Art. All rights reserved.</p>
+</footer>
+<button type="button" class="home-back-top" id="home-back-top" aria-label="Back to top" hidden>
+    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" aria-hidden="true" focusable="false">
+        <path d="M12 19V5m-6 6 6-6 6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+</button>
 </body>
 </html>

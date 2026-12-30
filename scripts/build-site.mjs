@@ -5,6 +5,7 @@ import sharp from 'sharp';
 import { validateData, photoPath } from '../shared/photography.mjs';
 import { renderWritings } from './render-writings.mjs';
 import { generateProducts } from '../shared/products.mjs';
+import { renderHomepage } from './render-homepage.mjs';
 
 const root = process.cwd();
 const dist = path.join(root, 'dist');
@@ -56,6 +57,7 @@ await fs.writeFile(path.join(dist, '_site/version.json'), JSON.stringify({ commi
 await fs.writeFile(path.join(dist, '_headers'), '/assets/ZaSIF/downloads/ZaSIF-Setup-v1.8.2.exe\n  Content-Disposition: attachment; filename="ZaSIF-Setup-v1.8.2.exe"\n  Content-Type: application/octet-stream\n  Cache-Control: public, max-age=86400\n/_site/*\n  Cache-Control: no-store\n/data/*\n  Cache-Control: no-cache\n/data/writings.json\n  X-Robots-Tag: noindex, nofollow\n/writings/*\n  X-Robots-Tag: noindex, nofollow\n/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n');
 await fs.writeFile(path.join(dist, 'robots.txt'), 'User-agent: *\nAllow: /\nSitemap: https://zayedart.com/sitemap.xml\n');
 const productUrls = await generateProducts(root,dist);
+await renderHomepage(root,dist);
 const urls = [...productUrls, '/', '/portfolio', '/photography', '/zasnake/', '/zasnakeprivacy', '/zasnaketerms', '/products/raiselhay/privacy/', '/products/raiselhay/terms/'];
 await fs.writeFile(path.join(dist, 'sitemap.xml'), '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + urls.map(url => '<url><loc>https://zayedart.com' + url + '</loc></url>').join('') + '</urlset>\n');
 console.log('Built ' + data.photos.length + ' photos: originals ' + (originalBytes / 1048576).toFixed(1) + ' MiB, thumbnails ' + (thumbnailBytes / 1048576).toFixed(1) + ' MiB');

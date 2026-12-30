@@ -164,32 +164,43 @@ test('Homepage: catalog parity, responsive EN/AR, menu, keyboard, links and prog
   const motionCards=motionStack.locator('[data-story-card]');
   const motionCount=motionStack.locator('..').locator('[data-story-count]');
   assert.equal(await motionCards.first().evaluate(el=>getComputedStyle(el).position),'sticky');
-  await motionCards.first().evaluate(el=>window.scrollTo({top:el.getBoundingClientRect().top+scrollY-200,behavior:'instant'}));
-  await motionPage.waitForFunction(()=>document.querySelector('[aria-labelledby="story-mobile-title"] [data-story-count]').textContent==='01');
-  await motionCards.last().evaluate(el=>window.scrollTo({top:el.getBoundingClientRect().top+scrollY-200,behavior:'instant'}));
+  assert.equal(await motionCount.innerText(),'00','offscreen counter starts at zero');
+  await motionCount.evaluate(el=>window.scrollTo({top:el.getBoundingClientRect().top+scrollY-200,behavior:'instant'}));
+  const countScroll=await motionPage.evaluate(()=>scrollY);
   await motionPage.waitForFunction(()=>document.querySelector('[aria-labelledby="story-mobile-title"] [data-story-count]').textContent==='03');
+  assert.equal(await motionPage.evaluate(()=>scrollY),countScroll,'counter reaches full value without scrolling through cards');
+  await motionCards.last().evaluate(el=>window.scrollTo({top:el.getBoundingClientRect().top+scrollY-200,behavior:'instant'}));
   const stacked=await motionCards.evaluateAll(els=>els.map(e=>e.getBoundingClientRect().top));
   assert.ok(stacked[1]>stacked[0] && stacked[2]>stacked[1] && stacked[2]-stacked[0]<160,'sticky cards layered with visible offsets');
   const metric=motionPage.locator('[data-story-target="6517.27"]');
   await metric.evaluate(el=>window.scrollTo({top:el.getBoundingClientRect().top+scrollY-200,behavior:'instant'}));
   await motionPage.waitForFunction(()=>document.querySelector('[data-story-target="6517.27"]').textContent==='6,517.27');
+  await motionPage.evaluate(()=>window.scrollTo({top:0,behavior:'instant'}));
+  await motionPage.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))));
+  assert.equal(await motionCount.innerText(),'03','finished chapter count never decreases');
+  await motionPage.reload();
+  await motionPage.locator('body.home-ready').waitFor();
+  assert.equal(await motionCount.innerText(),'00','reload resets offscreen chapter count');
   await motion.close();
-  // A visitor who stops scrolling while a KPI is visible must still see its exact final value.
+  // All KPIs start together at first visibility and finish without further scrolling.
   const mobileMotion=await browser.newContext({viewport:{width:390,height:844},locale:'en-US',reducedMotion:'no-preference'});
   await mobileMotion.route('**/*',r=>new URL(r.request().url()).origin===origin?r.continue():r.abort());
   const kpiPage=await mobileMotion.newPage(); await kpiPage.goto(origin+'/');
   await kpiPage.locator('body.home-ready').waitFor();
   const finalKpis=['310','6,517.27','12','6'];
   const kpis=kpiPage.locator('[data-story-target]');
-  for(let i=0;i<finalKpis.length;i++){
-   await kpis.nth(i).evaluate(el=>window.scrollTo({top:el.getBoundingClientRect().top+scrollY-innerHeight*.85,behavior:'instant'}));
-   const paused=await kpiPage.evaluate(()=>scrollY);
-   await kpiPage.waitForFunction(({i,value})=>document.querySelectorAll('[data-story-target]')[i].textContent===value,{i,value:finalKpis[i]},{timeout:1500});
-   assert.equal(await kpiPage.evaluate(()=>scrollY),paused,'KPI completes without further scrolling');
-  }
+  assert.deepEqual(await kpis.allTextContents(),['0','0.00','0','0']);
+  await kpis.first().evaluate(el=>window.scrollTo({top:el.getBoundingClientRect().top+scrollY-innerHeight*.55,behavior:'instant'}));
+  const paused=await kpiPage.evaluate(()=>scrollY);
+  await kpiPage.waitForFunction(()=>[...document.querySelectorAll('[data-story-target]')].every(el=>Number(el.textContent.replaceAll(',',''))>0));
+  await kpiPage.waitForFunction(values=>[...document.querySelectorAll('[data-story-target]')].every((el,i)=>el.textContent===values[i]),finalKpis);
+  assert.equal(await kpiPage.evaluate(()=>scrollY),paused,'all KPIs finish without further scrolling');
   await kpiPage.evaluate(()=>window.scrollTo({top:0,behavior:'instant'}));
   await kpiPage.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))));
   assert.deepEqual(await kpis.allTextContents(),finalKpis,'finished KPIs never decrease when scrolling back');
+  await kpiPage.reload();
+  await kpiPage.locator('body.home-ready').waitFor();
+  assert.deepEqual(await kpis.allTextContents(),['0','0.00','0','0'],'reload resets offscreen KPIs');
   await mobileMotion.close();
   const ctx=await browser.newContext({viewport:{width:390,height:844},javaScriptEnabled:false});
   await ctx.route('**/*',r=>new URL(r.request().url()).origin===origin?r.continue():r.abort());

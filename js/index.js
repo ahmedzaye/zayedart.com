@@ -15,8 +15,16 @@
     const navLinks = [...document.querySelectorAll('#nav .za-nav-link, #mobileMenu .za-nav-link, #home-goo-links a')];
     const sections = [...document.querySelectorAll('main section[id]')];
     const stage = document.querySelector('.home-hero-stage');
-    const storyStacks = [...document.querySelectorAll('[data-story-stack]')].map(stack => ({stack, cards:[...stack.querySelectorAll('[data-story-card]')], counter:stack.closest('.home-story-chapter').querySelector('[data-story-count]')}));
-    const storyMetrics = [...document.querySelectorAll('[data-story-target]')].map(el=>({el, target:Number(el.dataset.storyTarget), format:new Intl.NumberFormat('en-US',{minimumFractionDigits:Number(el.dataset.storyDecimals||0),maximumFractionDigits:Number(el.dataset.storyDecimals||0)})}));
+    const counterGroups = [...document.querySelectorAll('[data-story-count]')].map(el => ({
+        trigger: el,
+        counters: [{el, target:Number(el.dataset.storyCount), format:value=>String(Math.floor(value)).padStart(2,'0')}]
+    }));
+    const metrics = [...document.querySelectorAll('[data-story-target]')].map(el=>{
+        const decimals = Number(el.dataset.storyDecimals||0);
+        const format = new Intl.NumberFormat('en-US',{minimumFractionDigits:decimals,maximumFractionDigits:decimals});
+        return {el, target:Number(el.dataset.storyTarget), format:value=>format.format(value)};
+    });
+    if (metrics.length) counterGroups.push({trigger:document.querySelector('.home-story-kpis'), counters:metrics});
     const process = document.querySelector('.home-process-list');
     const steps = [...process.children];
     const fine = window.matchMedia('(hover: hover) and (pointer: fine)');
@@ -99,6 +107,52 @@
         document.getElementById('home').focus({preventScroll:true});
         window.scrollTo({top:0, behavior:reduce.matches ? 'instant' : 'smooth'});
     });
+    // One intro per counter group, triggered once by visibility and driven only by time.
+    // Keep the final HTML values for no-JS and reduced-motion visitors.
+    const renderCounters = (group, progress) => {
+        const eased = 1-Math.pow(1-progress,3);
+        for (const {el,target,format} of group.counters) el.textContent = format(progress === 1 ? target : target*eased);
+    };
+    const finishCounters = group => {
+        group.started = true;
+        group.done = true;
+        renderCounters(group,1);
+    };
+    const startCounters = group => {
+        if (group.started) return;
+        group.started = true;
+        if (reduce.matches) { finishCounters(group); return; }
+        const start = performance.now();
+        const tick = now => {
+            if (group.done) return;
+            const progress = Math.min(1,Math.max(0,(now-start)/1200));
+            if (reduce.matches || progress === 1) { finishCounters(group); return; }
+            renderCounters(group,progress);
+            requestAnimationFrame(tick);
+        };
+        requestAnimationFrame(tick);
+    };
+    let counterObserver;
+    if (reduce.matches) counterGroups.forEach(finishCounters);
+    else {
+        counterGroups.forEach(group=>renderCounters(group,0));
+        if ('IntersectionObserver' in window) {
+            const groupsByTrigger = new Map(counterGroups.map(group=>[group.trigger,group]));
+            counterObserver = new IntersectionObserver(entries => {
+                for (const entry of entries) if (entry.isIntersecting) {
+                    counterObserver.unobserve(entry.target);
+                    startCounters(groupsByTrigger.get(entry.target));
+                }
+            },{threshold:0});
+            counterGroups.forEach(group=>counterObserver.observe(group.trigger));
+        } else counterGroups.forEach(startCounters);
+    }
+    reduce.addEventListener('change', () => {
+        if (!reduce.matches) return;
+        counterObserver?.disconnect();
+        counterGroups.forEach(finishCounters);
+    });
+
     // Section awareness is updated once per animation frame; native scrolling is unchanged.
     let frame = false;
     const update = () => {
@@ -122,36 +176,6 @@
         const fade = Math.min(1, Math.max(0, -heroRect.top / Math.max(1, heroRect.height)));
         stage.style.setProperty('--departure', reduce.matches ? '0px' : (fade * 42) + 'px');
         stage.style.setProperty('--departure-o', '1');
-        for (const {cards,counter} of storyStacks) {
-            if (!counter) continue;
-            const shown = reduce.matches ? cards.length : cards.filter(card => card.getBoundingClientRect().top < window.innerHeight * .78).length;
-            const value = String(shown).padStart(2,'0');
-            if (counter.textContent !== value) counter.textContent = value;
-        }
-        // Start just before a KPI enters the viewport. Once started, time (not scroll)
-        // drives the short count-up, and the verified final value never decreases.
-        for (const metric of storyMetrics) {
-            const {el,target,format} = metric;
-            if (reduce.matches) {
-                metric.started = true;
-                el.textContent = format.format(target);
-                continue;
-            }
-            if (metric.started) continue;
-            if (el.getBoundingClientRect().top > window.innerHeight * 1.15) {
-                el.textContent = format.format(0);
-                continue;
-            }
-            metric.started = true;
-            const start = performance.now();
-            const tick = now => {
-                const progress = reduce.matches ? 1 : Math.min(1,Math.max(0,(now-start)/320));
-                const eased = 1-Math.pow(1-progress,3);
-                el.textContent = format.format(target*eased);
-                if (progress < 1) requestAnimationFrame(tick);
-            };
-            requestAnimationFrame(tick);
-        }
         const processRect = process.getBoundingClientRect();
         const progress = reduce.matches ? 1 : Math.min(1, Math.max(0,(window.innerHeight * .8 - processRect.top) / Math.max(140, processRect.height)));
         process.style.setProperty('--process', progress);

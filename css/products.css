@@ -81,3 +81,5 @@ html[lang="ar"] .products-page .pd-hero h1:not([dir="ltr"]),html[lang="ar"] .pro
 .products-page .pd-download-notice p{margin:0 0 6px;max-width:100%}
 .products-page .pd-download-notice p:last-child{margin:0}
 .products-page .pd-download-notice code{overflow-wrap:anywhere;word-break:break-all}
+
+.products-page .pd-download-notice,.products-page .pd-download-notice p,.products-page .pd-hero .pd-download-notice p{color:#191a23;background-color:#f1f1f1}
